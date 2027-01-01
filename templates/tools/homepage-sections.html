@@ -37,31 +37,23 @@ recalls current in the browser. -->
     </div>
     <div class="now">
       <div class="now-main" data-state="warehouse">
-        <div class="now-top"><h2>Is Costco open right now?</h2><p data-live="time">Usual U.S. hours</p></div>
+        <h2>Is Costco open right now?</h2>
+        <p class="now-time" data-live="time">Usual U.S. hours</p>
         <p class="now-answer" data-live="warehouse-label">Mon to Fri</p>
         <p class="now-detail" data-live="warehouse-detail">10 AM to 8:30 PM</p>
         <div class="day" data-day="warehouse" aria-hidden="true"><i class="day-exec"></i><i class="day-open"></i><i class="day-now"></i></div>
         <div class="day-scale" aria-hidden="true"><span>6 AM</span><span>Noon</span><span>6 PM</span></div>
       </div>
       <ul>
-        <li data-state="gas"><a href="/costco-gas-hours/">Gas station</a><b data-live="gas-label">Mon to Fri</b>
-          <div class="day" data-day="gas" aria-hidden="true"><i class="day-open"></i><i class="day-now"></i></div>
-          <small data-live="gas-detail">6 AM to 10 PM</small></li>
-        <li data-state="pharmacy"><a href="/costco-pharmacy-hours/">Pharmacy</a><b data-live="pharmacy-label">Mon to Fri</b>
-          <div class="day" data-day="pharmacy" aria-hidden="true"><i class="day-open"></i><i class="day-late"></i><i class="day-now"></i></div>
-          <small data-live="pharmacy-detail">9 AM to 7 PM, some to 8:30 PM</small></li>
+        <li data-state="gas"><a href="/costco-gas-hours/">Gas</a><b data-live="gas-label">Mon to Fri</b><small data-live="gas-detail">6 AM to 10 PM</small></li>
+        <li data-state="pharmacy"><a href="/costco-pharmacy-hours/">Pharmacy</a><b data-live="pharmacy-label">Mon to Fri</b><small data-live="pharmacy-detail">9 AM to 7 PM, some to 8:30 PM</small></li>
       </ul>
-      <div class="now-foot">
-        <div class="now-pick">
-          <label for="live-state">Your state
-            <select id="live-state"><option value="">Usual U.S. hours</option>
-        {{sh_states}}</select></label>
-          <label for="live-store">Your warehouse
-            <select id="live-store" disabled><option value="">Pick a state first</option></select></label>
-        </div>
-        <p class="now-note" data-live="note">Usual U.S. hours, in your time zone. Pick your warehouse for its own.</p>
-        <a class="go" id="live-link" href="/costco-hours/">All store hours and exceptions</a>
+      <div class="now-pick">
+        <select id="live-state" aria-label="Your state"><option value="">Your state</option>
+        {{sh_states}}</select>
+        <select id="live-store" aria-label="Your warehouse" disabled><option value="">Your warehouse</option></select>
       </div>
+      <p class="now-note"><span data-live="note">Usual U.S. hours.</span> <a id="live-link" href="/costco-hours/">All store hours</a></p>
     </div>
   </div>
 </section>

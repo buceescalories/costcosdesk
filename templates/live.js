@@ -87,7 +87,6 @@ function liveBar(kind, ms, min, store) {
   return {
     exec: known && h.executive ? part(h.executive, h.open) : null,
     open: known ? part(h.open, h.close) : null,
-    late: known && h.late ? part(h.close, h.late) : null,
     now: min >= 240 && min <= 1380 ? [at(min), null] : null
   };
 }
@@ -215,9 +214,9 @@ if (typeof document !== "undefined" && document.getElementById("live-state")) (f
     store = row ? storeFromData(data, row) : null;
     storeSelect.value = row ? page : "";
     remember(row ? stateSelect.value + "|" + page : "");
-    set("note", store ? "This warehouse\u2019s own hours, read from Costco.com on " + holidayLongDate(parseHolidayDate(data.checked)).replace(/^\w+, /, "") + ". Costco can change them." : "Usual U.S. hours, in your time zone. Pick your warehouse for its own.");
+    set("note", store ? "Its own hours, read from Costco.com " + holidayLongDate(parseHolidayDate(data.checked)).replace(/^\w+, /, "") + "." : "Usual U.S. hours.");
     link.href = store ? "https://www.costco.com/w/-/" + store.page : "/costco-hours/";
-    link.textContent = store ? "Its page on Costco.com" : "All store hours and exceptions";
+    link.textContent = store ? "Costco page" : "All store hours";
     if (store) link.rel = "nofollow noopener"; else link.removeAttribute("rel");
     draw();
   }
@@ -225,7 +224,7 @@ if (typeof document !== "undefined" && document.getElementById("live-state")) (f
     var state = stateSelect.value;
     storeSelect.disabled = true;
     storeSelect.textContent = "";
-    storeSelect.add(new Option(state ? "Loading\u2026" : "Pick a state first", ""));
+    storeSelect.add(new Option(state ? "Loading\u2026" : "Your warehouse", ""));
     if (!state) { choose(""); return; }
     (data ? Promise.resolve(data) : fetch("/warehouse-hours.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })).then(function (d) {
       data = d;
@@ -238,7 +237,7 @@ if (typeof document !== "undefined" && document.getElementById("live-state")) (f
     }).catch(function () {
       choose("");
       storeSelect.options[0].textContent = "Did not load";
-      set("note", "The warehouse list did not load. Pick the state again. These are the usual U.S. hours.");
+      set("note", "List did not load, so these are usual U.S. hours. Pick the state again.");
     });
   }
   stateSelect.addEventListener("change", function () { fillStores(""); });
