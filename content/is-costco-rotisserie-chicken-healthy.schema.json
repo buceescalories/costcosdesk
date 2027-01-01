@@ -1,0 +1,110 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, mostly. It is high in protein (19 g per 3 oz), low in carbs (0 g), and cheap at $4.99 for a 3-pound bird. The catch is sodium: 460 mg per 3-ounce serving, or 20% of the daily limit, plus a 10-ingredient brine. It is a high-protein, moderately processed convenience food — far from junk food, but not the same as a plain chicken you roast at home."
+      },
+      "name": "Is Costco rotisserie chicken healthy?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "460 milligrams per 3-ounce serving on the label — 20% of the 2,300 mg recommended daily limit. A 6-ounce portion is about 920 mg, or 40% of the day. Consumer Reports lab-tested two samples at 112 mg and 194 mg, so the real figure on your plate is probably lower than the label, but the label is the safe number to plan around."
+      },
+      "name": "How much sodium is in a Costco rotisserie chicken?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "140 calories per 3-ounce serving on the label. At the label rate, a whole 3-pound bird is about 2,240 calories across roughly 16 servings. A 3-ounce serving of skinless breast is about 116 calories (USDA figure), and a 3-ounce serving of thigh with skin is about 198 calories."
+      },
+      "name": "How many calories are in a Costco rotisserie chicken?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The skin is not poisonous, but it is where most of the fat lives. Taking it off a breast portion saves about 40 calories per 3 ounces (156 down to 116) and cuts the fat from 7.0 g to 2.4 g, while the protein barely changes (23 g to 24 g). The skin makes little difference to sodium, because the brine runs through the meat."
+      },
+      "name": "Is the skin on Costco rotisserie chicken bad for you?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ten ingredients, from the label: whole chicken, water, salt, sodium phosphate, modified food starch, potato dextrin, carrageenan, sugar, dextrose, and spice extractives. There is no MSG on the list. The ingredients are naturally gluten-free."
+      },
+      "name": "What ingredients are in Costco rotisserie chicken?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On flavour, no — Consumer Reports' testers rated Sam's Club best overall in June 2026. On sodium they are close: 460 mg per 3 oz for Costco vs 430 mg for Sam's Club on the label. On price they are a penny apart ($4.99 vs $4.98 for a 3-pound bird). Sam's Club brine is simpler — no carrageenan listed — while Costco's lists carrageenan."
+      },
+      "name": "Is Costco rotisserie chicken better than Sam's Club?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in law since December 23, 2026: Section 4101 of H.R. 11270 made hot rotisserie chicken SNAP-eligible, the one exception to the hot-food rule. But USDA guidance and register coding may lag — as of December 29, 2026, USDA's page still listed hot food as excluded — so the register may still decline it. Cold, packaged rotisserie chicken meat in the refrigerated deli section is SNAP-eligible. The full answer is on our Does Costco Take EBT? page."
+      },
+      "name": "Can you buy Costco rotisserie chicken with EBT?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3 to 4 days, refrigerated. Store it within two hours of buying it, and reheat leftovers to 165°F (74°C) inside before eating."
+      },
+      "name": "How long does Costco rotisserie chicken last in the fridge?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the ingredients are naturally gluten-free. That is a guide-reported fact, not a claim Costco itself makes on the label."
+      },
+      "name": "Is Costco rotisserie chicken gluten-free?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. MSG (monosodium glutamate) is not listed as an ingredient on the label."
+      },
+      "name": "Does Costco rotisserie chicken have MSG?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The first ingredient on the label is whole chicken — a real 3-pound bird, cooked in the warehouse. The brine (salt, sodium phosphate, carrageenan and the rest) is injected to keep it moist, which is why the label lists 10 ingredients instead of one."
+      },
+      "name": "Are Costco rotisserie chickens real chicken?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The standard Kirkland Signature rotisserie chicken is not sold as organic and is not certified organic. Costco's organic chicken is packaged raw chicken, such as Kirkland Signature organic chicken breasts. The rotisserie birds are raised without routine antibiotics important to human medicine, and no added hormones — the USDA prohibits hormones in all US poultry."
+      },
+      "name": "Is Costco rotisserie chicken organic?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you eat the right part and skip the skin. A 3-ounce serving of skinless breast is about 116 calories with 24 grams of protein (USDA figure) — high protein, low calorie, and 0 grams of carbs on the label. The traps are sodium (460 mg per 3 oz on the label) and portion size: stick to 3 to 4 ounces and pair it with vegetables, not salty sides."
+      },
+      "name": "Is Costco rotisserie chicken good for weight loss?"
+    }
+  ]
+}

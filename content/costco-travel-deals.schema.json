@@ -1,0 +1,102 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Costco Travel worth it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most members, yes — on vacation packages, cruises and rental cars, where the Shop Card, the Executive 2% and the bundled extras beat most competitors. It is weaker for hotel-only stays and flights, and it offers little for travellers who chase airline or hotel elite status. It is not worth joining Costco for one trip alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Costco Travel work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco Travel is a members-only booking service. You search and book at costcotravel.com or by phone at 1-866-921-7925, and you need your membership number at checkout. Costco negotiates packages and rates with suppliers, adds extras on top, and handles the booking. You pay Costco, not the hotel or cruise line directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco Travel price match?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Its own pricing FAQ says: \"At Costco Travel, we don't offer price matching. Instead, our experienced buyers negotiate the best deals for you, guaranteeing exclusive member benefits such as Costco Shop Cards and complimentary breakfast.\" If you find a lower price on Costcotravel.com after booking, call Costco Travel — the change may require rebooking the package or cruise, and penalties may apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Digital Costco Shop Card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Digital Costco Shop Card is Costco store credit included with many Costco Travel bookings — every cruise sailing and many vacation packages. It arrives by email about 10 days after your vacation or cruise starts (up to 30 days after a rental car), one card per room, only for completed travel. You spend it on merchandise at any Costco warehouse in the US and Canada, or online at Costco.com."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is the Costco Shop Card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the trip — the amount is calculated during booking and shown upfront. Dated examples: $201 on a six-night Cancun package for two (Price of Travel, Aug 2026), $112 on a Maui trip (same test), $91 on a two-night Cancun stay and $252 on a five-night Costa Rica stay (Planetware, Aug 2026), $269 on a Live Aqua Cancun package (UpgradedPoints, June 2026)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco Travel include flights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flights come only inside a vacation package. Costco Travel does not sell standalone airfare. If you want a flight alone, book it elsewhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Costco Travel cheaper than Expedia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sometimes. In Price of Travel's August 2026 test of three identical trips, Costco won in Cancun (by $73 after the $201 Shop Card) and in Maui (by about $46 after the card and a $150 resort credit), and lost decisively in Paris. The only way to know for your trip is to price the identical trip both ways, with the Shop Card and credits counted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco Travel offer cruises?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — major lines including Royal Caribbean, Celebrity, Norwegian, Princess, Holland America, Carnival and Disney Cruise Line. Every sailing comes with a Digital Costco Shop Card, and some offer onboard credit. Cruise prices exclude government taxes and fees, administrative fees, port expenses, gratuities, and fuel surcharges."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you need a Costco membership to use Costco Travel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You must be a Costco member who lives in the United States, and you need your membership number at checkout. Gold Star costs $65 a year; Executive costs $130 a year. There is no senior discount on membership — the $65 and $130 tiers are the same for everyone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you cancel a Costco Travel booking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the product. Hotel-only stays carry no fees to change or cancel unless you are within the hotel's penalty period. Online rental car reservations can be cancelled free of charge (a cancelled reservation can't be reinstated). Vacation packages and cruises carry supplier fees after booking, and some airline ticket rules prohibit changes. Always read the cancellation terms on your own confirmation before you book."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco Travel give Executive members 2% back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Executive Members earn a 2% annual reward on eligible Costco Travel purchases, earned and applied after travel is completed. The base is the eligible price only — it excludes taxes, fees, surcharges, gratuities, trip protection, port charges and third-party add-ons — and it shares one $1,250 yearly cap with everything else an Executive Member buys at Costco. Your Executive status must be active when travel starts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I book a rental car through Costco Travel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Search at costcotravel.com or call 1-866-921-7925 (Monday to Friday 5 a.m. to 7 p.m. Pacific, Saturday and Sunday 6 a.m. to 5 p.m. Pacific). The primary driver must be a Costco member. One additional driver fee is waived at participating locations (Alamo, Avis, Budget and Enterprise in the US). There are no prepaid rates online — you pay at the counter — and there is no charge to cancel an online reservation."
+      }
+    }
+  ]
+}

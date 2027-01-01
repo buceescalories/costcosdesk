@@ -1,0 +1,102 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the Costco Auto Program work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Register on costcoauto.com with your ZIP code and the car you want, and the program issues an authorization code and refers you to one approved dealer for that make and model. The dealer's Authorized Dealer Contact sets an appointment and shows you the Costco Member-Only Price Sheet with your prearranged price. You are under no obligation to buy. The dealer sells you the car, signs the contract, and transfers the title."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco sell cars?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco does not sell automobiles. The Costco Auto Program is operated by Affinity Auto Programs, Inc., an independent company, not a Costco affiliate. It connects members with participating franchised dealers that offer prearranged pricing, and the dealer sells you the car."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Costco Auto Program worth it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most active Costco members who are ready to buy or lease soon, yes — use it as a priced baseline and a lower-friction dealer path. It is an excellent process for buyers who hate haggling, and the member-only incentives plus the 15% parts-and-service perk can add real dollars. But it is not a guarantee of the lowest out-the-door price — a skilled negotiator shopping multiple dealers can beat the Costco number, so compare the out-the-door price in writing before you sign."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much can you save with the Costco Auto Program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco's own claim is about $1,000 on average per new vehicle. Individual deals in 2026 ranged from a few hundred dollars to manufacturer member incentives of $1,000 to $1,250 on specific models, and the live Volvo and Volkswagen specials (expiring January 4, 2027) add $1,000 to $2,000 on select models. Reddit users reported $500 to $3,500. The saving depends on the car, the dealer, and the local market — it is a program average, not a promise about your car."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Costco Member-Only Price Sheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the written sheet the dealer shows you with your prearranged, no-haggle price. It comes in two forms: one lists pricing for all models the dealer carries, and the other gives a price for the specific VIN you chose, with any manufacturer incentives or rebates applied. Prices are not shown online — you have to go to the dealership to see your price sheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco Auto Program cover used cars?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the program covers new and pre-owned cars, buying or leasing. All pre-owned vehicles in the program go through inspections by a specialist, and the program's own pages say they are rigorously inspected and reconditioned, typically with a factory-backed warranty extension. The pre-negotiated pricing is clearest for new and certified pre-owned vehicles; for a regular used car, check the price sheet rather than assuming the prearranged price applies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you lease a car through Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The program covers buying or leasing, new and pre-owned. The lease is arranged with the participating dealer, the same as a purchase — the program itself does not finance the lease."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you negotiate the Costco price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — the vehicle price on the Member-Only Price Sheet is prearranged and non-negotiable, and Costco does not negotiate individual transactions. But the rest of the deal is still yours to handle: the trade-in value, the financing, and the add-ons are all separate, and you can negotiate or refuse them. Get the out-the-door price in writing and compare it with other local quotes before you sign."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco offer financing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Costco Auto Program does not finance the purchase. Your loan or lease is arranged through the dealer or your own bank or credit union. Dealers often add 1% to 2% onto loans they facilitate, so a pre-approved loan from your own bank is worth having before you walk in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you trade in your car through Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, through the participating dealer. The dealer appraises your old car and offers you a value — that value is whatever the dealer offers, not set by Costco, and the program does not negotiate it for you. You can accept it, ask the dealer to reconsider, or sell the car privately instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a fee to use the Costco Auto Program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The program charges members no fee. The only cost is the Costco membership itself: Gold Star or Business $65 a year, Executive $130 a year. There is no free membership for seniors — the $65 and $130 tiers are the same for everyone. Dealers pay a participation fee to be in the program; the amount is not published."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who runs the Costco Auto Program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Affinity Auto Programs, Inc., an independent company, not an affiliate of Costco Wholesale Corporation. The program's Terms of Use (last updated February 2019) and privacy policy (updated February 12, 2025) say so, and a banner on costcoauto.com reads \"This site is operated by a third party, not by Costco.\" The program's phone number is 1-800-755-2519."
+      }
+    }
+  ]
+}

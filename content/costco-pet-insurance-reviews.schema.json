@@ -1,0 +1,102 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Costco pet insurance good?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as a policy — and with a real caveat. Professional reviewers score it 4.0 to 4.6 out of 5 (NerdWallet 4.6, MarketWatch 4.4, MoneyGeek 4.42 for dogs and 4.23 for cats, U.S. News 4.0), and the Pet Cloud app scores 4.8 out of 5 on the App Store. The caveat is the claims experience: customers on ConsumerAffairs rate Figo 1.2 out of 5 on 312 reviews, and MoneyGeek ranks it worst of 18 insurers for claims appeals. Buy it for the price and the cover — and go in with your vet records in order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Figo rated 1.2 stars on ConsumerAffairs but 4.1 on PetInsuranceReview?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because they measure different populations. PetInsuranceReview's 4.1 out of 5 comes from 2,877 verified policyholders who sought out a comparison platform to rate their insurer. ConsumerAffairs' 1.2 out of 5 comes from 312 reviewers, 91% of whom gave one star — people who found the platform because something went wrong. Trustpilot sits in between at 3.3 out of 5 on about 2,390 reviews, and Figo invites reviews there, which skews positive. The scores are not contradictory; they measure different groups of people."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do people complain about most?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claim denials, above all — the dominant theme across Reddit, the BBB, and ConsumerAffairs. Pre-existing condition disputes appear most often: routine problems like ear infections or diarrhea denied because something similar appeared in old records. Then slow reimbursements and repeated requests for records, and an appeals process that rarely reverses a denial. Renewal increases are the other recurring complaint — one BBB complainant's premium went from $38 to $69 a month at the first renewal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco pet insurance deny a lot of claims?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no published denial rate, so nobody can give you a percentage — any guide that does is guessing. What the evidence does show is a consistent pattern: denials concentrate on pre-existing conditions (symptom-based, from the last 12 months of records), diagnostic tests classified as wellness, and waiting-period edge cases. The pattern is predictable enough to prepare for: get your pet's full records before you buy, ask your vet for a dated letter on any symptom's first appearance, and file the orthopedic waiver within 30 days if your dog is at risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I appeal a denied claim — and does it ever work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you can appeal, and the process is: get the denial in writing with the policy clause it relies on; appeal in writing within 90 days of the explanation of benefits, by email to support@figopetinsurance.com with your reasons and supporting documents; Figo reviews it within 30 days; a second appeal is allowed within 30 days, only with new documents; after that, complain to your state insurance department. Be honest about the odds: MoneyGeek ranks Costco worst of 18 insurers for claims appeals, and says it rarely reverses a pre-existing-condition decision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does Figo take to pay a claim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two clocks. Figo's 2025 claims data says most claims close in about 3 working days. Figo's own FAQ says it will process a claim within 30 days of receiving all required information, with a goal of 7–10 business days. The gap is the records check: a first claim needs records from two years before the policy started and can take 7 to 14 business days if those records aren't already on file. File within 180 days of the treatment date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Costco pet insurance the same as Figo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — it is a Figo policy, sold through the Costco Insurance Agency with a 15% member discount. The policy is produced and administered by Figo Pet Insurance, LLC, and underwritten by Independence American Insurance Company. Costco does not underwrite insurance or pay claims, and a denied claim is argued with Figo, not with a Costco warehouse desk. The full relationship is on our Costco Pet Insurance page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Figo's BBB rating?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "B, with accreditation since May 1, 2016. The BBB lists 101 complaints against Figo Pet Insurance, LLC in the last 3 years, and 31 in the last 12 months — concentrated on claim denials. The BBB's customer star rating is 1 out of 5 from 29 reviews (MarketWatch, May 2026), which is a small sample: the B grade is the company's rating for complaint handling, the 1 star is what 29 angry customers thought of it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco pet insurance raise premiums at renewal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Premiums move with age and breed every year, and the increases can be large: one BBB complainant's 3-year-old dog's premium went from $38 to $69 a month at the first renewal, nearly 100%. MoneyGeek separately warns that renewal changes, especially premium increases, don't always reach you before your new term starts. Figo says it does not raise premiums for filing claims — but age and breed move the price whether or not you claimed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Pet Cloud app any good?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — it is the best-rated thing in the whole Figo picture. The Pet Cloud app scores 4.8 out of 5 on the App Store from 9,839 ratings, and NerdWallet calls its features unique. Claims, records, and 24/7 vet chat all live in the app, and MoneyGeek calls the claim submission process one of the easiest it scored. The app is the one part of the experience almost nobody complains about."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Costco pet insurance worth it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For existing Costco members with a young or middle-aged pet and a clean 12-month medical history, yes — below-average pricing, genuinely good inclusions, and a rare 100% reimbursement option. For non-members, run the break-even math first (the discount alone pays for a $65 Gold Star membership only once your annual premium passes $433.33). The general membership rule, including the ways non-members can still shop at Costco, is on our Do You Need a Membership to Shop at Costco? page. And if your pet has noted symptoms in the last 12 months, or you need direct vet pay or an accident-only plan, look elsewhere. The full membership math is on our Is a Costco Membership Worth It? page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who underwrites Costco pet insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Independence American Insurance Company (NAIC #26581), a Delaware insurer — AM Best A- (Excellent), stable outlook as of December 2025. The policy is produced and administered by Figo Pet Insurance, LLC, and sold through the Costco Insurance Agency. The underwriter's regulatory record — a 2025 California consent order and a $163,050 Vermont penalty in 2022 — is in the \"The Underwriter's Record\" section above."
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As of the December 2, 2026 check of Costco's own Hearing Aid Center page, $1,599.99 a pair for the Philips HearLink 9060, Rexton Reach R Plus, and Sennheiser Sonite Rise, and $1,699.99 a pair for the Jabra Enhance Pro 30. Each price is for a pair of rechargeable aids with a charger. Prices vary by state, custom earmolds cost extra, and you need a Costco membership ($65 Gold Star or $130 Executive a year)."
+      },
+      "name": "How much do hearing aids cost at Costco?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for members 18 and older. Costco lists a \"Free Hearing Test\" to determine if you can be helped by hearing aids. The test takes about an hour in a private sound booth and is done by a licensed hearing instrument specialist. You do need a paid Costco membership for the test."
+      },
+      "name": "Is the Costco hearing test free?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free hearing test is for members 18 and older, and you must be a Costco member to make an appointment, get your hearing tested, or buy hearing aids. That is the opposite of the eye exam, which needs no membership — only the glasses do."
+      },
+      "name": "Do I need a Costco membership for a hearing test?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the store locator on Costco.com, click \"Show Filter Options\", and check the box beside \"Hearing Aids\". Enter your city, state, or ZIP code, click \"Find\", and call the center directly to schedule an appointment. Fill in Costco's patient intake form (English or Spanish) before you go, and bring your membership card, a list of your medications, and any past hearing test results. You can't order hearing aids online from Costco."
+      },
+      "name": "How do I book a Costco hearing test?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About an hour, according to Costco. It happens in a private sound booth and has four steps: intake, an ear check, a tone test, and speech tests. The specialist then explains your results and tells you whether hearing aids might help."
+      },
+      "name": "How long does a Costco hearing test take?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four prescription lines: Philips HearLink 9060 (made by Demant), Rexton Reach R Plus (made by WS Audiology), Jabra Enhance Pro 30 (made by GN), and Sennheiser Sonite Rise (made by Sonova). A fifth line, the Starkey-made SoundGear AMP 2, is in a limited pilot at select centers. Costco makes none of them, and its Kirkland Signature hearing aids were discontinued in October 2022."
+      },
+      "name": "What hearing aid brands does Costco sell?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco does not accept insurance for hearing aids and does not process insurance claims in its stores. You pay the full cost up front, and then you can ask your plan about reimbursement. Original Medicare doesn't pay for hearing aids; some Medicare Advantage plans include a hearing aid benefit. Costco hearing aids are FSA and HSA eligible."
+      },
+      "name": "Does Costco accept insurance for hearing aids?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "180 days. Costco's hearing care products page lists a 180-day return policy with a full refund — the longest trial window in mainstream hearing aid retail, roughly four times a typical over-the-counter trial. Wear the aids in the places that matter to you within the first few weeks and go back for adjustments while the window is open. A loss-and-damage replacement can't be returned for a refund."
+      },
+      "name": "How long can I try Costco hearing aids before returning them?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on who you ask. HearingTracker reports that Costco hearing aids are no longer locked since 2022, so any provider with the brand's fitting software can adjust them — though they may charge for their time. Several independent audiology clinics say Costco aids are still locked to Costco's proprietary software and an outside audiologist cannot reprogram them. If you might move or switch providers later, ask before you buy."
+      },
+      "name": "Are Costco hearing aids locked?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco lists its prices for a pair only, so no single-aid price is published. Ask your Hearing Aid Center whether it sells a single aid and at what price. The $800 to $850 per-ear figure is the pair price divided by two, not a single-aid price."
+      },
+      "name": "Can I buy just one hearing aid at Costco?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco's free hearing test is for members 18 and older. Children need an audiologist or a pediatric ENT — ask your pediatrician for a referral to a pediatric audiologist."
+      },
+      "name": "Does Costco sell hearing aids for children?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four steps, in a private sound booth, taking about an hour: intake (your hearing health, medical history, noise exposure, and where you most want to hear better), an ear check (an otoscopic look inside your ear canal and at your eardrum), a tone test (sounds at different pitches to find the quietest level you can hear at each pitch), and speech tests (the softest level at which you can hear speech, and how well you understand words at a comfortable level). The specialist then explains your results."
+      },
+      "name": "What does the Costco hearing test include?"
+    }
+  ]
+}

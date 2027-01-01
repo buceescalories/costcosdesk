@@ -1,0 +1,78 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally no. The official policy only allows price adjustments within 30 days of purchase. Some members report getting one after 30 days if the item is still on sale or if the warehouse makes an exception, but that is not a right under the policy."
+      },
+      "name": "Will Costco do a price adjustment after 30 days?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if the price drops within 30 days of your purchase. Ask at the membership desk for warehouse purchases, or submit a Price Match request online for Costco.com purchases."
+      },
+      "name": "Does Costco give money back if the price goes down?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the sale starts within 30 days of your purchase, you can ask for a price adjustment for the difference. If the sale is a dated promotion, your request must also fall inside the promotion dates."
+      },
+      "name": "What happens if I buy something at Costco and it goes on sale after?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Online orders go through the Price Match form on Costco.com. Warehouse purchases are handled at the membership desk of the warehouse where you bought the item."
+      },
+      "name": "Can you do price adjustments at Costco?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Online: Costco.com, Customer Service, Price Match form — membership number, email, order number, item number, quantities. In-store: receipt and membership card to the membership desk."
+      },
+      "name": "How do I ask for a price adjustment at Costco?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, within 30 days, as a price adjustment (credit), not as a return. The item stays with you. If you later return the item, the credit is deducted from your refund."
+      },
+      "name": "Can I get a refund if the price drops after purchase?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco does not price match with other businesses or retailers. It only adjusts its own prices."
+      },
+      "name": "Does Costco price match other stores?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for Costco.com orders, through the Price Match request form. Warehouse purchases cannot be processed online."
+      },
+      "name": "Does Costco do price adjustments online?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for most merchandise. Costco's satisfaction guarantee refunds your purchase price with no stated deadline, so you can return the item and buy it again at the lower price. It does not work for electronics past 90 days from receipt, or for non-refundable items such as precious metals, Shop Cards, and gift cards. If you already took a price-adjustment credit, it is deducted from your refund."
+      },
+      "name": "Can I return an item and buy it again at the lower price?"
+    }
+  ]
+}

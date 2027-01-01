@@ -1,0 +1,78 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All Costco warehouse locations in the United States accept EBT cards for SNAP-eligible food, per Costco's own customer service page. You still need a membership, and EBT does not work at the gas station, on Costco.com, or at the food court."
+      },
+      "name": "Does Costco take EBT?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SNAP-eligible food: fruits and vegetables, meat, poultry, and fish, dairy products, breads and cereals, snack foods and non-alcoholic beverages, and seeds and plants that grow food. Hot food (except hot rotisserie chicken, eligible in law since December 23, 2026, though registers may lag), alcohol, tobacco, vitamins and medicines, pet food, and all non-food items are not covered."
+      },
+      "name": "What can I buy at Costco with EBT?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Food court items are hot and ready to eat, and SNAP does not cover food that is hot at the point of sale. Viral TikTok videos showing EBT working at food court kiosks appear to be isolated system errors, not policy."
+      },
+      "name": "Can I use EBT at the Costco food court?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in law since December 23, 2026: Section 4101 of H.R. 11270 (the Farm, Food, and National Security Act of 2026) made hot rotisserie chicken SNAP-eligible, with no later start date. But USDA guidance and store register coding may lag — as of December 29, 2026, USDA's eligible-foods page still listed hot food as excluded — so the register may still decline it. A cold, packaged rotisserie chicken from the refrigerated deli section is eligible, and so are raw, frozen, and canned chicken."
+      },
+      "name": "Can I buy a rotisserie chicken with EBT at Costco?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco.com does not accept EBT. You can use EBT for Costco Same-Day delivery, which runs through Instacart, for SNAP-eligible groceries."
+      },
+      "name": "Can I use EBT on Costco.com?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add your EBT card in the Costco app or on the Same-Day website, and add a credit or debit card too — it covers taxes, tips, bottle deposits, and non-EBT items. Eligible items show \"SNAP\" under their price, and you enter your EBT PIN after placing the order."
+      },
+      "name": "Can I use EBT for Costco Same-Day delivery?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Only members may buy items in the warehouse, and EBT does not change that. You can shop as a guest with a member and use your own EBT card, or shop through Costco Same-Day delivery, which requires a membership too."
+      },
+      "name": "Do I need a Costco membership to use EBT?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A membership is not food, so SNAP cannot pay for it. The Gold Star membership is $65 a year and the Executive membership is $130 a year, payable by cash, debit, Visa, or a Costco Shop Card."
+      },
+      "name": "Can I pay for a Costco membership with EBT?"
+    },
+    {
+      "@type": "Question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Members report that they do — Reddit users say EBT purchases still count toward the Executive membership's 2% annual reward, up to $1,250 a year. Costco's own pages do not state this, so treat it as member-reported, not official. You cannot pay for the membership itself with SNAP."
+      },
+      "name": "Do EBT purchases count toward the Executive 2% reward?"
+    }
+  ]
+}
