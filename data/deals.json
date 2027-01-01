@@ -1,0 +1,16 @@
+{
+  "valid_from": "2026-12-21",
+  "valid_to": "2027-01-18",
+  "checked": "2027-01-01",
+  "source": "https://www.costco.com/o/-/warehouse-savings",
+  "items": [
+    {"type": "Grocery", "name": "Chobani 20g Protein Greek Yogurt", "detail": "Variety pack, 16 x 6.7 oz", "big": "$12.99", "small": "after $6 off", "where": "Warehouse only", "item": "1920008"},
+    {"type": "Grocery", "name": "Starbucks Pike Place ground coffee", "detail": "Medium roast, 32 oz", "big": "$6 off", "small": "", "where": "Warehouse and online", "item": "1911105"},
+    {"type": "Automotive", "name": "Michelin tires", "detail": "Any set of 4, installation included", "big": "$80 off", "small": "", "where": "Warehouse and online", "item": ""},
+    {"type": "Appliances", "name": "Dyson V10 Konical cordless vacuum", "detail": "With car cleaning kit", "big": "$150 off", "small": "", "where": "Warehouse and online", "item": "6264351"},
+    {"type": "Pets", "name": "Blue Buffalo Life Protection dog food", "detail": "Chicken and brown rice, 38 lb", "big": "$15 off", "small": "", "where": "Warehouse only", "item": "1344105"},
+    {"type": "Baby", "name": "Huggies Plus Diapers", "detail": "Sizes 1 to 7", "big": "$10 off", "small": "", "where": "Warehouse and online", "item": ""},
+    {"type": "Grocery", "name": "Kirkland Signature Organic K-Cup Pods", "detail": "120 count, four roasts", "big": "$8 off", "small": "", "where": "Warehouse and online", "item": ""},
+    {"type": "Beauty", "name": "Cetaphil Moisturizing Cream", "detail": "20 oz + 16 oz", "big": "$14.99", "small": "after $5 off", "where": "Warehouse and online", "item": "1695155"}
+  ]
+}

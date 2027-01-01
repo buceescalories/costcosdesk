@@ -116,3 +116,16 @@ python3 -m http.server --directory public 8000   # preview at http://localhost:8
 ```
 
 Requires Python 3 only. No pip installs, no Node, no network.
+
+## The live homepage
+
+- **Savings:** `data/deals.json` holds the current offers from Costco's
+  Warehouse Savings page, with the dates they run. When Costco starts a new
+  round, replace the items and the dates and push. After `valid_to` the cards
+  hide themselves, so an old price is never shown.
+- **Open or closed now:** worked out in the browser by `templates/live.js`
+  from the hours and holiday calendar in `templates/tools.js`.
+- **Recalls:** `functions/api/recalls.js` reads the U.S. Consumer Product
+  Safety Commission and keeps the answer for six hours. `data/recalls.json`
+  is the built-in list shown if that fails.
+- **Card pictures:** `assets/images/thumb/<slug>.jpg`, 640 by 360.

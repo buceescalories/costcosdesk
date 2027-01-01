@@ -369,6 +369,7 @@ def collect_guides():
             "label": meta.get("label") or re.split(r"[:?]", title)[0],
             "topic": meta.get("topic", ""),
             "description": meta.get("description", ""),
+            "checked": meta.get("last_verified", ""),
         }
     topics = []
     for topic_id, name, entries in TOPICS:
@@ -401,6 +402,56 @@ def nav_html(topics):
         + guide_links(guides) + "</ul></li>" for tid, name, guides in topics) + "</ul>"
 
 
+# The picture on each homepage topic card. A new topic uses its first guide.
+TOPIC_PICTURES = {
+    "payment": "does-costco-take-apple-pay", "gas": "costco-gas-hours",
+    "health": "costco-eye-exam", "services": "costco-travel-deals",
+}
+
+
+def thumb(slug):
+    """Small picture for a homepage card, or nothing when there is none."""
+    src = "/assets/images/thumb/" + slug + ".jpg"
+    if not os.path.exists(src[1:]):
+        return ""
+    return '<img src="' + src + '" alt="" width="640" height="360" loading="lazy">'
+
+
+def topic_card(tid, name, group):
+    return ('<section class="topic" id="' + tid + '">' + thumb(TOPIC_PICTURES.get(tid, group[0]["slug"]))
+            + "<h3>" + name + "</h3><ul>" + guide_links(group) + "</ul></section>")
+
+
+def homepage_tokens(guides):
+    """Savings, recalls and recently checked guides for the homepage."""
+    esc = html_lib.escape
+    with open(os.path.join("data", "deals.json"), encoding="utf-8") as f:
+        deals = json.load(f)
+    with open(os.path.join("data", "recalls.json"), encoding="utf-8") as f:
+        recalls = json.load(f)
+    month_day = lambda iso: long_date(iso).rsplit(",", 1)[0]
+    cards = "\n".join(
+        '<li class="deal"><p class="deal-type">' + esc(d["type"]) + "</p><p class=\"deal-price\"><strong>"
+        + esc(d["big"]) + "</strong>" + (" " + esc(d["small"]) if d["small"] else "") + "</p><h3>"
+        + esc(d["name"]) + "</h3><p>" + esc(d["detail"]) + '</p><p class="deal-where">' + esc(d["where"])
+        + (". Item " + esc(d["item"]) if d["item"] else "") + "</p></li>" for d in deals["items"])
+    recent = sorted(guides, key=lambda g: g["checked"], reverse=True)[:4]
+    return {
+        "{{deals_from}}": deals["valid_from"], "{{deals_to}}": deals["valid_to"],
+        "{{deals_checked}}": long_date(deals["checked"]), "{{deals_source}}": esc(deals["source"]),
+        "{{deals_until}}": "Through " + month_day(deals["valid_to"]),
+        "{{deal_cards}}": cards,
+        "{{latest_recall}}": esc(recalls[0]["title"]),
+        "{{recalls_checked}}": "Updated " + month_day(deals["checked"]),
+        "{{recall_list}}": "\n".join(
+            '<li><time datetime="' + r["date"] + '">' + month_day(r["date"]) + '</time><a href="'
+            + esc(r["url"]) + '" rel="nofollow noopener">' + esc(r["title"]) + "</a></li>" for r in recalls),
+        "{{recent_guides}}": "\n".join(
+            '<li><a href="/' + g["slug"] + '/">' + thumb(g["slug"]) + "<strong>" + esc(g["label"], quote=False)
+            + "</strong><span>Checked " + month_day(g["checked"]) + "</span></a></li>" for g in recent),
+    }
+
+
 def site_tokens(topics):
     """Values shared by every page, filled in from the guides themselves."""
     guides = [g for _, _, group in topics for g in group]
@@ -412,9 +463,9 @@ def site_tokens(topics):
             '<li><a href="/#' + tid + '">' + name + "</a></li>" for tid, name, _ in topics),
         "{{guide_count}}": str(len(guides)),
         "{{guide_directory}}": "\n".join(
-            '<section class="shelf" id="' + tid + '"><h2>' + name + "</h2><ul>"
-            + guide_links(group) + "</ul></section>" for tid, name, group in topics),
+            topic_card(tid, name, group) for tid, name, group in topics),
         "{{search_index}}": json.dumps(index, ensure_ascii=False).replace("</", "<\\/"),
+        **homepage_tokens(guides),
     }
 
 
@@ -535,6 +586,8 @@ def build_page(path, template, topics, tokens):
         out_path = os.path.join(OUT_DIR, slug, "index.html")
 
     page_html = template
+    if slug == "index":  # the homepage has the email form higher up
+        page_html = page_html.replace("{{newsletter}}", "")
     page_html = page_html.replace("{{site_name}}", SITE_NAME)
     page_html = page_html.replace("{{title}}", html_lib.escape(title))
     page_html = page_html.replace("{{description}}", html_lib.escape(description))
@@ -663,7 +716,7 @@ def write_llms(pages):
 
 def copy_static():
     """Copy the CSS, the tools JS and the icon into public/."""
-    for name in ("style.css", "tools.js", "favicon.svg"):
+    for name in ("style.css", "tools.js", "live.js", "favicon.svg"):
         src = os.path.join(TEMPLATE_DIR, name)
         dst = os.path.join(OUT_DIR, name)
         if os.path.exists(src):
@@ -671,15 +724,9 @@ def copy_static():
                 data = f.read()
             with open(dst, "wb") as f:
                 f.write(data)
-    # Page images: assets/images/ -> public/assets/images/
-    images_src = os.path.join("assets", "images")
-    if os.path.isdir(images_src):
-        images_dst = os.path.join(OUT_DIR, "assets", "images")
-        os.makedirs(images_dst, exist_ok=True)
-        for name in sorted(os.listdir(images_src)):
-            src = os.path.join(images_src, name)
-            if os.path.isfile(src):
-                shutil.copyfile(src, os.path.join(images_dst, name))
+    # Page images and their small versions: assets/images/ -> public/assets/images/
+    shutil.copytree(os.path.join("assets", "images"), os.path.join(OUT_DIR, "assets", "images"),
+                    dirs_exist_ok=True)
 
 
 def main():
