@@ -19,6 +19,7 @@ Very little.
 
 - **Analytics, soon.** We plan to add Google Analytics so we can see which pages people read and which search terms bring them here. It is not live yet. When it goes live, Google will set cookies and collect standard visit data: which pages you viewed, how long you stayed, what kind of device you used, and roughly where you are (country or region, not your street). We will use that only to improve the site.
 - **Emails you send us.** If you email us, we have your email address and whatever you wrote. We use it only to answer you. We do not sell it, rent it, or add it to any list.
+- **Your warehouse, on your own device.** If you pick a warehouse on the homepage, your browser remembers it so the hours are ready next time. It is never sent to us. Choose "Usual U.S. hours" to clear it.
 - **Email updates, if you sign up.** If you enter your address in the updates form, we store the address and the date you signed up, and nothing else. We use it only to send you Costco updates. You can [delete it yourself](/email-updates/) at any time.
 
 ## What we never collect
