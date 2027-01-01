@@ -46,7 +46,8 @@ TOPICS = [
         ("does-costco-take-apple-pay", "Does Costco take Apple Pay?"),
         ("does-costco-take-mastercard", "Does Costco take Mastercard?"),
     ]),
-    ("hours", "Holiday hours", [
+    ("hours", "Store hours", [
+        ("costco-hours", "Store hours: open now?"),
         ("costco-holiday-hours", "Holiday hours and closed days"),
         ("is-costco-open-on-memorial-day", "Is Costco open on Memorial Day?"),
         ("is-costco-open-on-july-4th", "Is Costco open on July 4th?"),
@@ -316,6 +317,20 @@ TOOL_RE = re.compile(r'<!--\s*tool:([a-z0-9-]+)\s*-->')
 
 # Price-calculator example, recomputed at every build so it is always
 # "10 days ago": paid $49.99, now $39.99 -> $10.00 refund, 20 days left.
+STORE_HOURS = os.path.join("data", "warehouse-hours.json")
+
+
+def store_hours_tokens():
+    """State choices, warehouse count and date for the open-now tool."""
+    with open(STORE_HOURS, encoding="utf-8") as f:
+        data = json.load(f)
+    return {
+        "{{sh_states}}": "\n        ".join(f'<option value="{s}">{s}</option>' for s in data["states"]),
+        "{{sh_count}}": str(sum(map(len, data["states"].values()))),
+        "{{sh_checked}}": long_date(data["checked"]),
+    }
+
+
 def price_example_tokens():
     today = date.today()
     bought = today - timedelta(days=10)
@@ -326,6 +341,7 @@ def price_example_tokens():
         "{{pa_example_date}}": fmt(bought),
         "{{pa_last_date}}": fmt(last),
         "{{pa_days_left}}": str((last - today).days),
+        **store_hours_tokens(),
         "{{rt_last_date}}": long_date((bought + timedelta(days=90)).isoformat()),
     }
 
@@ -726,6 +742,7 @@ def copy_static():
                 data = f.read()
             with open(dst, "wb") as f:
                 f.write(data)
+    shutil.copyfile(STORE_HOURS, os.path.join(OUT_DIR, "warehouse-hours.json"))
     # Page images and their small versions: assets/images/ -> public/assets/images/
     shutil.copytree(os.path.join("assets", "images"), os.path.join(OUT_DIR, "assets", "images"),
                     dirs_exist_ok=True)
