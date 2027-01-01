@@ -76,6 +76,7 @@ TOPICS = [
         ("costco-price-adjustment", "Price adjustment"),
         ("costco-car-buying", "Car buying"),
         ("costco-travel-deals", "Travel deals"),
+        ("costco-dog-food", "Dog food"),
         ("costco-pet-insurance", "Pet insurance"),
         ("costco-pet-insurance-reviews", "Pet insurance reviews"),
         ("best-costco-mattress", "Best mattress"),
@@ -721,31 +722,27 @@ def write_sitemap(pages):
         f.write("\n".join(lines) + "\n")
 
 
+# Every crawler is allowed. These are also named one by one, because some
+# site checkers look for the name and some bots only obey a group of their own.
+ROBOTS_ALLOWED = (
+    ("Search engines", ("Googlebot", "Googlebot-Image", "Bingbot", "DuckDuckBot",
+                        "Applebot", "YandexBot")),
+    ("AI search and chat assistants", ("OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot",
+                                       "Claude-User", "PerplexityBot", "Perplexity-User",
+                                       "DuckAssistBot", "MistralAI-User", "Amazonbot",
+                                       "meta-externalfetcher")),
+    ("AI training crawlers", ("GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended",
+                              "meta-externalagent", "CCBot")),
+)
+
+
 def write_robots():
-    content = (
-        "User-agent: *\n"
-        "Allow: /\n"
-        "\n"
-        "# AI crawlers are welcome: the site is open to Google and AI bots.\n"
-        "User-agent: GPTBot\n"
-        "Allow: /\n"
-        "\n"
-        "User-agent: ClaudeBot\n"
-        "Allow: /\n"
-        "\n"
-        "User-agent: Google-Extended\n"
-        "Allow: /\n"
-        "\n"
-        "User-agent: CCBot\n"
-        "Allow: /\n"
-        "\n"
-        "User-agent: PerplexityBot\n"
-        "Allow: /\n"
-        "\n"
-        "Sitemap: " + SITE_URL + "/sitemap.xml\n"
-    )
+    lines = ["User-agent: *", "Allow: /", ""]
+    for group, bots in ROBOTS_ALLOWED:
+        lines += ["# " + group] + ["User-agent: " + b for b in bots] + ["Allow: /", ""]
+    lines.append("Sitemap: " + SITE_URL + "/sitemap.xml")
     with open(os.path.join(OUT_DIR, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(content)
+        f.write("\n".join(lines) + "\n")
 
 
 def write_llms(pages):

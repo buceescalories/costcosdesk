@@ -1,0 +1,55 @@
+<div class="tool" id="dog-food-calculator">
+  <h2>What Will It Cost to Feed Your Dog?</h2>
+  <p>Enter your dog's weight and pick a Costco dog food. You can change the price to match your shelf tag.</p>
+  <div class="tool-fields">
+    <label for="df-weight">Your dog's weight (lb)
+      <input type="number" id="df-weight" min="2" step="1" value="50">
+    </label>
+    <label for="df-type">Your dog
+      <select id="df-type">
+        <option value="neutered" selected>Adult, spayed or neutered</option>
+        <option value="intact">Adult, not spayed or neutered</option>
+        <option value="easy">Inactive or gains weight easily</option>
+        <option value="puppy">Puppy (rough guide)</option>
+      </select>
+    </label>
+    <label for="df-food">Food
+      <select id="df-food">
+        <option value="small">Small Formula Chicken &amp; Vegetable (20 lb)</option>
+        <option value="chicken" selected>Adult Chicken, Rice &amp; Vegetable (25 lb)</option>
+        <option value="lamb">Adult Lamb, Rice &amp; Vegetable (25 lb)</option>
+        <option value="mature">Mature 7+ Chicken, Rice &amp; Egg (25 lb)</option>
+        <option value="ndpuppy">Nature's Domain Puppy Chicken &amp; Pea (20 lb)</option>
+        <option value="puppy">Puppy Chicken, Rice &amp; Vegetable (20 lb)</option>
+        <option value="beef">Nature's Domain Beef &amp; Sweet Potato (25 lb)</option>
+        <option value="ancient">Nature's Domain Turkey &amp; Ancient Grains (25 lb)</option>
+        <option value="ndsmall">Nature's Domain Small Breed Salmon &amp; Lentil (20 lb)</option>
+        <option value="salmon">Nature's Domain Salmon &amp; Sweet Potato (25 lb)</option>
+        <option value="turkey">Nature's Domain Turkey &amp; Sweet Potato (25 lb)</option>
+        <option value="other">Another food (enter its label)</option>
+      </select>
+    </label>
+    <label for="df-price">Price of the bag ($)
+      <input type="number" id="df-price" min="0" step="0.01" value="24.99">
+    </label>
+    <label for="df-bag">Bag size (lb)
+      <input type="number" id="df-bag" min="0" step="0.1" value="25">
+    </label>
+    <label for="df-kcalkg">Calories per kg (on the bag)
+      <input type="number" id="df-kcalkg" min="0" step="1" value="3754">
+    </label>
+    <label for="df-kcalcup">Calories per cup (on the bag)
+      <input type="number" id="df-kcalcup" min="0" step="1" value="393">
+    </label>
+  </div>
+  <p><button type="button" id="df-calc" class="tool-button">Show the cost</button></p>
+  <div class="tool-result" id="df-result" aria-live="polite">
+    <p><strong>About $20.78 a month to feed a 50 lb dog.</strong></p>
+    <p>About 1,164 calories a day, or 3.0 cups of this food.</p>
+    <p>One bag lasts about 36 days. That is $0.68 a day and $249.40 a year.</p>
+    <p>You pay $1.00 a pound, or $0.59 per 1,000 calories.</p>
+    <p class="tool-note">An estimate. A dog can need up to 50% more or less than the formula says. Follow the bag and your vet.</p>
+  </div>
+  <p class="tool-example">Example shown: a 50 lb neutered adult dog on Kirkland Adult Chicken, at the Costco.com price on January 2, 2027.</p>
+</div>
+<script src="/tools.js" defer></script>

@@ -1571,6 +1571,35 @@ if (typeof document !== "undefined") {
       renderPpc(); // sync the pre-rendered example with live values
     }
 
+    // --- Dog food cost calculator ---
+    var dfFood = document.getElementById("df-food");
+    var dfResult = document.getElementById("df-result");
+    if (dfFood && dfResult) {
+      var dfEl = function (id) { return document.getElementById("df-" + id); };
+      var renderDf = function () {
+        var r = dogFoodCalc(dfEl("weight").value, dfEl("type").value, dfFood.value,
+          dfEl("bag").value, dfEl("price").value, dfEl("kcalkg").value, dfEl("kcalcup").value);
+        var html = "<p><strong>" + escapeHtml(r.message) + "</strong></p>";
+        (r.details || []).forEach(function (line) { html += "<p>" + escapeHtml(line) + "</p>"; });
+        html += "<p class=\"tool-note\">An estimate. A dog can need up to 50% more or less than the formula says. Follow the bag and your vet.</p>";
+        dfResult.innerHTML = html;
+      };
+      dfFood.addEventListener("change", function () {
+        var f = DOG_FOODS[dfFood.value];
+        if (f) {
+          dfEl("bag").value = f.lb; dfEl("price").value = f.price.toFixed(2);
+          dfEl("kcalkg").value = f.kcalKg; dfEl("kcalcup").value = f.kcalCup;
+        }
+        renderDf();
+      });
+      dfEl("type").addEventListener("change", renderDf);
+      ["weight", "bag", "price", "kcalkg", "kcalcup"].forEach(function (id) {
+        dfEl(id).addEventListener("input", renderDf);
+      });
+      dfEl("calc").addEventListener("click", renderDf);
+      renderDf();
+    }
+
     // --- Tool 27: Which Costco Mattress Fits You? sleeper matcher + true-cost calculator ---
     var mfcPosition = document.getElementById("mfc-position");
     var mfcWeight = document.getElementById("mfc-weight");
@@ -3820,6 +3849,62 @@ function clubWinCheck(household, monthlySpend, gasGallons, travelType, hearingAi
 }
 
 /* ------------------------------------------------------------------ */
+/* Dog food cost calculator (costco-dog-food)                          */
+/* Calories, bag sizes and prices: Costco.com, Jan 2, 2027.            */
+/* Need = 70 x kg^0.75 x factor (Pet Nutrition Alliance table).        */
+/* ------------------------------------------------------------------ */
+
+var DOG_FOODS = {
+  small: { name: "Kirkland Small Formula Chicken & Vegetable", lb: 20, price: 19.99, kcalKg: 3754, kcalCup: 362, adultOnly: true },
+  chicken: { name: "Kirkland Adult Chicken, Rice & Vegetable", lb: 25, price: 24.99, kcalKg: 3754, kcalCup: 393, adultOnly: true },
+  lamb: { name: "Kirkland Adult Lamb, Rice & Vegetable", lb: 25, price: 26.49, kcalKg: 3653, kcalCup: 373, adultOnly: true },
+  mature: { name: "Kirkland Mature 7+ Chicken, Rice & Egg", lb: 25, price: 25.99, kcalKg: 3529, kcalCup: 330, adultOnly: true },
+  ndpuppy: { name: "Nature's Domain Puppy Chicken & Pea", lb: 20, price: 21.99, kcalKg: 3650, kcalCup: 414, adultOnly: false },
+  puppy: { name: "Kirkland Puppy Chicken, Rice & Vegetable", lb: 20, price: 22.99, kcalKg: 3761, kcalCup: 390, adultOnly: false },
+  beef: { name: "Nature's Domain Beef & Sweet Potato", lb: 25, price: 27.99, kcalKg: 3510, kcalCup: 398, adultOnly: false },
+  ancient: { name: "Nature's Domain Turkey & Ancient Grains", lb: 25, price: 29.99, kcalKg: 3650, kcalCup: 414, adultOnly: false },
+  ndsmall: { name: "Nature's Domain Small Breed Salmon & Lentil", lb: 20, price: 24.99, kcalKg: 3640, kcalCup: 413, adultOnly: false },
+  salmon: { name: "Nature's Domain Salmon & Sweet Potato", lb: 25, price: 31.99, kcalKg: 3580, kcalCup: 406, adultOnly: false },
+  turkey: { name: "Nature's Domain Turkey & Sweet Potato", lb: 25, price: 31.99, kcalKg: 3560, kcalCup: 404, adultOnly: false }
+};
+var DOG_FACTORS = { neutered: 1.6, intact: 1.8, easy: 1.3, puppy: 2.5 };
+
+function dogFoodCalc(weightLb, type, foodId, bagLb, bagPrice, kcalKg, kcalCup) {
+  var w = parseFloat(weightLb), lb = parseFloat(bagLb), price = parseFloat(bagPrice);
+  var perKg = parseFloat(kcalKg), perCup = parseFloat(kcalCup);
+  if ([w, lb, price, perKg, perCup].some(isNaN)) {
+    return { status: "incomplete", message: "Fill in your dog's weight and every bag detail to see the cost." };
+  }
+  if (w < 2 || w > 250) {
+    return { status: "invalid", message: "Enter a weight between 2 and 250 pounds." };
+  }
+  if (lb <= 0 || price <= 0 || perKg <= 0 || perCup <= 0) {
+    return { status: "invalid", message: "Bag size, price and calories must be more than 0." };
+  }
+  var kcal = 70 * Math.pow(w * 0.45359237, 0.75) * (DOG_FACTORS[type] || 1.6);
+  var bagKcal = lb * 0.45359237 * perKg;
+  var days = bagKcal / kcal, perDay = price / days;
+  var month = perDay * 365 / 12, year = perDay * 365;
+  var cups = kcal / perCup, food = DOG_FOODS[foodId];
+  var details = [
+    "About " + Math.round(kcal).toLocaleString("en-US") + " calories a day, or " + cups.toFixed(1) + " cups of this food.",
+    "One bag lasts about " + (days < 1 ? "less than 1 day" : Math.floor(days).toLocaleString("en-US") + (Math.floor(days) === 1 ? " day" : " days")) + ". That is " + money(perDay) + " a day and " + money(year) + " a year.",
+    "You pay " + money(price / lb) + " a pound, or " + money(price / bagKcal * 1000) + " per 1,000 calories."
+  ];
+  if (type === "puppy" && food && food.adultOnly) {
+    details.push("Check the food: this recipe is made for adult dogs only. For a puppy, pick a puppy recipe or a Nature's Domain food.");
+  }
+  if (type === "puppy") {
+    details.push("A puppy's needs change every few weeks. Use the feeding chart on the bag and ask your vet.");
+  }
+  if (days > 90) {
+    details.push("This bag would stay open for more than three months. A smaller bag will be fresher.");
+  }
+  return { status: "ok", message: "About " + money(month) + " a month to feed a " + w + " lb dog.", details: details,
+    kcal: kcal, cups: cups, days: days, month: month };
+}
+
+/* ------------------------------------------------------------------ */
 /* TOOL 26 — "How Many Pumpkin Pies Do I Need?" servings calculator    */
 /* Facts (all from the page #26 brief, read 29 Dec 2026): the pie is   */
 /* $5.99 in-warehouse, unchanged since 2021 (CostContessa, last price  */
@@ -4506,6 +4591,7 @@ if (typeof module !== "undefined" && module.exports) {
     travelPriceCompare: travelPriceCompare,
     clubWinCheck: clubWinCheck,
     pumpkinPieCalc: pumpkinPieCalc,
+    dogFoodCalc: dogFoodCalc,
     mattressFitCheck: mattressFitCheck,
     pharmacyOpenCheck: pharmacyOpenCheck,
     returnCheck: returnCheck,
