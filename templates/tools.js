@@ -1321,6 +1321,24 @@ if (typeof document !== "undefined") {
       renderPic(); // sync the pre-rendered example with live values
     }
 
+    // --- Tool 30: Can I Return It to Costco? ---
+    var rtItem = document.getElementById("rt-item");
+    if (rtItem) {
+      var rtDate = document.getElementById("rt-date");
+      var rtWhere = document.getElementById("rt-where");
+      var renderRt = function () {
+        var d = new Date();
+        var today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+        rtDate.max = today;
+        var r = returnCheck(rtItem.value, rtDate.value, rtWhere.value, today);
+        document.getElementById("rt-result").innerHTML = "<p><strong>" + escapeHtml(r.message) + "</strong></p>"
+          + r.details.map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
+      };
+      document.getElementById("rt-check").addEventListener("click", renderRt);
+      [rtItem, rtDate, rtWhere].forEach(function (el) { el.addEventListener("change", renderRt); });
+      renderRt();
+    }
+
     // --- Tool 22: Will Reviewers Complain About YOUR Situation? ---
     var crcAge = document.getElementById("crc-age");
     var crcSymptoms = document.getElementById("crc-symptoms");
@@ -4259,6 +4277,62 @@ function foodCourtNutrition(mainKey, extraKey, dessertKey, drinkKey, calorieGoal
   };
 }
 
+/* ------------------------------------------------------------------ */
+/* TOOL 30: "Can I Return It to Costco?"                               */
+/* Facts: Costco Customer Service answers 1191, 712, 6874, 9289, 1213, */
+/* 6942, 9231 and 754, read January 1, 2027. The 90 days run from the  */
+/* day the member received the item. Dates are "YYYY-MM-DD".           */
+/* ------------------------------------------------------------------ */
+var RETURN_COUNTER = "Take it to the returns counter at any Costco warehouse.";
+var RETURN_ONLINE = "Or start the return on Costco.com under Orders & Returns. You do not pay return shipping.";
+var RETURN_NO_FORM = "The Costco.com return form does not take this, so go to a warehouse or contact Costco.";
+var RETURN_BRING = "Bring your membership card, the receipt if you have it, and every part that came with it.";
+var RETURN_RULES = {
+  electronics: { days: 90, online: RETURN_ONLINE + " Apple products are the exception: go to a warehouse or contact Costco.", late: "Past 90 days it is a warranty question. Contact Costco Technical & Warranty Services or the manufacturer." },
+  appliance: { days: 90, online: RETURN_ONLINE + " Large items are collected by the carrier.", late: "Costco extends the manufacturer's warranty on major appliances to two years, so ask Costco Technical & Warranty Services for help." },
+  cart: { days: 90, place: "Follow the return steps on the product page.", late: "Ask Costco or the manufacturer about the warranty." },
+  general: { online: RETURN_ONLINE },
+  mattress: { online: RETURN_ONLINE + " A mattress delivered by freight is collected by the carrier." },
+  food: { online: "Perishable food cannot use the Costco.com return form, so take it to a warehouse." },
+  diamond: { online: RETURN_NO_FORM, extra: "For a diamond over 1 carat, bring the IGI or GIA certificate. You first get a Jewelry Credit Memo while a Costco gemologist inspects it." },
+  optical: { place: "Take them to the Optical Department, not the general returns line.", online: "If you cannot get to a warehouse, contact Costco with your order number." }
+};
+var RETURN_FIXED = {
+  hearing: ["ask", "Ask your Hearing Aid Center.", ["Costco's return policy gives no number of days for hearing aids. It says to contact the center.", "Other guides report 180 days. Ask the center to put your last day in writing."]],
+  tires: ["ask", "It depends on the warranty.", ["Costco says tires and batteries may come with their own limited warranty.", "New tires ordered online: tell the Tire Center when they arrive, for an immediate refund."]],
+  alcohol: ["ask", "It depends on your state.", ["Costco does not take back alcohol or cigarettes where the law forbids it.", "Call your warehouse before you go."]],
+  custom: ["no", "No, unless it was made wrong.", ["Custom-made orders cannot be returned or refunded.", "If it does not meet the specifications, Costco offers a warranty repair or a replacement."]],
+  final: ["no", "No. Costco does not refund these.", ["Precious metals, Shop Cards, gift cards and tickets are non-refundable."]]
+};
+
+function returnCheck(item, dateIso, where, todayIso) {
+  var fixed = RETURN_FIXED[item];
+  if (fixed) return { status: fixed[0], message: fixed[1], details: fixed[2] };
+  var rule = RETURN_RULES[item];
+  if (!rule) return { status: "incomplete", message: "Pick what you bought.", details: [] };
+  var steps = [rule.place || RETURN_COUNTER];
+  if (where === "online" && rule.online) steps.push(rule.online);
+  if (rule.extra) steps.push(rule.extra);
+  steps.push(RETURN_BRING);
+  if (!rule.days) {
+    return { status: "yes", message: "Yes. Costco gives no deadline for this.",
+      details: ["It falls under Costco's satisfaction guarantee. That is not a promise for any item of any age, so go sooner rather than later."].concat(steps) };
+  }
+  var got = parseHolidayDate(dateIso), today = parseHolidayDate(todayIso);
+  if (got === null) return { status: "incomplete", message: "Enter the day you received it.", details: ["This item has a 90-day limit that starts on that day."] };
+  if (got > today) return { status: "invalid", message: "That day is in the future. Enter the day you received it.", details: [] };
+  var last = got + rule.days * 86400000;
+  var left = Math.round((last - today) / 86400000);
+  var p = holidayDateParts(last);
+  var day = HOLIDAY_MONTHS[p.month] + " " + p.day + ", " + p.year;
+  if (left < 0) return { status: "no", message: "No. The 90 days ended on " + day + ".", details: [rule.late], lastDay: day, daysLeft: left };
+  var note = left === 0 ? "Today is the last day." : "You have " + left + (left === 1 ? " day" : " days") + " left.";
+  var c = classifyHolidayDate(last);
+  if (c.kind === "closed") note += " Warehouses are closed that day for " + c.name + ", so go earlier.";
+  return { status: "yes", message: "Yes, until " + day + ".",
+    details: ["That is 90 days from the day you received it. " + note].concat(steps), lastDay: day, daysLeft: left };
+}
+
 /* Node export for testing. */
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
@@ -4292,6 +4366,7 @@ if (typeof module !== "undefined" && module.exports) {
     pumpkinPieCalc: pumpkinPieCalc,
     mattressFitCheck: mattressFitCheck,
     pharmacyOpenCheck: pharmacyOpenCheck,
+    returnCheck: returnCheck,
     EXEC_PERKS: EXEC_PERKS,
     WORKAROUND_FEE: WORKAROUND_FEE,
     FOOD_ITEMS: FOOD_ITEMS,

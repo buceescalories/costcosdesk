@@ -90,7 +90,7 @@ Costco does not have a sleep trial. No 30 nights, no 100 nights, no number at al
 
 Three facts from Costco's own pages (return policy document CU2573, published Oct 2, 2025; online returns guide CU1439, published Mar 16, 2026 — both read Dec 2026):
 
-1. **There is no separate mattress return policy.** Mattresses fall under the general guarantee.
+1. **There is no separate mattress return policy.** Mattresses fall under the [general guarantee](/costco-return-policy/).
 2. **The 90-day rule does not apply to mattresses.** The 90-day limit covers TVs, computers, major appliances, and other electronics. Mattresses are not on the exceptions list.
 3. **Returning one costs you nothing in shipping.** Online orders can go back to any warehouse, or you can start the return on Costco.com. The refund goes to the original payment method, **including shipping and handling**, and there is **no return shipping charge**. A delivered mattress is picked up the same way it arrived, and the carrier contacts you within **5–7 business days** to schedule. You cannot reschedule within 72 hours of the pickup.
 

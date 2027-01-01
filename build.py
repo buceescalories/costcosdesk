@@ -71,6 +71,7 @@ TOPICS = [
         ("are-costco-hearing-aids-good", "Are the hearing aids good?"),
     ]),
     ("services", "Services", [
+        ("costco-return-policy", "Return policy"),
         ("costco-price-adjustment", "Price adjustment"),
         ("costco-car-buying", "Car buying"),
         ("costco-travel-deals", "Travel deals"),
@@ -325,6 +326,7 @@ def price_example_tokens():
         "{{pa_example_date}}": fmt(bought),
         "{{pa_last_date}}": fmt(last),
         "{{pa_days_left}}": str((last - today).days),
+        "{{rt_last_date}}": long_date((bought + timedelta(days=90)).isoformat()),
     }
 
 
