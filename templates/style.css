@@ -291,16 +291,19 @@ code { font-size: 0.9em; }
 .founder p { margin: 0.25rem 0 0.5rem; }
 .founder .founder-role { margin: 0; color: var(--muted); font-size: 0.9375rem; }
 
-/* Email updates, above the footer (shown when NEWSLETTER is set in build.py) */
+/* Email updates, above the footer and the removal form on /email-updates/ */
 .updates { padding: 2.5rem 0; border-top: 4px solid var(--accent); background: var(--surface); }
 .updates .wrap { display: grid; gap: 1.5rem; }
 .updates h2 { margin: 0 0 0.375rem; color: var(--heading); }
 .updates p { margin: 0; }
-.updates label { display: block; margin-bottom: 0.375rem; color: var(--heading); font-weight: 700; }
+.updates label, .updates-remove label { display: block; margin-bottom: 0.375rem; color: var(--heading); font-weight: 700; }
 .updates-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.updates input { flex: 1 1 200px; min-width: 0; height: 50px; padding: 0 0.75rem; border: 1px solid #aeb8c7; border-radius: 0; background: #ffffff; color: var(--text); font: 400 1rem var(--font); }
-.updates input:focus { border-color: var(--link); outline: 2px solid var(--link); }
-.updates button { min-height: 50px; padding: 0 1.5rem; border: 0; background: var(--brand); color: #ffffff; font: 700 1.0625rem var(--font); cursor: pointer; }
-.updates button:hover { background: var(--brand-dark); }
+.updates input, .updates-remove input { flex: 1 1 200px; min-width: 0; height: 50px; padding: 0 0.75rem; border: 1px solid #aeb8c7; border-radius: 0; background: #ffffff; color: var(--text); font: 400 1rem var(--font); }
+.updates input:focus, .updates-remove input:focus { border-color: var(--link); outline: 2px solid var(--link); }
+.updates button, .updates-remove button { min-height: 50px; padding: 0 1.5rem; border: 0; background: var(--brand); color: #ffffff; font: 700 1.0625rem var(--font); cursor: pointer; }
+.updates button:hover, .updates-remove button:hover { background: var(--brand-dark); }
 .updates .updates-note { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
 @media (min-width: 800px) { .updates .wrap { grid-template-columns: 1fr 1fr; align-items: center; } }
+.updates-trap { position: absolute; left: -9999px; }
+.updates-status { padding: 1rem 1.25rem; border-left: 5px solid var(--accent); background: var(--surface); }
+.updates-remove { max-width: 520px; }

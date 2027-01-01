@@ -2,14 +2,15 @@
   <div class="wrap">
     <div>
       <h2 id="updates-title">Get Costco updates by email</h2>
-      <p>Price changes, holiday hours and new guides. Unsubscribe any time.</p>
+      <p>Price changes, holiday hours and new guides. You can <a href="/email-updates/">leave the list</a> any time.</p>
     </div>
-    <form action="{{newsletter_action}}" method="post">
+    <form action="/api/updates" method="post">
       <label for="updates-email">Your email</label>
       <div class="updates-row">
-        <input id="updates-email" type="email" name="{{newsletter_field}}" required autocomplete="email" placeholder="you@example.com">
+        <input id="updates-email" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
         <button type="submit">Subscribe</button>
       </div>
+      <div class="updates-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="updates-note">We use your address only for these updates. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
     </form>
   </div>

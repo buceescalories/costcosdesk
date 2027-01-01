@@ -1,15 +1,15 @@
 ---
 title: "Privacy Policy — Costco's Desk"
-description: "What Costco's Desk collects (almost nothing), what it never collects, and how to reach us. No accounts, no payments, no sign-ups."
+description: "What Costco's Desk collects (almost nothing), what it never collects, and how to reach us. No accounts and no payments."
 slug: privacy-policy
-date: 2026-12-29
-last_verified: 2026-12-29
+date: 2027-01-01
+last_verified: 2027-01-01
 noindex: true
 ---
 
 # Privacy Policy
 
-Last updated: December 29, 2026.
+Last updated: January 1, 2027.
 
 This site is a reading site. You read pages. That is almost the whole privacy story.
 
@@ -19,19 +19,20 @@ Very little.
 
 - **Analytics, soon.** We plan to add Google Analytics so we can see which pages people read and which search terms bring them here. It is not live yet. When it goes live, Google will set cookies and collect standard visit data: which pages you viewed, how long you stayed, what kind of device you used, and roughly where you are (country or region, not your street). We will use that only to improve the site.
 - **Emails you send us.** If you email us, we have your email address and whatever you wrote. We use it only to answer you. We do not sell it, rent it, or add it to any list.
+- **Email updates, if you sign up.** If you enter your address in the updates form, we store the address and the date you signed up, and nothing else. We use it only to send you Costco updates. You can [delete it yourself](/email-updates/) at any time.
 
 ## What we never collect
 
-- **No accounts.** There is nothing to sign up for.
+- **No accounts.** You never need one to read a page.
 - **No payments.** We sell nothing and take no card details.
-- **No forms.** There is no contact form on this site. The only way to reach us is email.
+- **No contact form.** The only way to reach us is email.
 - **No names, addresses, or phone numbers** unless you choose to put them in an email to us.
 
 ## Who else touches your visit
 
 Two services sit between you and this site:
 
-- **Cloudflare** hosts the site. It may log basic connection data (like your IP address) to keep the site fast and to block attacks. That is Cloudflare's own logging, under Cloudflare's privacy policy.
+- **Cloudflare** hosts the site and stores the email updates list for us. It may log basic connection data (like your IP address) to keep the site fast and to block attacks. That is Cloudflare's own logging, under Cloudflare's privacy policy.
 - **Google Analytics** (once added) will process visit data as described above, under Google's privacy policy.
 
 We do not share your data with anyone else. There is no advertising network on this site, and no data broker gets anything from us.
@@ -50,7 +51,7 @@ You can ask us to delete any email you sent us, and we will. You can also block 
 
 ## Changes
 
-If we ever start collecting something new — for example, if analytics goes live, or if we ever add a newsletter — we will update this page first and say so here. The date at the top tells you when it last changed.
+If we ever start collecting something new — for example, if analytics goes live, or if we add another form — we will update this page first and say so here. The date at the top tells you when it last changed.
 
 ## Contact
 

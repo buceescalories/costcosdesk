@@ -79,19 +79,6 @@ TOPICS = [
         ("best-costco-mattress", "Best mattress"),
     ]),
 ]
-# Email updates. The sign-up form stays hidden until "action" is filled in with
-# the form address from the newsletter service, because without one the emails
-# would go nowhere. Filling it in shows the form on every page and updates the
-# privacy policy at the same time.
-#   Buttondown: action "https://buttondown.com/api/emails/embed-subscribe/USERNAME", field "email"
-#   Mailchimp:  action is the long list-manage.com address in its form code, field "EMAIL"
-NEWSLETTER = {
-    "action": "",
-    "field": "email",
-    "service": "",   # its name, shown in the privacy policy, e.g. "Buttondown"
-    "since": "",     # the day it goes live, e.g. "2027-01-15"
-}
-
 # Pages that are not guides and so never appear in a topic.
 SITE_PAGES = ("index", "about-us", "contact-us")
 
@@ -363,49 +350,6 @@ def md_to_html_with_tools(md, tokens):
 
 
 # ---------------------------------------------------------------------------
-# Email updates
-# ---------------------------------------------------------------------------
-def newsletter_html():
-    """The sign-up form shown above the footer, or nothing while it is off."""
-    if not NEWSLETTER["action"]:
-        return ""
-    for key in ("field", "service", "since"):
-        if not NEWSLETTER[key]:
-            sys.exit('NEWSLETTER: fill in "' + key + '" as well')
-    return render_tool("newsletter", {
-        "{{newsletter_action}}": html_lib.escape(NEWSLETTER["action"], quote=True),
-        "{{newsletter_field}}": html_lib.escape(NEWSLETTER["field"], quote=True),
-    })
-
-
-def newsletter_privacy(text):
-    """Make the privacy policy match the form once the form is switched on."""
-    if not NEWSLETTER["action"]:
-        return text
-    since = NEWSLETTER["since"]
-    for old, new in (
-        ("No accounts, no payments, no sign-ups.", "No accounts, no payments."),
-        ("- **No forms.** There is no contact form on this site. The only way to reach us is email.",
-         "- **No contact form.** The only way to reach us is email."),
-        ("Last updated: December 29, 2026.", "Last updated: " + long_date(since) + "."),
-        ("There is nothing to sign up for.", "You never need one to read a page."),
-        ("Two services sit between you and this site:", "These services handle your visit:"),
-        ("We do not share your data with anyone else.",
-         "- **" + NEWSLETTER["service"] + "** stores your email address and sends the updates, only if you sign up.\n\n"
-         "We do not share your data with anyone else."),
-        ("## What we never collect",
-         "- **Email updates, if you sign up.** If you enter your address in the updates form, "
-         + NEWSLETTER["service"] + " stores it for us and we use it only to send you Costco updates. "
-         "Every email has an unsubscribe link.\n\n## What we never collect"),
-        ("or if we ever add a newsletter", "or if we add another form"),
-    ):
-        if text.count(old) != 1:
-            sys.exit("Privacy policy: could not update this line for the newsletter: " + old)
-        text = text.replace(old, new)
-    return re.sub(r"(?m)^(date|last_verified): .*$", r"\g<1>: " + since, text, count=2)
-
-
-# ---------------------------------------------------------------------------
 # Guides, topics and page furniture
 # ---------------------------------------------------------------------------
 def collect_guides():
@@ -542,8 +486,6 @@ def load_template():
 def build_page(path, template, topics, tokens):
     with open(path, encoding="utf-8") as f:
         raw = f.read()
-    if os.path.basename(path) == "privacy-policy.md":
-        raw = newsletter_privacy(raw)
     meta, body = parse_frontmatter(raw)
     slug = meta.get("slug", os.path.splitext(os.path.basename(path))[0])
     title = meta.get("title", slug)
@@ -745,7 +687,7 @@ def main():
     template = load_template()
     topics = collect_guides()
     tokens = site_tokens(topics)
-    tokens["{{newsletter}}"] = newsletter_html()
+    tokens["{{newsletter}}"] = render_tool("newsletter", {})
     pages = []
     md_files = sorted(
         f for f in os.listdir(CONTENT_DIR)
