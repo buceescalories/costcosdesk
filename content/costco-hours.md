@@ -5,7 +5,7 @@ slug: costco-hours
 date: 2027-01-01
 last_verified: 2027-01-01
 schema: costco-hours.schema.json
-image: /assets/images/costco-hours.jpg
+image: /assets/images/costco-hours.webp
 image_alt: "Chart of usual Costco hours: weekdays 10 AM to 8:30 PM, Saturday 9:30 AM to 7 PM, Sunday 10 AM to 6 PM, with Executive members from 9 AM every day"
 ---
 

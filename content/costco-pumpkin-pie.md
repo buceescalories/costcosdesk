@@ -5,8 +5,8 @@ slug: costco-pumpkin-pie
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-pumpkin-pie.schema.json
-image: /assets/images/costco-pumpkin-pie.jpg
-image_alt: "Illustration of a Costco pumpkin pie with one slice cut out, small pumpkins, and whipped cream beside it"
+image: /assets/images/costco-pumpkin-pie.webp
+image_alt: "Costco pumpkin pie: a whole pumpkin pie with whipped cream on a fall table"
 ---
 
 # Costco Pumpkin Pie: $5.99, 12 Inches, 58 Ounces — Price, Calories and How Long It Lasts (2026)

@@ -31,6 +31,10 @@ Three rules run through the whole site:
 
 Most pages carry a small tool built for that exact question — a gas-hours checker, a break-even calculator, a servings calculator for the pumpkin pie. The tools use only the verified facts on the page, and every one shows a worked example so you can see the math before you trust it.
 
+## About the pictures
+
+Most pictures at the top of our guides are made for this site to show the topic. They are not photos of a real Costco, so do not rely on a price, receipt or sign shown in one. The facts are in the text, with their sources.
+
 ## What we do not do
 
 We do not review products we have not researched. We do not publish prices from a single unverified source. We do not pretend a guide's guess is Costco's word. And we do not sell your attention — as of December 2026, this site earns no affiliate commissions. If that ever changes, the disclaimer will say so.

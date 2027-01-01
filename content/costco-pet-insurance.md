@@ -5,8 +5,8 @@ slug: costco-pet-insurance
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-pet-insurance.schema.json
-image: /assets/images/costco-pet-insurance.jpg
-image_alt: "Illustration of Costco pet insurance, showing a dog and cat protected under a shield with a heart and paw"
+image: /assets/images/costco-pet-insurance.webp
+image_alt: "Costco pet insurance: a dog owner sits with a golden retriever at a vet clinic"
 ---
 
 # Costco Pet Insurance: Figo Plans, the 15% Discount, and What It Actually Costs

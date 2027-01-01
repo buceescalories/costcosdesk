@@ -5,8 +5,8 @@ slug: costco-car-buying
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-car-buying.schema.json
-image: /assets/images/costco-car-buying.jpg
-image_alt: "Illustration of Costco car buying, showing a new car, an oversized key fob, and a handshake at a warehouse"
+image: /assets/images/costco-car-buying.webp
+image_alt: "Costco car buying: a new silver SUV in a bright dealership showroom"
 ---
 
 # Costco Car Buying: How the Auto Program Works, What You Save, and the Traps

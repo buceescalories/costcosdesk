@@ -5,7 +5,7 @@ slug: costco-return-policy
 date: 2027-01-01
 last_verified: 2027-01-01
 schema: costco-return-policy.schema.json
-image: /assets/images/costco-return-policy.jpg
+image: /assets/images/costco-return-policy.webp
 image_alt: "Chart of Costco return limits: most items have no stated deadline, electronics and major appliances have 90 days from delivery, and gold, gift cards, Shop Cards and tickets cannot be returned"
 ---
 

@@ -5,8 +5,8 @@ slug: is-costco-gas-cheaper
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: is-costco-gas-cheaper.schema.json
-image: /assets/images/is-costco-gas-cheaper.jpg
-image_alt: "Illustration asking is Costco gas cheaper, weighing two fuel pumps against gold coins on a balance scale"
+image: /assets/images/is-costco-gas-cheaper.webp
+image_alt: "Is Costco gas cheaper? A driver fills up an SUV at a warehouse gas station"
 ---
 
 # Is Costco Gas Cheaper? Yes — But the Saving Is Smaller Than the Headlines Say

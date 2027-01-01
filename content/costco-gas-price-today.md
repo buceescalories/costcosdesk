@@ -5,8 +5,8 @@ slug: costco-gas-price-today
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-gas-price-today.schema.json
-image: /assets/images/costco-gas-price-today.jpg
-image_alt: "Illustration of the Costco gas price today check, with a fuel pump, a blank phone screen, and a price tag"
+image: /assets/images/costco-gas-price-today.webp
+image_alt: "Costco gas price today: a close view of a red fuel pump with a car waiting behind it"
 ---
 
 # Costco Gas Price Today: How to Check Your Warehouse's Price

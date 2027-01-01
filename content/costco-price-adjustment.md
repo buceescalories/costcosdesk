@@ -5,8 +5,8 @@ slug: costco-price-adjustment
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-price-adjustment.schema.json
-image: /assets/images/costco-price-adjustment.jpg
-image_alt: "Illustration for a Costco price adjustment showing a receipt, a lower price tag, and coins returned to a shopper"
+image: /assets/images/costco-price-adjustment.webp
+image_alt: "Costco price adjustment: a receipt with a price adjustment line beside a stack of quarters on a service counter"
 ---
 
 # Costco Price Adjustment: How to Get Money Back Within 30 Days

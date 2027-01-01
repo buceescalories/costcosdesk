@@ -5,8 +5,8 @@ slug: does-costco-take-ebt
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: does-costco-take-ebt.schema.json
-image: /assets/images/does-costco-take-ebt.jpg
-image_alt: "Illustration answering does Costco take EBT, with a roasted chicken and groceries at a checkout beside a plain benefits card"
+image: /assets/images/does-costco-take-ebt.webp
+image_alt: "Does Costco take EBT? A card held to the reader at a checkout with milk, bread, produce and a rotisserie chicken"
 ---
 
 # Does Costco Take EBT? Yes — Here's What You Can (and Can't) Buy

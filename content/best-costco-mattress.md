@@ -5,8 +5,8 @@ slug: best-costco-mattress
 date: 2027-01-01
 last_verified: 2026-12-29
 schema: best-costco-mattress.schema.json
-image: /assets/images/best-costco-mattress.jpg
-image_alt: "Illustration of the best Costco mattress choices, showing a cozy bed with layered mattress cutaway and moon"
+image: /assets/images/best-costco-mattress.webp
+image_alt: "Best Costco mattress: a made bed with white bedding in a bright bedroom"
 ---
 
 # Best Costco Mattress: Which One to Buy, What It Costs, and How It Gets to Your Bedroom (2027)

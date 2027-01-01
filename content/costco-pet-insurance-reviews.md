@@ -5,8 +5,8 @@ slug: costco-pet-insurance-reviews
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-pet-insurance-reviews.schema.json
-image: /assets/images/costco-pet-insurance-reviews.jpg
-image_alt: "Illustration of Costco pet insurance reviews, showing a dog, five gold stars, and blank speech bubbles"
+image: /assets/images/costco-pet-insurance-reviews.webp
+image_alt: "Costco pet insurance reviews: a pet owner at home with a golden retriever and a cat"
 ---
 
 # Costco Pet Insurance Reviews: The 4.6-Star Scores and the 1.2-Star Complaints — Both Are True

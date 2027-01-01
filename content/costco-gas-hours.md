@@ -5,8 +5,8 @@ slug: costco-gas-hours
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-gas-hours.schema.json
-image: /assets/images/costco-gas-hours.jpg
-image_alt: "Illustration of Costco gas hours, showing a fuel pump and a waiting car at dawn beside a round wall clock"
+image: /assets/images/costco-gas-hours.webp
+image_alt: "Costco gas hours: cars at the pumps of a warehouse gas station at sunrise"
 ---
 
 # Costco Gas Hours: When the Pumps Open and Close

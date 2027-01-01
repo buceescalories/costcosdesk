@@ -5,8 +5,8 @@ slug: costco-membership-benefits-worth-it
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-membership-benefits-worth-it.schema.json
-image: /assets/images/costco-membership-benefits-worth-it.jpg
-image_alt: "Illustration of Costco membership benefits worth it, weighing a full cart of groceries against gold coins"
+image: /assets/images/costco-membership-benefits-worth-it.webp
+image_alt: "Is Costco membership worth it? Gold Star and Executive cards on a table beside a full cart of groceries"
 ---
 
 # Is a Costco Membership Worth It?

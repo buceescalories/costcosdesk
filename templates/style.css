@@ -142,7 +142,7 @@ h3 { font-size: 1.1875rem; margin: 1.75rem 0 0.5rem; }
 
 /* Guide pages ----------------------------------------------------------- */
 
-.guide-image { max-width: 1040px; margin: 0 auto; }
+.guide-image { max-width: 778px; margin: 0 auto; }
 .guide-image img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .guide { position: relative; max-width: 778px; margin: 0 auto; padding: 1.5rem 20px 2rem; background: #ffffff; }
 .crumbs { margin: 0 0 0.625rem; color: var(--muted); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -155,9 +155,9 @@ h3 { font-size: 1.1875rem; margin: 1.75rem 0 0.5rem; }
 .guide-body > p:first-child { color: var(--heading); font-size: 1.1563rem; line-height: 1.6; }
 
 @media (min-width: 860px) {
-  .guide-image { padding-top: 2.5rem; }
-  .guide-image img { aspect-ratio: 2 / 1; border-radius: var(--round); }
-  .guide-image + .guide { border-radius: var(--round) var(--round) 0 0; margin-top: -72px; padding: 2.25rem 24px 2rem; }
+  .guide-image { padding: 2rem 24px 0; }
+  .guide-image img { border-radius: var(--round); }
+  .guide-image + .guide { padding: 1.75rem 24px 2rem; }
   .guide { padding-top: 3.5rem; }
   .guide h1 { font-size: 2.25rem; }
   h2 { font-size: 1.625rem; }
@@ -431,7 +431,7 @@ code { font-size: 0.9em; }
 .directory .section-title, .tiers .section-title, .recent .section-title, .quick .section-title { margin-bottom: 1.25rem; }
 .method { background: var(--surface); }
 
-@media (min-width: 1040px) { .topic:last-child { grid-column: span 2; } .topic:last-child img { aspect-ratio: 3.75; object-fit: cover; object-position: 50% 70%; } .topic:last-child ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.75rem; } }
+@media (min-width: 1040px) { .topic:last-child { grid-column: span 2; } .topic:last-child img { aspect-ratio: 3.75; object-fit: cover; object-position: 50% 0; } .topic:last-child ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.75rem; } }
 @media (max-width: 719px) {
   .swipe { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(80%, 300px); gap: 1rem; margin: 0 -20px; padding: 0 20px 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 20px; }
   .swipe > * { scroll-snap-align: start; }

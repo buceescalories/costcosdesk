@@ -5,8 +5,8 @@ slug: do-you-need-a-membership-to-shop-at-costco
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: do-you-need-a-membership-to-shop-at-costco.schema.json
-image: /assets/images/do-you-need-a-membership-to-shop-at-costco.jpg
-image_alt: "Illustration asking do you need a membership to shop at Costco, with a shopper pausing at the warehouse door"
+image: /assets/images/do-you-need-a-membership-to-shop-at-costco.webp
+image_alt: "Do you need a membership to shop at Costco? A shopper shows a card to the door attendant at a warehouse entrance"
 ---
 
 # Do You Need a Membership to Shop at Costco?

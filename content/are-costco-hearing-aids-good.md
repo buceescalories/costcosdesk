@@ -5,8 +5,8 @@ slug: are-costco-hearing-aids-good
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: are-costco-hearing-aids-good.schema.json
-image: /assets/images/are-costco-hearing-aids-good.jpg
-image_alt: "Illustration asking are Costco hearing aids good, showing a smiling wearer, sound waves, and a checkmark"
+image: /assets/images/are-costco-hearing-aids-good.webp
+image_alt: "Are Costco hearing aids good? A pair of behind-the-ear hearing aids in an open charging case"
 ---
 
 # Are Costco Hearing Aids Good? Yes — for Most People. Here's Who Should Skip Them

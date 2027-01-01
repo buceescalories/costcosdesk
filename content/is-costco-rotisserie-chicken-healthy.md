@@ -5,8 +5,8 @@ slug: is-costco-rotisserie-chicken-healthy
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: is-costco-rotisserie-chicken-healthy.schema.json
-image: /assets/images/is-costco-rotisserie-chicken-healthy.jpg
-image_alt: "Illustration asking is Costco rotisserie chicken healthy, with roasted chicken, vegetables, and a scale"
+image: /assets/images/is-costco-rotisserie-chicken-healthy.webp
+image_alt: "Is Costco rotisserie chicken healthy? A whole roast chicken on a plate with salad, lemon and herbs"
 ---
 
 # Is Costco Rotisserie Chicken Healthy? Yes — But Watch the Sodium

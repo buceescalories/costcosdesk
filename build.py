@@ -429,10 +429,13 @@ TOPIC_PICTURES = {
 
 def thumb(slug):
     """Small picture for a homepage card, or nothing when there is none."""
-    src = "/assets/images/thumb/" + slug + ".jpg"
+    src = "/assets/images/thumb/" + slug + ".webp"
     if not os.path.exists(src[1:]):
         return ""
-    return '<img src="' + src + '" alt="" width="640" height="360" loading="lazy">'
+    with open(os.path.join(CONTENT_DIR, slug + ".md"), encoding="utf-8") as f:
+        alt = parse_frontmatter(f.read())[0].get("image_alt", "")
+    return ('<img src="' + src + '" alt="' + html_lib.escape(alt, quote=True)
+            + '" width="640" height="360" loading="lazy">')
 
 
 def topic_card(tid, name, group):
@@ -572,14 +575,31 @@ def build_page(path, template, topics, tokens):
     image_alt = meta.get("image_alt", "")
     og_image_html = image_html = ""
     if image:
+        small = image.replace(".webp", "-800.webp")
+        share = SITE_URL + image.replace("/images/", "/images/share/").replace(".webp", ".jpg")
+        alt = html_lib.escape(image_alt, quote=True)
         image_html = (
-            '<figure class="guide-image"><img src="' + html_lib.escape(image, quote=True)
-            + '" alt="' + html_lib.escape(image_alt, quote=True)
-            + '" width="1200" height="675" fetchpriority="high"></figure>\n'
+            '<figure class="guide-image"><img src="' + image + '" srcset="' + small + " 800w, "
+            + image + ' 1600w" sizes="(min-width: 778px) 730px, 100vw" alt="' + alt
+            + '" width="1600" height="900" fetchpriority="high"></figure>\n'
         )
+        # Link previews do not all read WebP, so they get a JPG copy. The page
+        # schema names the same picture as the main image for search engines.
         og_image_html = (
-            '<meta property="og:image" content="' + SITE_URL
-            + html_lib.escape(image, quote=True) + '">'
+            '<meta property="og:type" content="article">\n'
+            '<meta property="og:title" content="' + html_lib.escape(title, quote=True) + '">\n'
+            '<meta property="og:description" content="' + html_lib.escape(description, quote=True) + '">\n'
+            '<meta property="og:url" content="' + SITE_URL + "/" + slug + '/">\n'
+            '<meta property="og:image" content="' + share + '">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="675">\n'
+            '<meta property="og:image:alt" content="' + alt + '">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+            '<script type="application/ld+json">' + json.dumps({
+                "@context": "https://schema.org", "@type": "WebPage", "url": SITE_URL + "/" + slug + "/",
+                "name": title, "primaryImageOfPage": {
+                    "@type": "ImageObject", "url": SITE_URL + image, "width": 1600, "height": 900,
+                    "caption": image_alt}}, ensure_ascii=False) + "</script>"
         )
 
     # Optional per-page JSON-LD schema file (e.g. FAQPage), kept verbatim.
@@ -615,7 +635,8 @@ def build_page(path, template, topics, tokens):
     # out of the sitemap — they are never submitted for indexing.
     noindex = meta.get("noindex", "").strip().lower() == "true"
     robots_meta = (
-        '<meta name="robots" content="noindex">' if noindex else ""
+        '<meta name="robots" content="noindex">' if noindex
+        else '<meta name="robots" content="max-image-preview:large">'
     )
     page_html = page_html.replace("{{robots_meta}}", robots_meta)
     page_html = page_html.replace("{{og_image}}", og_image_html)
@@ -636,6 +657,7 @@ def build_page(path, template, topics, tokens):
         "last_verified": last_verified,
         "canonical": canonical,
         "noindex": noindex,
+        "image": image,
     }
 
 
@@ -674,12 +696,16 @@ def write_404(template, tokens):
 # ---------------------------------------------------------------------------
 def write_sitemap(pages):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+             ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for p in pages:
         lastmod = p["date"] or str(date.today())
         lines.append("  <url>")
         lines.append("    <loc>" + p["canonical"] + "</loc>")
         lines.append("    <lastmod>" + lastmod + "</lastmod>")
+        if p.get("image"):
+            lines.append("    <image:image><image:loc>" + SITE_URL + p["image"]
+                         + "</image:loc></image:image>")
         lines.append("  </url>")
     lines.append("</urlset>")
     with open(os.path.join(OUT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:

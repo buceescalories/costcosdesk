@@ -5,7 +5,7 @@ slug: costco-food-court-nutrition
 date: 2027-01-01
 last_verified: 2027-01-01
 schema: costco-food-court-nutrition.schema.json
-image: /assets/images/costco-food-court-nutrition.jpg
+image: /assets/images/costco-food-court-nutrition.webp
 image_alt: "Bar chart of Costco food court calories and sodium, from Costco's November 23, 2026 nutrition sheet: hot dog with bun 580 calories, pepperoni slice 650, cheese slice 710, chicken Caesar salad 780, chicken bake 790, turkey sandwich 820, chef salad 840, chicken strips with sauce 1,640"
 ---
 

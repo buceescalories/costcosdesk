@@ -5,8 +5,8 @@ slug: does-costco-take-mastercard
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: does-costco-take-mastercard.schema.json
-image: /assets/images/does-costco-take-mastercard.jpg
-image_alt: "Illustration answering does Costco take Mastercard, with a plain chip card between a closed shutter and an open laptop"
+image: /assets/images/does-costco-take-mastercard.webp
+image_alt: "Does Costco take Mastercard? A plain dark card held above a card reader at a warehouse checkout"
 ---
 
 # Does Costco Take Mastercard? No In-Store, Yes Online
