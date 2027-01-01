@@ -145,8 +145,9 @@ var STATE_RULES = {
   MT: { status: "in-effect", items: "High-sugar beverages, energy drinks, candy, prepared desserts", since: "Nov 1, 2026" },
   ND: { status: "in-effect", items: "Sweetened beverages, energy drinks, candy", since: "Nov 1, 2026" },
   SC: { status: "in-effect", items: "Candy, energy drinks, soft drinks, sweetened beverages", since: "Nov 1, 2026" },
-  VA: { status: "in-effect", items: "On the USDA waiver list — items and start date not confirmed in our check; see the USDA waivers page", since: "" },
+  VA: { status: "in-effect", items: "On the USDA waiver list. We could not confirm the items or the start date, so see the USDA waivers page", since: "" },
   NE: { status: "starting-later", items: "Soda, soft drinks, energy drinks; candy from Mar 1, 2027", since: "Jan 1, 2027" },
+  WY: { status: "starting-later", items: "Sweetened carbonated beverages", since: "Feb 1, 2027" },
   KS: { status: "starting-later", items: "Restriction approved — check the USDA waivers page for the item list", since: "Feb 15, 2027" },
   MO: { status: "starting-later", items: "Restriction approved — check the USDA waivers page for the item list", since: "Feb 15, 2027" },
   HI: { status: "starting-later", items: "Restriction approved — check the USDA waivers page for the item list", since: "Apr 1, 2027" },
@@ -166,7 +167,9 @@ function stateCheck(abbr) {
   if (!rule) {
     return { status: "none", message: "No state restriction — federal SNAP rules apply. Soda and candy are still SNAP-eligible in this state." };
   }
-  if (rule.status === "in-effect") {
+  // A "starting-later" rule counts as in effect once its date arrives.
+  var started = rule.status === "starting-later" && new Date(rule.since) <= new Date();
+  if (rule.status === "in-effect" || started) {
     var msg = "Yes — this state has a SNAP restriction in effect. Blocked: " + rule.items + ".";
     if (rule.since) {
       msg += " In effect since " + rule.since + ".";
@@ -1116,7 +1119,11 @@ if (typeof document !== "undefined") {
       if (gasButton) {
         gasButton.addEventListener("click", renderGas);
       }
-      gasDay.addEventListener("change", renderGas);
+      // Picking a weekday by hand clears the date, which would override it.
+      gasDay.addEventListener("change", function () {
+        if (gasDate) gasDate.value = "";
+        renderGas();
+      });
       gasTime.addEventListener("change", renderGas);
       if (gasDate) {
         gasDate.addEventListener("change", renderGas);
@@ -1126,6 +1133,8 @@ if (typeof document !== "undefined") {
       var gasNow = new Date();
       gasDay.value = String(gasNow.getDay());
       gasTime.value = ("0" + gasNow.getHours()).slice(-2) + ":" + ("0" + gasNow.getMinutes()).slice(-2);
+      // Today's date too, so a holiday shows as closed without any input.
+      if (gasDate) gasDate.value = gasNow.getFullYear() + "-" + ("0" + (gasNow.getMonth() + 1)).slice(-2) + "-" + ("0" + gasNow.getDate()).slice(-2);
       renderGas();
     }
 
@@ -1480,7 +1489,7 @@ if (typeof document !== "undefined") {
             html += "<p>" + escapeHtml(line) + "</p>";
           });
         }
-        html += "<p class=\"tool-note\">A guide based on the answers you enter — it counts slices, not servings for any individual gathering. The pie is $5.99 in-warehouse, 12 inches, 58 oz, and the label says 12 servings. Buy Monday to Wednesday of Thanksgiving week (November 23–25, 2026) — the warehouses are closed Thanksgiving Day (November 26, 2026), and a pie keeps 3–4 days in the fridge. A second pie freezes for 1–2 months. Check the live price at your warehouse before you go — a few California warehouses charged $7.99 in 2023.</p>";
+        html += "<p class=\"tool-note\">A guide based on the answers you enter — it counts slices, not servings for any individual gathering. The pie is $5.99 in-warehouse, 12 inches, 58 oz, and the label says 12 servings. Buy Monday to Wednesday of Thanksgiving week (November 22–24, 2027) — the warehouses are closed Thanksgiving Day (November 25, 2027), and a pie keeps 3–4 days in the fridge. A second pie freezes for 1–2 months. Check the live price at your warehouse before you go — a few California warehouses charged $7.99 in 2023.</p>";
         ppcResult.innerHTML = html;
       };
       if (ppcButton) {
@@ -1522,7 +1531,7 @@ if (typeof document !== "undefined") {
             html += "<p>" + escapeHtml(line) + "</p>";
           });
         }
-        html += "<p class=\"tool-note\">A guide based on the answers you enter — it matches a sleeper to a verified pick and adds up the delivered cost. It never promises a result for any individual sleeper, and it is not medical advice. Prices are the Dec 4, 2026 Costco.com check (Casper $849.99 checked Dec 28, 2026; ComfortGrande $499.99 on sale through Jan 18, 2027) — the Sealy queen is $749.99 regular (the $599.99 sale ended Dec 12, 2026). Check the live price at Costco before you buy.</p>";
+        html += "<p class=\"tool-note\">A guide based on the answers you enter — it matches a sleeper to a verified pick and adds up the delivered cost. It never promises a result for any individual sleeper, and it is not medical advice. Pick prices were checked on Costco.com on Jan 1, 2027; base prices and recycling fees on Dec 4, 2026. Check the live price at Costco before you buy.</p>";
         mfcResult.innerHTML = html;
       };
       if (mfcButton) {
@@ -1532,6 +1541,30 @@ if (typeof document !== "undefined") {
         if (el) el.addEventListener("change", renderMfc);
       });
       renderMfc(); // sync the pre-rendered example with live values
+    }
+
+    // --- Tool 29: What's in My Food Court Order? nutrition calculator ---
+    var fnMain = document.getElementById("fn-main");
+    var fnExtra = document.getElementById("fn-extra");
+    var fnDessert = document.getElementById("fn-dessert");
+    var fnDrink = document.getElementById("fn-drink");
+    var fnGoal = document.getElementById("fn-goal");
+    var fnResult = document.getElementById("fn-result");
+    var fnButton = document.getElementById("fn-calc");
+    if (fnMain && fnExtra && fnDessert && fnDrink && fnGoal && fnResult) {
+      var renderFn = function () {
+        var r = foodCourtNutrition(fnMain.value, fnExtra.value, fnDessert.value, fnDrink.value, fnGoal.value);
+        var html = "<p><strong>" + escapeHtml(r.message) + "</strong></p>";
+        (r.details || []).forEach(function (line) {
+          html += "<p>" + escapeHtml(line) + "</p>";
+        });
+        html += "<p class=\"tool-note\">Figures are from Costco's own food court sheet, stamped November 23, 2026. Drinks are a full cup with no ice, and refills count again. If the board at your warehouse shows a different number, go with the board. This is general information, not medical advice.</p>";
+        fnResult.innerHTML = html;
+      };
+      if (fnButton) { fnButton.addEventListener("click", renderFn); }
+      [fnMain, fnExtra, fnDessert, fnDrink].forEach(function (el) { el.addEventListener("change", renderFn); });
+      fnGoal.addEventListener("input", renderFn);
+      renderFn();
     }
 
     // --- Tool 28: Is the Costco Pharmacy Open Now? ---
@@ -1561,7 +1594,11 @@ if (typeof document !== "undefined") {
       if (pocButton) {
         pocButton.addEventListener("click", renderPoc);
       }
-      pocDay.addEventListener("change", renderPoc);
+      // Picking a weekday by hand clears the date, which would override it.
+      pocDay.addEventListener("change", function () {
+        if (pocDate) pocDate.value = "";
+        renderPoc();
+      });
       pocTime.addEventListener("change", renderPoc);
       if (pocSchedule) pocSchedule.addEventListener("change", renderPoc);
       if (pocException) pocException.addEventListener("change", renderPoc);
@@ -1573,6 +1610,8 @@ if (typeof document !== "undefined") {
       var pocNow = new Date();
       pocDay.value = String(pocNow.getDay());
       pocTime.value = ("0" + pocNow.getHours()).slice(-2) + ":" + ("0" + pocNow.getMinutes()).slice(-2);
+      // Today's date too, so a holiday shows as closed without any input.
+      if (pocDate) pocDate.value = pocNow.getFullYear() + "-" + ("0" + (pocNow.getMonth() + 1)).slice(-2) + "-" + ("0" + pocNow.getDate()).slice(-2);
       renderPoc();
     }
   });
@@ -3582,9 +3621,14 @@ function clubWinCheck(household, monthlySpend, gasGallons, travelType, hearingAi
   samsPts += 1;
   details.push("Joining costs: Sam's Club " + mc(60) + " a year vs Costco Gold Star " + mc(65) + " — Sam's is $5 cheaper to join. Top tiers: Plus " + mc(120) + " (since May 1, 2026) vs Executive " + mc(130) + ".");
 
-  // Walmart+ bundle inside Plus.
-  samsPts += 1;
-  details.push("Plus includes the Walmart+ bundle at no extra cost (since Oct 20, 2026) — about $98 a year of value if you use free delivery, streaming, or the fuel discounts at 17,000+ stations.");
+  // Walmart+ comes only with Plus ($120), never with the $60 membership,
+  // so it counts only where the spend already justifies Plus.
+  if (annual >= 3000) {
+    samsPts += 1;
+    details.push("Plus (" + mc(120) + ") includes the Walmart+ bundle at no extra cost (since Oct 20, 2026) — about $98 a year of value if you use free delivery, streaming, or the fuel discounts at 17,000+ stations. The " + mc(60) + " membership does not include it.");
+  } else {
+    details.push("Walmart+ comes only with Plus (" + mc(120) + "), not with the " + mc(60) + " membership. At your spend it is not counted here — but if you would pay $98 a year for Walmart+ anyway, Plus includes it (since Oct 20, 2026).");
+  }
 
   // Reward math.
   if (annual >= 3250) {
@@ -3652,6 +3696,11 @@ function clubWinCheck(household, monthlySpend, gasGallons, travelType, hearingAi
 
   var verdict;
   var message;
+  var costcoEdges = [];
+  if (gas >= 10) { costcoEdges.push("TOP TIER fuel"); }
+  if (travelType === "cruise") { costcoEdges.push("the cruise Shop Card"); }
+  if (hearingAids === "yes") { costcoEdges.push("the longer hearing aid trial"); }
+  if (nearestClub === "costco") { costcoEdges.push("being the nearer club"); }
   var gasDominated = spend < 150 && gas >= 30 && travelType === "none" && hearingAids === "no";
   if (travelType === "package") {
     verdict = "costco";
@@ -3663,23 +3712,23 @@ function clubWinCheck(household, monthlySpend, gasGallons, travelType, hearingAi
     verdict = "costco";
     if (household === "3+" && spend === 600 && gas === 0 && travelType === "cruise" && hearingAids === "no" && wantsScanGo === "no" && nearestClub === "both") {
       message = "Costco Executive — $7,200/yr clears the $3,250 break-even, $144 reward, and the travel stack is worth more than the Walmart+ bundle.";
-    } else if (travelType === "cruise") {
+    } else if (travelType === "cruise" && annual >= 3250) {
       message = "Costco Executive — " + mc(annual) + "/yr clears the $3,250 break-even with a " + mc(execReward) + " reward, and the cruise stack (Shop Card on every sailing, plus 2% and 3%) is worth more than the Walmart+ bundle.";
     } else if (annual >= 3250) {
       message = "Costco Executive — " + mc(annual) + "/yr clears the $3,250 break-even with a " + mc(execReward) + " reward, and the higher $1,250 cap outweighs the Walmart+ bundle.";
     } else {
-      message = "Costco — the TOP TIER fuel tiebreaker and being the nearer club outweigh Sam's cheaper entry at your spend.";
+      message = "Costco — " + costcoEdges.join(" and ") + (costcoEdges.length > 1 ? " outweigh" : " outweighs") + " Sam's cheaper entry for your answers.";
     }
   } else if (samsPts > costcoPts) {
     verdict = "sams";
     if (household === "1" && spend === 150 && gas === 20 && travelType === "none" && hearingAids === "no" && wantsScanGo === "no" && nearestClub === "both") {
-      message = "Sam's Club — the $60 fee and the Walmart+ bundle beat Costco's $65, and neither 2% reward pays at your spend.";
+      message = "Sam's Club — the $60 fee beats Costco's $65, and neither 2% reward pays at your spend.";
     } else if (annual < 3000) {
-      message = "Sam's Club — the $60 fee is $5 cheaper to join, the Walmart+ bundle is worth about $98 a year, and at your spend neither 2% reward pays for its upgrade.";
+      message = "Sam's Club — the $60 fee is $5 cheaper to join, and at your spend neither 2% reward pays for its upgrade.";
     } else if (wantsScanGo === "yes") {
-      message = "Sam's Club — Scan & Go and curbside pickup, which Costco does not offer, plus the $60 fee and the Walmart+ bundle, outweigh Costco's higher reward cap at your spend.";
+      message = "Sam's Club — Scan & Go and curbside pickup, which Costco does not offer, plus the Walmart+ bundle inside the $120 Plus tier, outweigh Costco's higher reward cap at your spend.";
     } else {
-      message = "Sam's Club — the $60 fee is $5 cheaper to join and the Walmart+ bundle is worth about $98 a year, which outweighs Costco's higher reward cap at your spend.";
+      message = "Sam's Club Plus — $120 against $130 for Executive, and it includes the Walmart+ bundle, worth about $98 a year. For your answers that outweighs Costco's higher reward cap.";
     }
   } else {
     verdict = "tie";
@@ -3713,7 +3762,7 @@ function clubWinCheck(household, monthlySpend, gasGallons, travelType, hearingAi
 /* into 12 regular slices at 50 cents each, or 16 thin slices at 37    */
 /* cents each (with several desserts on the table, 16 to 20 small      */
 /* slices come out of one pie); Thanksgiving-week clock — buy Monday   */
-/* to Wednesday of Thanksgiving week (November 23–25, 2026), the       */
+/* to Wednesday of Thanksgiving week (November 22–24, 2027), the       */
 /* warehouses are closed Thanksgiving Day (Thursday, November 26,      */
 /* 2026), fridge life is 3–4 days (USDA FoodKeeper), a second pie      */
 /* freezes for 1–2 months for best quality. Nutrition is NOT computed  */
@@ -3757,7 +3806,7 @@ function pumpkinPieCalc(guests, slicesPerGuest, cut, otherDesserts) {
       details.push("Other desserts on the table — the thin cut is the right call, and 16 slices a pie leaves room for everything else.");
     }
   }
-  details.push("Thanksgiving timing: buy Monday to Wednesday of Thanksgiving week (November 23–25, 2026) — the warehouses are closed Thanksgiving Day (Thursday, November 26, 2026), and a pie keeps 3–4 days in the fridge. A second pie freezes for 1–2 months.");
+  details.push("Thanksgiving timing: buy Monday to Wednesday of Thanksgiving week (November 22–24, 2027) — the warehouses are closed Thanksgiving Day (Thursday, November 25, 2027), and a pie keeps 3–4 days in the fridge. A second pie freezes for 1–2 months.");
 
   var message = pies + (pies === 1 ? " pie" : " pies") + " — " + mc(cost) + ", " + perSliceCents + "¢ a slice.";
 
@@ -3777,7 +3826,8 @@ function pumpkinPieCalc(guests, slicesPerGuest, cut, otherDesserts) {
 /* ------------------------------------------------------------------ */
 /* TOOL 27 — "Which Costco Mattress Fits You?" sleeper matcher +      */
 /* true-cost calculator                                                */
-/* Facts (all from the page #27 brief, read 29 Dec 2026): catalogue   */
+/* Facts (read 29 Dec 2026; pick prices, sales and delivery re-read on   */
+/* Costco.com Jan 1, 2027, ZIP 98101): catalogue   */
 /* and prices from Costco.com via CostcoDrops, Dec 4, 2026 — queen    */
 /* prices $429.99-$4,299.99. Picks: Novaform SoFresh Plus 10" queen   */
 /* $429.99 (cheapest queen); Sealy Posturepedic Plus Prosser Hills    */
@@ -3801,8 +3851,8 @@ function pumpkinPieCalc(guests, slicesPerGuest, cut, otherDesserts) {
 /* Costco help page, read Dec 4, 2026). Delivery: boxed beds get no   */
 /* haul-away at all; white-glove beds include to-room setup and       */
 /* haul-away (one-for-one, like-for-like, within about 50 miles of a  */
-/* warehouse). The Leesa Legend is NOT a current Costco model — it    */
-/* is never recommended here. The Executive 2% reward on mattress     */
+/* warehouse). The Leesa Legend 12" Hybrid IS sold at Costco (queen  */
+/* $1,099.99, Costco.com, Jan 1, 2027; NapLab top score 9.24). The Executive 2% reward on mattress     */
 /* purchases is NOT verified and is never claimed. Costco publishes   */
 /* no price for the paid setup/haul-away add-on on boxed beds, so no  */
 /* dollar figure for it is ever stated. Nothing here is invented,     */
@@ -3841,7 +3891,7 @@ function mattressFitCheck(position, weightBand, budget, haulAway, sleepsHot, bas
     pick = {
       name: "Novaform SoFresh Plus 10\"",
       price: 429.99,
-      why: "The cheapest queen Costco sells (CostcoDrops, Dec 4, 2026). NapLab scored it 7.78 — higher than the ComfortGrande.",
+      why: "The cheapest queen in Costco's Dec 4, 2026 catalogue. It was $329.99 on sale through Jan 3, 2027. NapLab scored it 7.78 — higher than the ComfortGrande.",
       delivery: "Boxed to your doorstep — no setup, no haul-away."
     };
   } else if (weightBand === "over230") {
@@ -3878,23 +3928,23 @@ function mattressFitCheck(position, weightBand, budget, haulAway, sleepsHot, bas
     }
   } else if (sleepsHot === "yes") {
     pick = {
-      name: "Sleep Science Bamboo Cool Luxe",
-      price: 899.99,
-      why: "Sleepopolis's best cooling pick. For comparison, NapLab's lab peak surface temperature for the Casper Cooling Select Hybrid was 87.8°F.",
-      delivery: "This pick's delivery terms are not stated on the page — check the listing's Delivery & Set Up terms before you buy."
+      name: "Casper Cooling Select Hybrid 12\"",
+      price: 849.99,
+      why: "The pick for hot sleepers — the coolest lab reading in its class (NapLab peak surface temperature 87.8°F). NapLab scored it 8.71.",
+      delivery: "Boxed to your doorstep — no haul-away. Setup is a paid add-on, quoted at checkout."
     };
   } else if (budget === "over2000" && haulAway === "no") {
     pick = {
       name: "Beautyrest Black Hybrid LX Class",
       price: 2149.99,
       why: "NapLab's best luxury pick (8.46) — the top of the catalogue for a budget over $2,000. It was $1,799.99 until Nov 16, 2026.",
-      delivery: "This pick's delivery terms are not stated on the page — check the listing's Delivery & Set Up terms before you buy."
+      delivery: "Setup and haul-away included. Arrives in about 2–3 weeks."
     };
   } else {
     pick = {
       name: "Novaform ComfortGrande Advanced Gel 14\"",
-      price: 499.99,
-      why: "SleepKozy's pick for most people: medium feel, \"a little bit of everything,\" 20-year warranty. NapLab scored it 7.42. The $499.99 price is a sale through Jan 18, 2027 ($599.99 regular; SleepKozy checked Dec 28, 2026).",
+      price: new Date() < new Date(2027, 0, 19) ? 499.99 : 599.99,
+      why: "SleepKozy's pick for most people: medium feel, \"a little bit of everything,\" 20-year warranty. NapLab scored it 7.42. The regular price is $599.99; the $499.99 sale runs through Jan 18, 2027 (Costco.com, Jan 1, 2027).",
       delivery: "Boxed to your doorstep; setup is a paid add-on, and haul-away comes with it — Costco publishes no price for the add-on."
     };
   }
@@ -3903,16 +3953,20 @@ function mattressFitCheck(position, weightBand, budget, haulAway, sleepsHot, bas
   details.push("Your pick: " + pick.name + " — queen " + mc(pick.price) + ". " + pick.why);
   details.push("Delivery: " + pick.delivery);
   if (pick.saleNote) {
-    details.push("Price note: queen $749.99 is the regular price — the $599.99 sale ended Dec 12, 2026, so check the live price at Costco before you buy.");
+    details.push("Price note: queen $749.99 was the Costco.com price on Jan 1, 2027. It was $599.99 on sale until Dec 12, 2026, so check the live price before you buy. The Beautyrest 12\" Silver BRS900 (queen $599.99) also includes setup and haul-away.");
   }
   if (budget === "under500" && haulAway === "yes") {
-    details.push("Haul-away conflict: boxed beds get no haul-away at all — the old mattress stays yours to move. The cheapest pick that ships with to-room setup and haul-away is the Sealy Posturepedic Plus Prosser Hills 12\" Firm, queen $749.99 regular (the $599.99 sale ended Dec 12, 2026).");
+    details.push("Haul-away conflict: boxed beds get no haul-away at all — the old mattress stays yours to move. The cheapest bed in this guide that includes setup and haul-away is the Beautyrest 12\" Silver BRS900, queen $599.99 (Costco.com, Jan 1, 2027).");
   }
   if (budget === "under500" && weightBand === "over230") {
     details.push("Weight caveat: at over 230 lb, coils carry weight better than all-foam — the Sealy Posturepedic Plus Prosser Hills 12\" Firm ($749.99 regular) is the coil pick, but it is above your $500 budget.");
   }
-  if (pick.name === "Sleep Science Bamboo Cool Luxe" && haulAway === "yes") {
-    details.push("Haul-away: this pick's delivery terms are not stated on the page, so haul-away is not guaranteed with it. The Sealy Posturepedic Plus Prosser Hills 12\" Firm ($749.99 regular; the $599.99 sale ended Dec 12, 2026) is the pick that definitely ships with to-room setup and haul-away.");
+  if (sleepsHot === "yes" && pick.name === "Casper Cooling Select Hybrid 12\"" && haulAway === "yes") {
+    details.push("Haul-away conflict: this bed arrives boxed, so the old mattress stays yours to move. The Sealy Posturepedic Plus Prosser Hills 12\" Firm ($749.99) and the Beautyrest 12\" Silver BRS900 ($599.99) both include setup and haul-away.");
+  }
+
+  if ((budget === "1000-2000" || budget === "over2000") && haulAway === "no" && weightBand !== "over230") {
+    details.push("Also worth a look at your budget: the Leesa Legend 12\" Hybrid, queen $1,099.99 (Costco.com, Jan 1, 2027) — NapLab's highest scorer at 9.24. It arrives boxed.");
   }
 
   var baseCost = base === "foundation" ? 150 : base === "ergo" ? 800 : 0;
@@ -4123,6 +4177,88 @@ function pharmacyOpenCheck(day, time, schedule, sundayException, dateIso) {
   };
 }
 
+/* ------------------------------------------------------------------ */
+/* TOOL 29 — "What's in My Food Court Order?" nutrition calculator      */
+/* Facts: Costco, "Food Court Nutritional Facts", US locations except   */
+/* California, stamped Nov 23, 2026, read on Costco.com Jan 1, 2027.    */
+/* "Hot dog with bun" is the sheet's hot dog line plus its bun line.    */
+/* Daily limits are the FDA Daily Values the sheet uses: 2,300 mg       */
+/* sodium, 20 g saturated fat, 50 g added sugar.                        */
+/* ------------------------------------------------------------------ */
+var FOOD_NUTRITION = {
+  "hot-dog": { label: "Hot dog with bun", group: "main", cal: 580, protein: 23, fat: 34.5, sat: 12.5, sodium: 1620, carbs: 42, addedSugar: 7 },
+  "hot-dog-only": { label: "Hot dog, no bun", group: "main", cal: 370, protein: 16, fat: 31, sat: 12, sodium: 1250, carbs: 4, addedSugar: 3 },
+  "slice-pepperoni": { label: "Pepperoni pizza slice", group: "main", cal: 650, protein: 34, fat: 24, sat: 11, sodium: 1740, carbs: 75, addedSugar: 1 },
+  "slice-cheese": { label: "Cheese pizza slice", group: "main", cal: 710, protein: 41, fat: 27, sat: 14, sodium: 1780, carbs: 78, addedSugar: 1 },
+  "caesar": { label: "Chicken Caesar salad", group: "main", cal: 780, protein: 58, fat: 45, sat: 12, sodium: 2180, carbs: 36, addedSugar: 3 },
+  "bake": { label: "Chicken bake", group: "main", cal: 790, protein: 53, fat: 28, sat: 11, sodium: 2530, carbs: 81, addedSugar: 0 },
+  "turkey": { label: "Turkey and provolone sandwich", group: "main", cal: 820, protein: 50, fat: 41, sat: 14, sodium: 1960, carbs: 59, addedSugar: 3 },
+  "chef": { label: "Rotisserie chicken chef salad", group: "main", cal: 840, protein: 59, fat: 52, sat: 15, sodium: 2600, carbs: 31, addedSugar: 3 },
+  "strips": { label: "Chicken strips (5), no sauce", group: "main", cal: 1120, protein: 87, fat: 46, sat: 8, sodium: 4590, carbs: 97, addedSugar: 10 },
+  "strips-sauce": { label: "Chicken strips (5) with sauce", group: "main", cal: 1640, protein: 87, fat: 94, sat: 15, sodium: 5730, carbs: 123, addedSugar: 32 },
+  "churro": { label: "Churro", group: "dessert", cal: 480, protein: 7, fat: 16, sat: 6, sodium: 560, carbs: 75, addedSugar: 12 },
+  "vanilla": { label: "Vanilla ice cream", group: "dessert", cal: 550, protein: 9, fat: 30, sat: 19, sodium: 190, carbs: 64, addedSugar: 39 },
+  "swirl": { label: "Chocolate and vanilla swirl", group: "dessert", cal: 560, protein: 10, fat: 28, sat: 18, sodium: 260, carbs: 66, addedSugar: 41 },
+  "chocolate": { label: "Chocolate ice cream", group: "dessert", cal: 570, protein: 10, fat: 28, sat: 18, sodium: 260, carbs: 67, addedSugar: 44 },
+  "berry-sundae": { label: "Berry sundae, vanilla", group: "dessert", cal: 650, protein: 10, fat: 30, sat: 19, sodium: 190, carbs: 86, addedSugar: 55 },
+  "choc-sundae": { label: "Chocolate sundae, vanilla", group: "dessert", cal: 690, protein: 9, fat: 34, sat: 20, sodium: 210, carbs: 88, addedSugar: 47 },
+  "cookie": { label: "Double chocolate chunk cookie", group: "dessert", cal: 750, protein: 10, fat: 35, sat: 20, sodium: 330, carbs: 106, addedSugar: 65 },
+  "apple-sundae": { label: "Apple pie sundae", group: "dessert", cal: 750, protein: 10, fat: 33, sat: 19, sodium: 240, carbs: 108, addedSugar: 54 },
+  "diet": { label: "Diet Coke, 20 oz", group: "drink", cal: 0, protein: 0, fat: 0, sat: 0, sodium: 85, carbs: 0, addedSugar: 0 },
+  "zero": { label: "Coke Zero, 20 oz", group: "drink", cal: 0, protein: 0, fat: 0, sat: 0, sodium: 70, carbs: 0, addedSugar: 0 },
+  "tea": { label: "Fuze raspberry tea, 20 oz", group: "drink", cal: 150, protein: 0, fat: 0, sat: 0, sodium: 90, carbs: 40, addedSugar: 40 },
+  "lemonade": { label: "Minute Maid lemonade, 20 oz", group: "drink", cal: 240, protein: 0, fat: 0, sat: 0, sodium: 180, carbs: 63, addedSugar: 62 },
+  "sprite": { label: "Sprite, 20 oz", group: "drink", cal: 250, protein: 0, fat: 0, sat: 0, sodium: 125, carbs: 67, addedSugar: 67 },
+  "coke": { label: "Coke, 20 oz", group: "drink", cal: 270, protein: 0, fat: 0, sat: 0, sodium: 75, carbs: 73, addedSugar: 73 },
+  "straw-smoothie": { label: "Strawberry banana smoothie", group: "drink", cal: 320, protein: 2, fat: 0, sat: 0, sodium: 5, carbs: 77, addedSugar: 25 },
+  "berry-smoothie": { label: "Mixed berry smoothie", group: "drink", cal: 340, protein: 1, fat: 0.5, sat: 0, sodium: 0, carbs: 83, addedSugar: 13 },
+  "latte": { label: "Cold brew latte freeze", group: "drink", cal: 470, protein: 12, fat: 6, sat: 4, sodium: 140, carbs: 93, addedSugar: 81 },
+  "caramel": { label: "Cold brew caramel latte freeze", group: "drink", cal: 520, protein: 11, fat: 7, sat: 4, sodium: 280, carbs: 103, addedSugar: 74 },
+  "mocha": { label: "Cold brew mocha freeze", group: "drink", cal: 580, protein: 12, fat: 8, sat: 5, sodium: 160, carbs: 116, addedSugar: 97 }
+};
+
+function foodCourtNutrition(mainKey, extraKey, dessertKey, drinkKey, calorieGoal) {
+  var goal = parseFloat(calorieGoal);
+  if (isNaN(goal)) {
+    return { status: "incomplete", message: "Enter your daily calorie goal (2,000 is the figure on the label)." };
+  }
+  if (goal <= 0) {
+    return { status: "invalid", message: "Your daily calorie goal must be more than zero." };
+  }
+  var keys = [mainKey, extraKey, dessertKey, drinkKey].filter(function (k) { return k && k !== "none"; });
+  var items = keys.map(function (k) { return FOOD_NUTRITION[k]; }).filter(Boolean);
+  if (!items.length) {
+    return { status: "incomplete", message: "Pick at least one item." };
+  }
+  var sum = function (field) {
+    return Math.round(items.reduce(function (t, i) { return t + i[field]; }, 0) * 10) / 10;
+  };
+  var num = function (n) { return n.toLocaleString("en-US"); };
+  var pct = function (n, limit) { return num(Math.round(n / limit * 100)) + "%"; };
+  var cal = sum("cal"), protein = sum("protein"), fat = sum("fat"), sat = sum("sat");
+  var sodium = sum("sodium"), carbs = sum("carbs"), sugar = sum("addedSugar");
+  var details = [];
+  details.push("Your order: " + items.map(function (i) { return i.label + " (" + num(i.cal) + ")"; }).join(" + ") + ".");
+  details.push("Calories: " + num(cal) + ", " + pct(cal, goal) + " of your " + num(goal) + " for the day.");
+  details.push("Protein: " + num(protein) + " g. Carbs: " + num(carbs) + " g. Fat: " + num(fat) + " g.");
+  details.push("Sodium: " + num(sodium) + " mg, " + pct(sodium, 2300) + " of the 2,300 mg daily limit.");
+  details.push("Saturated fat: " + num(sat) + " g, " + pct(sat, 20) + " of the 20 g daily limit. Added sugar: " + num(sugar) + " g, " + pct(sugar, 50) + " of the 50 g daily limit.");
+  if (keys.indexOf("strips-sauce") !== -1) {
+    details.push("Easy cut: skip the strips sauce and save 520 calories and 1,140 mg of sodium.");
+  } else if (drinkKey === "coke" || drinkKey === "sprite" || drinkKey === "lemonade" || drinkKey === "tea") {
+    details.push("Easy cut: switch to Coke Zero, Diet Coke or water and save " + num(FOOD_NUTRITION[drinkKey].cal) + " calories.");
+  } else if (dessertKey === "cookie") {
+    details.push("Easy cut: a churro instead of the cookie saves 270 calories.");
+  } else if (keys.indexOf("hot-dog") !== -1) {
+    details.push("Easy cut: leave the bun and save 210 calories and 370 mg of sodium.");
+  }
+  return {
+    status: "ok",
+    message: num(cal) + " calories, " + num(protein) + " g protein, " + num(sodium) + " mg sodium.",
+    details: details, calories: cal, protein: protein, fat: fat, satFat: sat, sodium: sodium, carbs: carbs, addedSugar: sugar
+  };
+}
+
 /* Node export for testing. */
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
@@ -4135,6 +4271,7 @@ if (typeof module !== "undefined" && module.exports) {
     executivePerksCalc: executivePerksCalc,
     workaroundCalc: workaroundCalc,
     foodCourtCalc: foodCourtCalc,
+    foodCourtNutrition: foodCourtNutrition,
     pizzaCalc: pizzaCalc,
     rotisserieNutrition: rotisserieNutrition,
     holidayHoursCheck: holidayHoursCheck,

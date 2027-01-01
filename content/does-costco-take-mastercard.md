@@ -118,7 +118,7 @@ Before charging your deposit, Costco Travel may place a temporary $1 pre-authori
 
 Yes, per guides. Costco Same-Day delivery runs through Instacart, and the charge comes from Instacart — so Costco's Visa-only rule does not decide what card you can use. Guides report that Instacart accepts Mastercard, American Express, and Discover for Costco Same-Day orders.
 
-One honest label: Instacart's own accepted-cards page was not checked in this pass, so this is guide-reported, not official. Two catches to know: Costco Same-Day requires a Costco membership, and Costco says Shop Cards cannot pay for Same-Day orders. Same-Day prices also run higher than warehouse prices, to cover service and delivery fees.
+One honest label: we have not checked Instacart's own accepted-cards page, so this comes from guides, not from Instacart. Two catches to know: Costco Same-Day requires a Costco membership, and Costco says Shop Cards cannot pay for Same-Day orders. Same-Day prices also run higher than warehouse prices, to cover service and delivery fees.
 
 ## The Home Delivery Pharmacy Exception
 

@@ -172,7 +172,7 @@ Open the Costco Warehouse Locator at costco.com, search your city or ZIP code, o
 ## Sources
 - Costco, "Gasoline Question and Answer": https://www.costco.com/f/-/gasoline-qanda (official — membership rule, Shop Card exception, payment methods, Top Tier certification, octane, filtration; read in full 29 Dec 2026)
 - Costco Customer Service, "What are Costco's holiday closures?": https://customerservice.costco.com/app/answers/detail/a_id/701/ (official — the seven closure days)
-- Costco Customer Service, "What are Costco's hours of operation?": https://customerservice.costco.com/app/answers/detail/a_id/717/ (official — how to check warehouse service hours; read in full for page #11)
+- Costco Customer Service, "What are Costco's hours of operation?": https://customerservice.costco.com/app/answers/detail/a_id/717/ (official — how to check warehouse service hours)
 - Costco, "Find a Warehouse": https://www.costco.com/w/-/locations (official warehouse locator — gas hours on each warehouse's own page)
 - Costco Auto Program, "Gasolines Are Not Created Equal": https://www.costcoauto.com/automotive_articles/safety_and_technology/top_tier_gas_nozip.aspx (Top Tier certification since March 2014, five times the EPA minimum detergent, 400+ U.S. gas stations)
 - Warehouse Gas Prices, "Costco Gas Station Hours": https://warehousegasprices.com/costco-gas-hours/ (dedicated gas-hours page; Feb 18, 2025 extension; published Aug 9, 2026)

@@ -213,6 +213,6 @@ Independence American Insurance Company (NAIC #26581), a Delaware insurer — AM
 - Costco, "Pet Insurance": https://www.costco.com/pet-insurance.html (official — Figo policy, underwritten by Independence American Insurance Company, sold through Costco Insurance Agency; read via search snippets 29 Dec 2026)
 - Best Pet Insurances, "Costco Pet Insurance Review (Canada) 2026": https://bestpetinsurances.com/reviews/costco-pet-insurance/ (Canada program sold through Pets Plus Us, underwritten by Northbridge General Insurance Corporation; 48-hour accident wait; 10–15% member rates; first month complimentary)
 - Pet Insurances Canada, "Costco pet insurance review": https://petinsurances.ca/reviews/costco-pet-insurance/ (Canada program via Pets Plus Us, Northbridge underwriter; 15% Executive, 10% Gold Star)
-- CostcoDesk, "Costco Pet Insurance": /costco-pet-insurance/ (page #21 — product facts in depth: price, coverage, waiting periods, discount, claims process, break-even math)
+- Costco's Desk, "Costco Pet Insurance": /costco-pet-insurance/ (product facts in depth: price, coverage, waiting periods, discount, claims process, break-even math)
 
 *Last verified: 29 December 2026. Scores are dated snapshots from the named platforms — review scores move, so check the platform before deciding.*

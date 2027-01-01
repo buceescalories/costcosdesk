@@ -15,7 +15,7 @@ Yes, mostly. Costco's $4.99 rotisserie chicken is a genuinely good deal on prote
 
 ## The Numbers: What's in a Serving
 
-The figures below are from the nutrition label on the bag, as reported by Consumer Reports in June 2026 and confirmed by label-photo sources. Costco publishes no rotisserie chicken nutrition page online — the label on the bird you buy is the primary source, and it wins if it ever differs from the figures here.
+The figures below are from the nutrition label on the bag, as reported by Consumer Reports in June 2026 and confirmed by label-photo sources. Costco's [deli nutrition sheet](https://www.costco.com/f/-/nutritional-facts/) lists the same figures (read January 1, 2027). The label on the bird you buy is the primary source, and it wins if it ever differs from the figures here.
 
 | Nutrient (3 oz / 84 g serving) | Amount |
 |---|---|

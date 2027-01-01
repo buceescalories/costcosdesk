@@ -109,7 +109,7 @@ At a one-cent difference, the better buy is whichever warehouse you already belo
 
 This is the part that decides whether the pie is actually on the table. The pie has a 4-day fridge life, and the warehouse is closed on Thanksgiving Day — so the calendar matters more than the price.
 
-- **Buy Monday to Wednesday of Thanksgiving week.** In 2026 that is November 23 to 25. A pie bought on Monday is still inside its 4-day fridge life on Thursday.
+- **Buy Monday to Wednesday of Thanksgiving week.** In 2027 that is November 22 to 24. A pie bought on Monday is still inside its 4-day fridge life on Thursday.
 - **Warehouses are closed Thanksgiving Day** — Thursday, November 26, 2026, one of the seven days on Costco's closure list. There is no last-minute run. Our [Costco Holiday Hours](/costco-holiday-hours/) page has the full closure list.
 - **Do not buy a week early.** The custard filling leaches moisture over time and the bottom goes soggy — that is the one thing the pie does badly when it sits. Buy Monday to Wednesday, or freeze it. If it feels under-set, Tasting Table's pumpkin pie tips suggest baking it on low heat for 10–45 minutes, depending on how soft it is.
 - **Buy two, freeze one.** A second pie costs $5.99 and keeps for about two months in the freezer, which covers a December dinner without another trip. Wrap it in plastic, then foil, before it goes in.
@@ -248,10 +248,10 @@ Yes, to buy it in the warehouse — it is sold in the bakery case, not online. S
 - costco-cakes.com, "Costco Cakes 2026: Prices, Flavors, Designs & How to Order" (updated Dec 7, 2026; Kirkland Signature Pumpkin Pie #60809, $5.99, 58 oz, 12 slices; cake pre-orders at the kiosk 24+ hours ahead or in the app 3+ days ahead): https://costco-cakes.com/
 - moneylion.com, "7 Fall Grocery Staples To Buy at Costco Before They Sell Out" (35 days ago; $6.80 listed — the Same-Day price): https://www.moneylion.com/trending/money/fall-grocery-staples-buy-costco-before-sell-out
 - avaonline.b-cdn.net, "How Long Does Costco Pumpkin Pie Last" (unknown date; 3-month freezer / 5-day fridge figures — the outlier named in "How Long It Lasts"): http://avaonline.b-cdn.net/post/how-long-does-costco-pumpkin-pie-last.html
-- CostcoDesk, "Costco Food Court Prices": /costco-food-court-prices/ (page #8 — the $1.99 soft-serve cup; the food court menu)
-- CostcoDesk, "How Much Is a Costco Pizza?": /how-much-is-a-costco-pizza/ (page #9 — the 12-slice cut; 710 calories for a food court cheese slice)
-- CostcoDesk, "Costco Holiday Hours": /costco-holiday-hours/ (page #11 — warehouses closed Thanksgiving Day, Nov 26, 2026)
-- CostcoDesk, "Sam's Club vs Costco": /sams-club-vs-costco/ (page #25 — the full club comparison)
-- CostcoDesk, "Is a Costco Membership Worth It?": /costco-membership-benefits-worth-it/ (page #5 — Gold Star $65 a year)
+- Costco's Desk, "Costco Food Court Prices": /costco-food-court-prices/ (the $1.99 soft-serve cup; the food court menu)
+- Costco's Desk, "How Much Is a Costco Pizza?": /how-much-is-a-costco-pizza/ (the 12-slice cut; 710 calories for a food court cheese slice)
+- Costco's Desk, "Costco Holiday Hours": /costco-holiday-hours/ (warehouses closed Thanksgiving Day, Nov 26, 2026)
+- Costco's Desk, "Sam's Club vs Costco": /sams-club-vs-costco/ (the full club comparison)
+- Costco's Desk, "Is a Costco Membership Worth It?": /costco-membership-benefits-worth-it/ (Gold Star $65 a year)
 
 *Last verified: 29 December 2026. Prices are in-warehouse prices unless stated otherwise, and vary by location — the tag at your warehouse is the final word. Nutrition figures are from the 2026 label photographed by CostContessa; if the label on your pie differs, trust your label.*
