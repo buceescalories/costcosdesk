@@ -311,10 +311,10 @@ code { font-size: 0.9em; }
 .day-scale span:nth-child(2) { left: 42.1%; }
 .day-scale span:nth-child(3) { left: 73.7%; }
 .now ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 0.875rem 0; padding: 0.875rem 0 0; border-top: 1px solid var(--border); }
-.now li { display: flex; flex-wrap: wrap; align-content: start; justify-content: space-between; gap: 0 0.5rem; min-height: 4rem; margin: 0; font-size: 0.9375rem; line-height: 1.4; }
+.now li { display: flex; flex-wrap: wrap; align-content: start; justify-content: space-between; gap: 0 0.5rem; margin: 0; font-size: 0.9375rem; line-height: 1.4; }
 .now li a { color: var(--heading); font-weight: 700; text-decoration-color: #aeb8c7; text-underline-offset: 0.2em; }
 .now li small { flex: 1 0 100%; color: var(--muted); font-size: 0.875rem; }
-@media (max-width: 479px) { .now li b { flex: 1 0 100%; } }
+.now li b { flex: 1 0 100%; }
 .now-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
 .now select { width: 100%; min-width: 0; height: 44px; padding: 0 0.5rem; border: 1px solid #aeb8c7; border-radius: 10px; background: #ffffff; color: var(--text); font: 400 1rem var(--font); text-overflow: ellipsis; }
 .now select:disabled { background: var(--surface); color: var(--muted); }
@@ -357,21 +357,30 @@ code { font-size: 0.9em; }
 
 /* Homepage: membership, topics, menu, recalls ---------------------------- */
 
-.tiers-grid { display: grid; gap: 1rem; }
-.tier { padding: 1.375rem; border: 1px solid var(--border); border-top: 5px solid var(--link); }
-.tier-exec { border-top-color: var(--brand); }
+.tiers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.tier { display: flex; flex-direction: column; padding: 1.375rem; border-radius: 18px; background: #ffffff; box-shadow: inset 0 0 0 1px #cfd6e2; }
+.tier.is-pick { box-shadow: inset 0 0 0 3px var(--navy-2); }
+.tier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; min-height: 1.75rem; }
 .tier h3 { margin: 0; }
-.tier-price { margin: 0.25rem 0 0.75rem; color: var(--heading); font-size: 2.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
+.tier-badge { padding: 0.1875rem 0.625rem; border-radius: 99px; background: var(--accent); color: var(--navy); font-size: 0.8125rem; font-weight: 700; white-space: nowrap; visibility: hidden; }
+.is-pick .tier-badge { visibility: visible; }
+.tier-price { margin: 0.25rem 0 1rem; color: var(--heading); font-size: 2.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
 .tier-price small { color: var(--muted); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
-.tier ul { margin: 0; padding-left: 1.125rem; }
-.tier-calc { padding: 1.375rem; background: var(--surface); }
+.tier dl { margin: 0 0 1rem; }
+.tier dl div { min-height: 3.875rem; padding: 0.5rem 0; border-top: 1px solid var(--border); }
+.tier dl div:last-child { min-height: 0; }
+.tier dt { color: var(--muted); font-size: 0.875rem; }
+.tier dd { margin: 0; color: var(--heading); font-size: 0.9688rem; font-weight: 700; line-height: 1.35; }
+.tier .no { color: var(--muted); font-weight: 400; }
+.tier-net { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.75rem; margin: auto 0 0; padding: 0.75rem 0.875rem; border-radius: 10px; background: var(--surface); font-size: 0.9375rem; line-height: 1.35; }
+.tier-net b { color: var(--heading); font-size: 1.25rem; }
+.tier-calc { align-self: stretch; grid-column: span 2; padding: 1.5rem; border-radius: 18px; background: var(--surface); }
 .tier-calc label { display: block; color: var(--heading); font-size: 1.125rem; }
 .tier-calc input { width: 100%; height: 44px; accent-color: var(--brand); }
 .tier-pick { margin: 0.25rem 0 0.5rem; font-size: 1.25rem; line-height: 1.35; }
 .tier-pick strong { color: var(--heading); }
 .tier-calc .go, .menu-band .go, .deals-more .go { color: var(--link); text-decoration: none; }
-@media (min-width: 720px) { .tiers-grid { grid-template-columns: 1fr 1fr; } .tier-calc { grid-column: span 2; } }
-@media (min-width: 1040px) { .tiers-grid { grid-template-columns: 1fr 1fr 1.35fr; } .tier-calc { grid-column: auto; } }
+@media (min-width: 1040px) { .tiers-grid { grid-template-columns: 1fr 1fr 1.1fr; } .tier-calc { grid-column: auto; } }
 .topic-grid { display: grid; gap: 2rem 1.75rem; margin-bottom: 3.25rem; }
 .topic { scroll-margin-top: 90px; }
 .topic h3 { margin: 0.875rem 0 0.25rem; font-size: 1.375rem; }
@@ -426,11 +435,12 @@ code { font-size: 0.9em; }
   .quick-list.swipe > div { padding: 1.125rem; border: 1px solid #cfd6e2; background: #ffffff; }
   .masthead .chips { flex-wrap: nowrap; margin-right: -20px; padding-right: 20px; overflow-x: auto; scrollbar-width: none; }
   .masthead .chips a { flex: none; }
-  .tiers-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .tier { padding: 1rem; }
+  .tiers-grid { gap: 0.625rem; }
+  .tier { padding: 1rem 0.875rem; }
+  .tier-head { min-height: 3.5rem; align-content: start; }
   .tier-price { font-size: 2rem; }
-  .tier li { font-size: 0.9375rem; line-height: 1.4; }
-  .tier-calc { grid-column: span 2; }
+  .tier dl div:not(:last-child) { min-height: 5.25rem; }
+  .tier-net { padding: 0.625rem 0.75rem; }
   .deals, .tools-band, .tiers, .recent, .quick, .directory, .menu-band, .price-tags, .watch, .method { padding-top: 2.5rem; padding-bottom: 2.5rem; }
   .recent { padding-top: 0; }
   .directory { padding-bottom: 0; }
