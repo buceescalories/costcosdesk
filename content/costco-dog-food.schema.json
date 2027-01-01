@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who makes Costco dog food?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Diamond Pet Foods makes all Kirkland Signature dry dog food. Costco says it is made in five plants that Diamond owns, all in the United States. Costco's page does not name the maker of the canned, pate or oven roasted foods."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Costco dog food good?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every Kirkland dry dog food we checked is formulated to meet AAFCO nutrient profiles, and all eleven priced online score 4.5 stars or more on Costco.com, with at least 690 reviews each. Whether it suits your dog is a question for your vet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Costco dog food cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On January 2, 2027, Kirkland dry dog food cost $19.99 to $31.99 a bag on Costco.com, or about $1.00 to $1.28 a pound. Warehouse prices are usually a few dollars lower."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Kirkland dog food grain-free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some of it. Nature's Domain Salmon, Turkey & Sweet Potato, Beef, Small Breed and Puppy are grain-free. Nature's Domain Turkey & Ancient Grains and all the standard Kirkland Signature recipes contain grains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco still sell 40 lb bags of dog food?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco.com now lists 25 lb bags that replace the 40 lb and 35 lb bags. Price trackers still saw the bigger bags in some warehouses in late 2026, so stock depends on your store."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many cups of Kirkland dog food should I feed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a starting point, a 50 lb neutered adult needs about 1,160 calories a day, or about 3 cups of Kirkland Adult Chicken. Individual dogs can need up to 50% more or less, so follow the bag and your vet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I return dog food to Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco's return policy guarantees satisfaction on what it sells and gives no deadline for food. Take the bag and your membership card to the returns counter at any warehouse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco have puppy food?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There are two puppy recipes in 20 lb bags, and Costco says every Nature's Domain dog food is complete for puppies too. The Adult, Small, Mature and Healthy Weight recipes are for adult dogs only."
+      }
+    }
+  ]
+}
