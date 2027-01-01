@@ -47,7 +47,7 @@ A membership buys access, not products. Here is what that access covers.
 
 **Same-day delivery.** Members can order groceries for same-day delivery through Costco's delivery service. Executive members also get a $10 monthly credit in their Instacart account, usable at Costco on Instacart or SameDay.Costco.com, for each month their Executive membership is linked. Guides report the credit needs a $150+ order and does not roll over — that minimum comes from guides, not from Costco's own page.
 
-**Returns and the satisfaction guarantee.** Costco's double guarantee covers both the membership and the products. On the membership: Costco will cancel and refund your membership fee at any time if you are dissatisfied. That refund is the safety net for the whole decision — if the membership does not pay off, you can get the fee back. And if something you bought drops in price within 30 days, a [price adjustment](/costco-price-adjustment/) pays back the difference.
+**Returns and the satisfaction guarantee.** [Costco's double guarantee](/costco-return-policy/) covers both the membership and the products. On the membership: Costco will cancel and refund your membership fee at any time if you are dissatisfied. That refund is the safety net for the whole decision — if the membership does not pay off, you can get the fee back. And if something you bought drops in price within 30 days, a [price adjustment](/costco-price-adjustment/) pays back the difference.
 
 **Executive extras.** Early shopping hours — 9 a.m. to 10 a.m. Monday to Friday at most warehouses — plus extra discounts on select Costco services and extra benefits on select Costco Travel products.
 

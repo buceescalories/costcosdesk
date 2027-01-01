@@ -117,7 +117,7 @@ Sam's opens an hour earlier than Costco on weekdays and stays open two hours lat
 
 ## Returns: Both Guarantee, Costco Is Easier
 
-Both clubs offer a **100% satisfaction guarantee on memberships and merchandise** — cancel your membership anytime for a full refund, and return merchandise for a replacement or refund. The difference is in the doing. Costco takes most products back with no receipt and no questions asked; the exceptions are electronics, diamonds over 1.00 carat, cigarettes and alcohol, and major appliances like freezers and TVs, which have a 90-day window. Sam's prefers the original receipt, reserves the right to limit how many items you return, and gives cellphones a **14-day** window.
+Both clubs offer a **100% satisfaction guarantee on memberships and merchandise** — cancel your membership anytime for a full refund, and return merchandise for a replacement or refund. The difference is in the doing. Costco [takes most products back](/costco-return-policy/) with no receipt and no questions asked; the exceptions are electronics, diamonds over 1.00 carat, cigarettes and alcohol, and major appliances like freezers and TVs, which have a 90-day window. Sam's prefers the original receipt, reserves the right to limit how many items you return, and gives cellphones a **14-day** window.
 
 Same guarantee on paper. Costco is easier in practice.
 

@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Costco's return policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco refunds the purchase price on almost everything, with no stated deadline for most items. Electronics and major appliances must come back within 90 days of the day you received them. Precious metals, Shop Cards, gift cards, tickets and custom orders cannot be returned."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I return something to Costco after 90 days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if it is not on the 90-day list. That list covers electronics such as TVs, computers and phones, and major appliances. Most other items have no stated deadline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I return an opened item to Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco's policy does not say an item must be unopened. It says original packaging helps but may not be needed. Bring every part that came with it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I return a Costco item to a different warehouse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Costco says to bring the product to any Costco warehouse. Online orders can go to any warehouse too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco charge for return shipping?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. For a return arranged through Costco.com you are not charged for return shipping, and your original shipping and handling is refunded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I return a TV to Costco after 90 days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not under the return policy. TVs must come back within 90 days of the day you received them. After that, call Costco Technical & Warranty Services or the manufacturer about the warranty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you return gold bars to Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco's policy says precious metals are non-refundable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I return a gift from Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco's help pages do not explain gift returns. Take the gift to the returns counter with the packaging and, if you can get it, the buyer's receipt, and ask what they can do."
+      }
+    }
+  ]
+}

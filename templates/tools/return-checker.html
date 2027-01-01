@@ -1,0 +1,41 @@
+<div class="tool" id="return-checker">
+  <h2>Can I Return It to Costco?</h2>
+  <p>Pick what you bought and when you got it. You will see if it can go back, the last day, and where to take it.</p>
+  <div class="tool-fields">
+    <label for="rt-item">What did you buy?
+      <select id="rt-item">
+        <option value="electronics" selected>TV, computer, tablet, phone or camera</option>
+        <option value="appliance">Major appliance</option>
+        <option value="general">Clothes, furniture, kitchen or anything else</option>
+        <option value="mattress">Mattress</option>
+        <option value="food">Food</option>
+        <option value="diamond">Diamond or other jewelry</option>
+        <option value="optical">Glasses or contact lenses</option>
+        <option value="hearing">Hearing aids</option>
+        <option value="tires">Tires or a car battery</option>
+        <option value="cart">Recreational cart ordered online</option>
+        <option value="alcohol">Alcohol or cigarettes</option>
+        <option value="custom">Custom-made order</option>
+        <option value="final">Gold, Shop Card, gift card or tickets</option>
+      </select>
+    </label>
+    <label for="rt-date">Day you received it
+      <input type="date" id="rt-date" value="{{pa_example_date_iso}}">
+    </label>
+    <label for="rt-where">Where did you buy it?
+      <select id="rt-where">
+        <option value="warehouse" selected>In a warehouse</option>
+        <option value="online">On Costco.com</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="rt-check" class="tool-button">Check my return</button></p>
+  <div class="tool-result" id="rt-result" aria-live="polite">
+    <p><strong>Yes, until {{rt_last_date}}.</strong></p>
+    <p>That is 90 days from the day you received it. You have 80 days left.</p>
+    <p>Take it to the returns counter at any Costco warehouse.</p>
+    <p>Bring your membership card, the receipt if you have it, and every part that came with it.</p>
+  </div>
+  <p class="tool-note">Based on Costco's published policy, read January 1, 2027. The returns counter makes the final decision.</p>
+</div>
+<script src="/tools.js" defer></script>

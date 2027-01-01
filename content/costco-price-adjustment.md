@@ -128,7 +128,7 @@ The real question is effort. Online, it is a form that takes a few minutes. In-s
 
 ## Return and Rebuy: The Other Way to Get the Lower Price
 
-If the 30 days are up, or the drop is deep enough to be worth a trip, there is a second route: return the item and buy it again at the lower price. This is allowed — it is just a normal return followed by a normal purchase — and it works because of Costco's return policy, not the price-match policy.
+If the 30 days are up, or the drop is deep enough to be worth a trip, there is a second route: return the item and buy it again at the lower price. This is allowed — it is just a normal return followed by a normal purchase — and it works because of [Costco's return policy](/costco-return-policy/), not the price-match policy.
 
 Costco's official return policy is a "Risk-Free 100% Satisfaction Guarantee": Costco guarantees satisfaction on every product it sells and will refund the purchase price. For most merchandise, the policy states **no time limit at all** — so a return-and-rebuy works even months after you bought the item, as long as it is still in stock at the lower price when you go back.
 
