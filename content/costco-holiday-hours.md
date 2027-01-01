@@ -121,7 +121,7 @@ So you can tell a short day from a normal one at a glance:
 | Saturday | 9:30 a.m. | 9:00 a.m. | 7:00 p.m. |
 | Sunday | 10:00 a.m. | 9:00 a.m. | 6:00 p.m. |
 
-A few warehouses close at 7 p.m. on Sunday instead of 6 p.m. — for example, San Francisco and San Jose. Costco prints no single national timetable, so treat this as the common pattern and check your own warehouse once.
+A few warehouses close at 7 p.m. on Sunday instead of 6 p.m. — for example, San Francisco and San Jose. All 56 are named in our [store hours guide](/costco-hours/). Costco prints no single national timetable, so treat this as the common pattern and check your own warehouse once.
 
 ## Is the Costco Gas Station Open on Holidays?
 
@@ -140,7 +140,7 @@ The gas eve hours are reported by guides, not from Costco's own pages — check 
 
 Every department inside the warehouse follows the warehouse doors on a closure day. Costco's own help page says any service with only a phone number keeps the same hours as the warehouse — so a closed warehouse means closed departments, with no exceptions to look for.
 
-- **Pharmacy:** closed on all seven closure days. It is also closed every Sunday at almost every warehouse, all year — 612 of 621 pharmacies, with 8 named exceptions (5 in Colorado, 9 a.m. to 2:30 p.m.; 3 in northern Virginia, 9 a.m. to 4 p.m.; one Chicago listing does not mention Sunday). The full schedule is on our [Costco Pharmacy Hours](/costco-pharmacy-hours/) page.
+- **Pharmacy:** closed on all seven closure days. It is also closed every Sunday at almost every warehouse, all year — 616 of 628 pharmacies, with 12 named exceptions (5 in Colorado, 9 a.m. to 2:30 p.m.; 3 in northern Virginia, 9 a.m. to 4 p.m.; 4 in Puerto Rico, 9 a.m. to 6 p.m.). The full schedule is on our [Costco Pharmacy Hours](/costco-pharmacy-hours/) page.
 - **Food court:** follows the warehouse doors — closed on the seven closure days, and it closes early with the warehouse on Christmas Eve and New Year's Eve. The menu and prices are on our [Costco Food Court Prices](/costco-food-court-prices/) page.
 - **Optical and tire center:** closed on the seven closure days. Tire center hours are the same as the warehouse hours on every other day.
 

@@ -1,0 +1,34 @@
+<div class="tool" id="store-hours">
+  <h2>Is My Costco Open Now?</h2>
+  <p>Pick your warehouse. You will see its own hours, read from its page on Costco.com, and whether it is open right now.</p>
+  <div class="tool-fields">
+    <label for="sh-state">State
+      <select id="sh-state">
+        <option value="" selected>Most U.S. warehouses</option>
+        {{sh_states}}
+      </select>
+    </label>
+    <label for="sh-warehouse">Warehouse
+      <select id="sh-warehouse" disabled>
+        <option value="">Usual hours</option>
+      </select>
+    </label>
+    <label for="sh-card">Your card
+      <select id="sh-card">
+        <option value="gold" selected>Gold Star or Business</option>
+        <option value="exec">Executive</option>
+      </select>
+    </label>
+    <label for="sh-date">Day
+      <input type="date" id="sh-date" value="">
+    </label>
+  </div>
+  <p><button type="button" id="sh-check" class="tool-button">Check the hours</button></p>
+  <div class="tool-result" id="sh-result" aria-live="polite">
+    <p><strong>Most warehouses open at 10 AM and close at 8:30 PM on weekdays.</strong></p>
+    <p>Saturday is 9:30 AM to 7 PM and Sunday is 10 AM to 6 PM. Executive members can enter from 9 AM.</p>
+    <p>Gas: 6 AM to 10 PM on weekdays at most stations. Pharmacy: closed on Sunday at most warehouses.</p>
+  </div>
+  <p class="tool-note">Hours read from {{sh_count}} warehouse pages on Costco.com on {{sh_checked}}. Costco can change them, so check the warehouse page before a long drive.</p>
+</div>
+<script src="/tools.js" defer></script>

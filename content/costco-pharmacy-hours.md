@@ -1,6 +1,6 @@
 ---
 title: "Costco Pharmacy Hours: 9 AM Open, Sunday & Lunch Rules"
-description: "Costco pharmacies open at 9 AM Mon–Sat and close at 7 PM or 8:30 PM. Sunday: closed at 612 of 621, with 8 named exceptions. No membership needed at the counter."
+description: "Costco pharmacies open at 9 AM Mon–Sat and close at 7 PM or 8:30 PM. Sunday: closed at 616 of 628, with 12 named exceptions. No membership needed at the counter."
 slug: costco-pharmacy-hours
 date: 2026-12-29
 last_verified: 2026-12-29
@@ -11,13 +11,13 @@ image_alt: "Illustration of Costco pharmacy hours, showing a 9 AM opening, a mos
 
 # Costco Pharmacy Hours: The Two Schedules, the Sunday Rule, and the 9 AM Door Question
 
-Yes — the pharmacy opens at 9 a.m., Monday to Saturday, at almost every U.S. warehouse. But that is the only simple part. The closing time splits two ways: **374 pharmacies close at 7 p.m. on weekdays, and 247 stay open until 8:30 p.m.** — the same time as the warehouse. Saturday is 9 a.m. to 6 or 7 p.m. Sunday is closed at **612 of 621 pharmacies** — and the 8 that open are named below, with their cities and times. (One more listing, in Chicago, does not mention Sunday at all, so whether it opens is unknown.)
+Yes — the pharmacy opens at 9 a.m., Monday to Saturday, at almost every U.S. warehouse. But that is the only simple part. The closing time splits two ways: **375 pharmacies close at 7 p.m. on weekdays, and 253 stay open until 8:30 p.m.** — the same time as the warehouse. Saturday is 9 a.m. to 6 or 7 p.m. Sunday is closed at **616 of 628 pharmacies** — and the 12 that open are named below, with their cities and times.
 
-Here is the short version: check which of the two closing schedules your warehouse follows, never plan a Sunday pickup unless you live in Colorado or northern Virginia, and avoid the 1:30–2:30 p.m. window if you are on a tight schedule. You do not need a membership to use the pharmacy at all.
+Here is the short version: check which of the two closing schedules your warehouse follows, never plan a Sunday pickup unless yours is one of the 12 in Colorado, northern Virginia or Puerto Rico, and avoid the 1:30–2:30 p.m. window if you are on a tight schedule. You do not need a membership to use the pharmacy at all.
 
 ## The Two Schedules
 
-Costco does not publish one national pharmacy timetable. A guide read the hours Costco lists for all 621 U.S. pharmacies on December 4, 2026, and found two groups. Both open at 9 a.m. — the difference is only when they close.
+Costco does not publish one national pharmacy timetable. So we read the hours on 628 U.S. warehouse pages on Costco.com on January 1, 2027, and found two groups. Both open at 9 a.m. — the difference is only when they close.
 
 | Day | Schedule A — closes early | Schedule B — stays open with the warehouse |
 |---|---|---|
@@ -25,7 +25,7 @@ Costco does not publish one national pharmacy timetable. A guide read the hours 
 | Saturday | 9:00 a.m. – 6:00 p.m. | 9:00 a.m. – 7:00 p.m. |
 | Sunday | Closed | Closed |
 
-Schedule A is the bigger group: 374 pharmacies close at 7 p.m. on weekdays. Schedule B is 247 pharmacies. A few open at 9:30 a.m. on Saturday instead of 9, and one pharmacy in the whole dataset opens at 10 a.m. on weekdays — which one is not named in the data.
+Schedule A is the bigger group: 375 pharmacies close at 7 p.m. on weekdays. Schedule B is 253 pharmacies. Nine open at 9:30 a.m. on Saturday instead of 9, and one, in Bismarck, North Dakota, opens at 10 a.m. on weekdays.
 
 Where you live decides which schedule you probably have. In the West, the pharmacy usually stays open as late as the warehouse. In the Northeast, Texas, and Florida, plan on 7 p.m.
 
@@ -38,11 +38,11 @@ Where you live decides which schedule you probably have. In the West, the pharma
 | Oregon | 13 | 12 |
 | Michigan | 18 | 11 |
 | Virginia | 17 | 10 |
-| California | 134 | 58 |
-| Texas | 48 | 3 |
+| California | 134 | 59 |
+| Texas | 49 | 3 |
 | Florida | 35 | 3 |
 | Illinois | 23 | 1 |
-| New York | 20 | 0 |
+| New York | 21 | 0 |
 | New Jersey | 20 | 0 |
 
 Three named warehouse pages show both schedules in the wild. Lakewood, California runs 9 a.m.–8:30 p.m. on weekdays and 9 a.m.–7 p.m. on Saturday. South San Francisco runs 9 a.m.–7 p.m. on weekdays and 9 a.m.–6 p.m. on Saturday. W Henrico, Virginia (the Short Pump warehouse) runs 9 a.m.–8:30 p.m. on weekdays and 9 a.m.–7 p.m. on Saturday. All three are closed on Sunday.
@@ -51,11 +51,11 @@ The practical rule: **if your pharmacy is Schedule A, a 7:30 p.m. weekday trip i
 
 <!-- tool:pharmacy-open-checker -->
 
-## Sunday: Closed Almost Everywhere — Except 8 Named Pharmacies
+## Sunday: Closed Almost Everywhere — Except 12 Named Pharmacies
 
-Every guide says the Costco pharmacy is closed on Sunday. That is almost true — and "almost" matters if you live in two places.
+Every guide says the Costco pharmacy is closed on Sunday. That is almost true — and "almost" matters if you live in Colorado, northern Virginia or Puerto Rico.
 
-Of the 621 pharmacies in Costco's own listings, **612 are closed all day Sunday**. The 8 that open:
+Of the 628 pharmacies we read, **616 are closed all day Sunday**. The 12 that open:
 
 | Where | Sunday hours |
 |---|---|
@@ -66,12 +66,15 @@ Of the 621 pharmacies in Costco's own listings, **612 are closed all day Sunday*
 | Arlington, Virginia | 9:00 a.m. – 4:00 p.m. |
 | Fairfax, Virginia | 9:00 a.m. – 4:00 p.m. |
 | Sterling, Virginia | 9:00 a.m. – 4:00 p.m. |
+| Two in Bayamon, Puerto Rico | 9:00 a.m. – 6:00 p.m. |
+| Caguas, Puerto Rico | 9:00 a.m. – 6:00 p.m. |
+| Carolina, Puerto Rico | 9:00 a.m. – 6:00 p.m. |
 
-One more listing — a Chicago pharmacy — does not mention Sunday at all, so whether it opens is unknown. A second, smaller count (151 pharmacies, checked November 19, 2026) found the same picture: 147 of 151 closed Sunday, 2 open until 2:30 p.m., 1 open until 4 p.m.
+A smaller count by another site (151 pharmacies, checked November 19, 2026) found much the same picture: 147 of 151 closed Sunday, 2 open until 2:30 p.m., 1 open until 4 p.m.
 
 The warehouse around the pharmacy IS open on Sunday — 10 a.m. to 6 p.m. at most warehouses, 7 p.m. at 56 of them. The counter is shut while the store trades. Reddit users feel this one directly: one member wrote that a medicine is much cheaper at Costco than anywhere else, "and I hate that the pharmacy is closed Sundays, so that only allows me Saturdays to go due to their location not being convenient and my work hours. But it's still worth the discount."
 
-That is the honest trade: the discount is real, and Sunday is the price of it — unless you live in Colorado or northern Virginia.
+That is the honest trade: the discount is real, and Sunday is the price of it, unless one of those 12 is near you.
 
 ## Saturday: Your Last Chance Before Sunday
 
@@ -240,7 +243,7 @@ The single most common wasted trip is assuming the pharmacy keeps warehouse hour
 | | Monday – Friday | Saturday | Sunday |
 |---|---|---|---|
 | Warehouse (Gold Star) | 10:00 a.m. – 8:30 p.m. | 9:30 a.m. – 7:00 p.m. | 10:00 a.m. – 6:00 p.m. |
-| Pharmacy | 9:00 a.m. – 7:00 or 8:30 p.m. | 9:00 a.m. – 6:00 or 7:00 p.m. | Closed (8 named exceptions) |
+| Pharmacy | 9:00 a.m. – 7:00 or 8:30 p.m. | 9:00 a.m. – 6:00 or 7:00 p.m. | Closed (12 named exceptions) |
 | Gas station | 6:00 a.m. – 10:00 p.m. | 6:00 a.m. – 8:30 p.m. | 6:00 a.m. – 7:30 p.m. |
 
 The pharmacy opens an hour before the warehouse on weekdays and closes 90 minutes before it (or with it, on Schedule B). The gas station opens four hours before the warehouse and closes after it. The full gas schedule is on our [Costco Gas Hours](/costco-gas-hours/) page. Optical follows the warehouse doors — the eye exam hours are on our [Costco Eye Exam](/costco-eye-exam/) page.
@@ -249,11 +252,11 @@ The pharmacy opens an hour before the warehouse on weekdays and closes 90 minute
 
 Five named errors, each with the correction:
 
-1. **"The pharmacy opens at 10 a.m."** grocerindex.com and whathours.com both print a 10:00 a.m. weekday opening. Wrong — Costco's own warehouse pages list 9:00 a.m., and a 621-pharmacy dataset shows 620 open at 9 a.m. The 10 a.m. figure is the warehouse's Gold Star opening, not the pharmacy's.
+1. **"The pharmacy opens at 10 a.m."** grocerindex.com and whathours.com both print a 10:00 a.m. weekday opening. Wrong — Costco's own warehouse pages list 9:00 a.m., and 627 of the 628 we read open at 9 a.m. The 10 a.m. figure is the warehouse's Gold Star opening, not the pharmacy's.
 2. **"Lunch is 1:30 to 2:00 p.m."** whathours.com fixes the lunch break at 1:30–2:00 p.m. Wrong — Costco's note says the pharmacy *may* close for 30 minutes *somewhere between* 1:30 and 2:30 p.m., only when one pharmacist is on duty. There is no fixed lunch hour.
 3. **"Easter 2027 is April 4."** whathours.com lists Easter Sunday 2027 as April 4, 2027. Wrong — Easter 2027 is March 28, 2027. (April 4, 2027 is a Sunday, but it is not Easter.)
 4. **"Mail order runs 24/7."** whathours.com says the mail-order pharmacy "runs 24/7 with free shipping for members." Misleading — online ordering is 24/7, but the mail-order phone line is not: Monday to Friday 5 a.m. to 7 p.m., Saturday 9:30 a.m. to 2 p.m. (Pacific).
-5. **"Closed every Sunday, everywhere."** Every top-5 guide says it flat. It is 612 of 621, not 621 of 621 — 8 named pharmacies open, and one Chicago listing does not mention Sunday at all. Five Colorado pharmacies and three in northern Virginia open on Sunday morning. If you live in Littleton, Colorado Springs, Timnath, Gypsum, Arlington, Fairfax, or Sterling, the flat claim is wrong for you.
+5. **"Closed every Sunday, everywhere."** Every top-5 guide says it flat. It is 616 of 628: five pharmacies in Colorado, three in northern Virginia and four in Puerto Rico open on Sunday. If you live near one of them, the flat claim is wrong for you.
 
 ## How to Check YOUR Warehouse's Pharmacy Hours
 
@@ -265,18 +268,18 @@ Costco lists pharmacy hours warehouse by warehouse, not in one national announce
 4. **Set it as your home warehouse** in the app, and the app shows that location's current hours on the front screen.
 5. **Or call the pharmacy directly.** Every warehouse page lists the pharmacy's own phone number, and most have a recorded message with the current hours before you reach a person.
 
-Two rules from Costco's own help page: hours can vary slightly by location, and your warehouse's page is the final word — no guide, including this one, can overrule it. That matters most for this page: the closing time splits two ways, 9 pharmacies open on Sunday, and one opens at 10 a.m. instead of 9. Your warehouse's page is the only place that says which group yours is in.
+Two rules from Costco's own help page: hours can vary slightly by location, and your warehouse's page is the final word — no guide, including this one, can overrule it. That matters most for this page: the closing time splits two ways, 12 pharmacies open on Sunday, and one opens at 10 a.m. instead of 9. Your warehouse's page is the only place that says which group yours is in.
 
 ## Frequently Asked Questions
 
 ### What time does Costco pharmacy open?
-9:00 a.m., Monday to Saturday, at almost every U.S. warehouse — 620 of 621 pharmacies open at 9 a.m. on weekdays. One pharmacy opens at 10 a.m. instead. Check your warehouse's page to confirm yours.
+9:00 a.m., Monday to Saturday, at almost every U.S. warehouse — 627 of 628 pharmacies open at 9 a.m. on weekdays. Bismarck, North Dakota opens at 10 a.m. instead. Check your warehouse's page to confirm yours.
 
 ### What time does Costco pharmacy close?
-It depends on your warehouse. On weekdays, 374 pharmacies close at 7:00 p.m. and 247 stay open until 8:30 p.m. On Saturday it is 6:00 p.m. or 7:00 p.m. In the West the pharmacy usually stays open as late as the warehouse; in the Northeast, Texas, and Florida, plan on 7:00 p.m.
+It depends on your warehouse. On weekdays, 375 pharmacies close at 7:00 p.m. and 253 stay open until 8:30 p.m. On Saturday it is 6:00 p.m. or 7:00 p.m. In the West the pharmacy usually stays open as late as the warehouse; in the Northeast, Texas, and Florida, plan on 7:00 p.m.
 
 ### Is Costco pharmacy open on Sunday?
-Almost never. 612 of 621 pharmacies are closed all day Sunday. The exceptions are five in Colorado (9:00 a.m. to 2:30 p.m.: two in Littleton, Colorado Springs, Timnath, Gypsum) and three in northern Virginia (9:00 a.m. to 4:00 p.m.: Arlington, Fairfax, Sterling). One Chicago listing does not mention Sunday, so its status is unknown. The warehouse around the pharmacy is open on Sunday — only the counter is shut.
+Almost never. 616 of 628 pharmacies are closed all day Sunday. The 12 exceptions are five in Colorado (9:00 a.m. to 2:30 p.m.: two in Littleton, Colorado Springs, Timnath, Gypsum), three in northern Virginia (9:00 a.m. to 4:00 p.m.: Arlington, Fairfax, Sterling) and four in Puerto Rico (9:00 a.m. to 6:00 p.m.: two in Bayamon, Caguas, Carolina). The warehouse around the pharmacy is open on Sunday — only the counter is shut.
 
 ### Does Costco pharmacy close for lunch?
 It can. When only one pharmacist is on duty, the pharmacy may close for 30 minutes somewhere between 1:30 p.m. and 2:30 p.m. There is no fixed lunch hour, and with two or more pharmacists on duty there is no break at all.
@@ -309,6 +312,7 @@ Members get the Costco Member Prescription Program discount automatically, which
 A ready prescription waits 14 days at the counter before it goes back to stock (guide-reported — Costco does not publish a hold figure). From an Rx locker, you have 5 days after you receive the pickup code.
 
 ## Sources
+- Costco, "Find a Warehouse" (each warehouse's own page; 628 read Jan 1, 2027): https://www.costco.com/w/-/locations
 - CostcoDrops, "Costco Hours for Executive Members, Gas, Pharmacy (2026)": https://costcodrops.com/blog/costco-hours-executive-gas-pharmacy (updated Dec 8, 2026; read Costco's own listings for 622 U.S. warehouses — 621 pharmacies, the two-schedule split, the Sunday exceptions, the regional late-close table, the lunch note; checked Dec 4, 2026)
 - Costco, Lakewood CA warehouse page: https://www.costco.com/warehouse-locations/warehouse-1050.html (official — pharmacy Mon–Fri 9:00am–8:30pm, Sat 9:00am–7:00pm, Sun CLOSED; lunch note)
 - Costco, S San Francisco CA warehouse page: https://www.costco.ca/warehouse-locations/warehouse-422.html (official — pharmacy Mon–Fri 9:00am–7:00pm, Sat 9:00am–6:00pm, Sun CLOSED; lunch note)

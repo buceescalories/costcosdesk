@@ -1321,6 +1321,54 @@ if (typeof document !== "undefined") {
       renderPic(); // sync the pre-rendered example with live values
     }
 
+    // --- Tool 31: Is My Costco Open Now? ---
+    var shState = document.getElementById("sh-state");
+    if (shState) {
+      var shWarehouse = document.getElementById("sh-warehouse");
+      var shCard = document.getElementById("sh-card");
+      var shDate = document.getElementById("sh-date");
+      var shData = null;
+      var shIso = function (ms) { return new Date(ms).toISOString().slice(0, 10); };
+      var shTouched = false;
+      var shLast = "";
+      var shStore = function () {
+        var rows = shData && shData.states[shState.value];
+        return rows && rows[shWarehouse.value] ? storeFromData(shData, rows[shWarehouse.value]) : STORE_USUAL;
+      };
+      var renderSh = function () {
+        var store = shStore(), today = storeNow(store.zone, new Date());
+        if (!shTouched) shDate.value = shIso(today.ms);
+        var r = storeHoursCheck(store, shCard.value, shDate.value, today);
+        var html = "<p><strong>" + escapeHtml(r.message) + "</strong></p>";
+        html += "<p>" + escapeHtml((store.name + ". ") + r.notes.join(" ")) + "</p>";
+        if (r.rows.length) {
+          html += "<table><tbody>" + r.rows.map(function (x) { return "<tr><th scope=\"row\">" + escapeHtml(x[0]) + "</th><td>" + escapeHtml(x[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
+        }
+        if (store.page) {
+          html += "<p><a href=\"https://www.costco.com/w/-/" + escapeHtml(store.page) + "\" rel=\"nofollow noopener\">See this warehouse on Costco.com</a></p>";
+        }
+        if (html !== shLast) document.getElementById("sh-result").innerHTML = shLast = html;
+      };
+      var fillSh = function () {
+        var rows = shData && shData.states[shState.value];
+        shWarehouse.disabled = !rows;
+        shWarehouse.innerHTML = rows
+          ? rows.map(function (x, i) { return "<option value=\"" + i + "\">" + escapeHtml(x[0]) + "</option>"; }).join("")
+          : "<option value=\"\">Usual hours</option>";
+        renderSh();
+      };
+      shState.addEventListener("change", function () {
+        if (shData || !shState.value) return fillSh();
+        fetch("/warehouse-hours.json").then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) { shData = d; fillSh(); })
+          .catch(function () { shLast = ""; document.getElementById("sh-result").innerHTML = "<p><strong>The warehouse list did not load.</strong></p><p>Check your connection and pick the state again.</p>"; });
+      });
+      shDate.addEventListener("change", function () { shTouched = !!shDate.value; renderSh(); });
+      [shWarehouse, shCard].forEach(function (el) { el.addEventListener("change", renderSh); });
+      document.getElementById("sh-check").addEventListener("click", renderSh);
+      setInterval(renderSh, 60000);
+      renderSh();
+    }
+
     // --- Tool 30: Can I Return It to Costco? ---
     var rtItem = document.getElementById("rt-item");
     if (rtItem) {
@@ -4013,14 +4061,13 @@ function mattressFitCheck(position, weightBand, budget, haulAway, sleepsHot, bas
 /* ------------------------------------------------------------------ */
 /* TOOL 28 — "Is the Costco Pharmacy Open Now?" checker                */
 /* Facts (all from the page #28 brief, read 29 Dec 2026): the two     */
-/* schedules from CostcoDrops, Dec 4, 2026 (read Costco's own         */
-/* listings for 621 U.S. pharmacies) + Costco's own warehouse pages:  */
-/* Mon–Fri 9:00 AM to 7:00 PM (Schedule A, 374 pharmacies) or 8:30    */
-/* PM (Schedule B, 247); Saturday 9:00 AM to 6:00 PM (A) or 7:00 PM   */
-/* (B); Sunday closed at 612 of 621 — the exceptions are five          */
+/* schedules from 628 Costco warehouse pages, read Jan 1, 2027:       */
+/* Mon–Fri 9:00 AM to 7:00 PM (Schedule A, 375 pharmacies) or 8:30    */
+/* PM (Schedule B, 253); Saturday 9:00 AM to 6:00 PM (A) or 7:00 PM   */
+/* (B); Sunday closed at 616 of 628 — the exceptions are five          */
 /* pharmacies in Colorado (9:00 a.m.–2:30 p.m.: two in Littleton,      */
 /* Colorado Springs, Timnath, Gypsum) and three in northern Virginia   */
-/* (9:00 a.m.–4:00 p.m.: Arlington, Fairfax, Sterling). The lunch      */
+/* (9:00 a.m.–4:00 p.m.: Arlington, Fairfax, Sterling), four in PR. Lunch      */
 /* window is Costco's own wording: "When only one pharmacist is on    */
 /* duty the Pharmacy may be closed for 30 minutes between the hours   */
 /* of 1:30pm and 2:30pm" — 30 minutes somewhere in that window, only   */
@@ -4081,8 +4128,8 @@ function pharmacyOpenCheck(day, time, schedule, sundayException, dateIso) {
   if (schedule !== "7pm" && schedule !== "830pm") {
     return { status: "incomplete", message: "Choose your warehouse's closing schedule — 7 PM or 8:30 PM.", details: [] };
   }
-  if (sundayException !== "none" && sundayException !== "co" && sundayException !== "va") {
-    return { status: "incomplete", message: "Say whether your pharmacy is one of the Sunday exceptions — Colorado, northern Virginia, or neither.", details: [] };
+  if (sundayException !== "none" && sundayException !== "co" && sundayException !== "va" && sundayException !== "pr") {
+    return { status: "incomplete", message: "Say whether your pharmacy is one of the Sunday exceptions — Colorado, northern Virginia, Puerto Rico, or none.", details: [] };
   }
 
   var scheduleLine = schedule === "830pm"
@@ -4136,6 +4183,7 @@ function pharmacyOpenCheck(day, time, schedule, sundayException, dateIso) {
   if (dow === 0) {
     if (sundayException === "co") h = { open: OPEN, close: 870 }; // 9:00 AM–2:30 PM
     else if (sundayException === "va") h = { open: OPEN, close: 960 }; // 9:00 AM–4:00 PM
+    else if (sundayException === "pr") h = { open: OPEN, close: 1080 }; // 9:00 AM–6:00 PM
   } else if (dow === 6) {
     h = { open: OPEN, close: schedule === "830pm" ? 1140 : 1080 }; // Sat 7 PM / 6 PM
   } else {
@@ -4145,9 +4193,9 @@ function pharmacyOpenCheck(day, time, schedule, sundayException, dateIso) {
   if (h === null) {
     // Sunday, no exception.
     details.push("Pick it up Saturday instead — the pharmacy opens at 9:00 AM on Saturday, and a ready prescription waits 14 days at the counter (guide-reported — Costco does not publish a hold figure).");
-    details.push("The exceptions are five pharmacies in Colorado (9:00 a.m.–2:30 p.m.) and three in northern Virginia (9:00 a.m.–4:00 p.m.) — pick one above if yours is one of them.");
+    details.push("The exceptions are five pharmacies in Colorado (9:00 a.m.–2:30 p.m.), three in northern Virginia (9:00 a.m.–4:00 p.m.) and four in Puerto Rico (9:00 a.m.–6:00 p.m.) — pick one above if yours is one of them.");
     details.push(nextPharmacyOpen(ms, dow).line);
-    return { status: "closed", message: "Closed — the pharmacy is closed all day on Sunday at 612 of 621 warehouses.", details: details };
+    return { status: "closed", message: "Closed — the pharmacy is closed all day on Sunday at 616 of 628 warehouses.", details: details };
   }
 
   var lunchSuffix;
@@ -4164,8 +4212,9 @@ function pharmacyOpenCheck(day, time, schedule, sundayException, dateIso) {
     details.push(scheduleLine);
     if (dow === 0) {
       details.push(sundayException === "co"
-        ? "Your pharmacy is one of the 9 Sunday exceptions — Colorado, open 9:00 a.m.–2:30 p.m. on Sunday."
-        : "Your pharmacy is one of the 9 Sunday exceptions — northern Virginia, open 9:00 a.m.–4:00 p.m. on Sunday.");
+        ? "Your pharmacy is one of the 12 Sunday exceptions — Colorado, open 9:00 a.m.–2:30 p.m. on Sunday."
+        : sundayException === "pr" ? "Your pharmacy is one of the 12 Sunday exceptions — Puerto Rico, open 9:00 a.m.–6:00 p.m. on Sunday."
+        : "Your pharmacy is one of the 12 Sunday exceptions — northern Virginia, open 9:00 a.m.–4:00 p.m. on Sunday.");
     }
     return {
       status: "open",
@@ -4333,6 +4382,99 @@ function returnCheck(item, dateIso, where, todayIso) {
     details: ["That is 90 days from the day you received it. " + note].concat(steps), lastDay: day, daysLeft: left };
 }
 
+/* ------------------------------------------------------------------ */
+/* TOOL 31: "Is My Costco Open Now?"                                   */
+/* Hours per warehouse come from /warehouse-hours.json, built from     */
+/* data/warehouse-hours.json (each warehouse's own page on Costco.com).*/
+/* A schedule is 7 days, Sunday first: [open, close] in minutes after  */
+/* midnight, or null when closed.                                      */
+/* ------------------------------------------------------------------ */
+var STORE_USUAL = (function () {
+  var week = function (sun, day, sat) { return [sun, day, day, day, day, day, sat]; };
+  return {
+    name: "Most U.S. warehouses", zone: null,
+    gold: week([600, 1080], [600, 1230], [570, 1140]),
+    exec: week([540, 1080], [540, 1230], [540, 1140]),
+    gas: week([360, 1170], [360, 1320], [360, 1230]),
+    pharmacy: week(null, [540, 1140], [540, 1080])
+  };
+})();
+
+function storeClock(min) { return formatMinutes(min).replace(":00", ""); }
+
+// One line for one department on one day. now = minutes after midnight, or
+// null when the day asked about is not today.
+function storeLine(week, ms, now) {
+  var c = classifyHolidayDate(ms);
+  if (c.kind === "closed") return { state: "closed", text: "Closed for " + c.name };
+  var h = week[holidayDateParts(ms).dow];
+  if (!h) return { state: "closed", text: "Closed all day" };
+  if (c.kind === "short") return { state: "check", text: "Closes early for " + c.name + ". Check the warehouse page" };
+  var span = storeClock(h[0]) + " to " + storeClock(h[1]);
+  if (now === null) return { state: "day", text: span };
+  if (now < h[0]) return { state: "closed", text: "Closed now. Opens at " + storeClock(h[0]) + " (" + span + ")" };
+  if (now >= h[1]) return { state: "closed", text: "Closed now. It was " + span };
+  return { state: h[1] - now <= 60 ? "soon" : "open", text: (h[1] - now <= 60 ? "Closing soon, at " : "Open now until ") + storeClock(h[1]) };
+}
+
+function storeNextOpen(week, ms) {
+  for (var i = 1; i < 9; i++) {
+    var day = ms + i * 86400000, c = classifyHolidayDate(day), h = week[holidayDateParts(day).dow];
+    if (c.kind === "closed" || !h) continue;
+    var name = i === 1 ? "tomorrow" : HOLIDAY_WEEKDAYS[holidayDateParts(day).dow];
+    return c.kind === "short" ? "It opens " + name + " with shorter hours." : "It opens " + name + " at " + storeClock(h[0]) + ".";
+  }
+  return "";
+}
+
+// store: a warehouse or STORE_USUAL. card: "gold" or "exec".
+// today = { ms, min } in the warehouse's time zone.
+function storeHoursCheck(store, card, dateIso, today) {
+  var ms = dateIso ? parseHolidayDate(dateIso) : today.ms;
+  if (ms === null) return { status: "incomplete", message: "Pick a day.", rows: [], notes: [] };
+  var now = ms === today.ms ? today.min : null;
+  var week = card === "exec" && store.exec ? store.exec : store.gold;
+  var main = storeLine(week, ms, now);
+  var date = holidayLongDate(ms), message;
+  if (main.state === "open") message = "Yes, open now. It closes at " + storeClock(week[holidayDateParts(ms).dow][1]) + ".";
+  else if (main.state === "soon") message = "Open, but closing at " + storeClock(week[holidayDateParts(ms).dow][1]) + ".";
+  else if (main.state === "day") message = date + ": " + main.text + ".";
+  else if (main.state === "check") message = date + ": short day. Costco closes early.";
+  else if (now !== null) message = "No, closed right now.";
+  else message = "No, closed on " + date + ".";
+  var notes = [], dow = holidayDateParts(ms).dow;
+  if (store.business) notes.push("Every member enters at the same time.");
+  if (main.state === "closed") {
+    var h = week[dow], later = now !== null && h && classifyHolidayDate(ms).kind === "open" && now < h[0];
+    notes.push(later ? "It opens today at " + storeClock(h[0]) + "." : storeNextOpen(week, ms));
+  }
+  if (card !== "exec" && store.exec && store.exec[dow] && store.gold[dow] && store.exec[dow][0] < store.gold[dow][0] && classifyHolidayDate(ms).kind === "open") {
+    notes.push("Executive members can enter from " + storeClock(store.exec[dow][0]) + " that day.");
+  }
+  if (card === "exec" && !store.exec && !store.business) notes.push("This warehouse lists no separate Executive hours.");
+  var rows = [["Warehouse", main.text]];
+  [["Gas station", store.gas], ["Pharmacy", store.pharmacy]].forEach(function (d) {
+    if (d[1]) rows.push([d[0], storeLine(d[1], ms, now).text]);
+  });
+  if (!store.business) rows.push(["Food court, tires, optical", "Same hours as the warehouse"]);
+  return { status: main.state, message: message, rows: rows, notes: notes.filter(Boolean) };
+}
+
+// Time in a zone, or the visitor's own clock when zone is null.
+function storeNow(zone, now) {
+  if (!zone) return { ms: Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()), min: now.getHours() * 60 + now.getMinutes() };
+  var p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: zone, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+    .formatToParts(now).forEach(function (x) { p[x.type] = +x.value; });
+  return { ms: Date.UTC(p.year, p.month - 1, p.day), min: p.hour * 60 + p.minute };
+}
+
+// Unpack one row of warehouse-hours.json.
+function storeFromData(data, row) {
+  var at = function (i) { return i === null ? null : data.weeks[i]; };
+  return { name: row[0], page: row[1], zone: data.zones[row[2]], gold: at(row[3]), exec: at(row[4]), gas: at(row[5]), pharmacy: at(row[6]), business: !!row[7] };
+}
+
 /* Node export for testing. */
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
@@ -4367,6 +4509,10 @@ if (typeof module !== "undefined" && module.exports) {
     mattressFitCheck: mattressFitCheck,
     pharmacyOpenCheck: pharmacyOpenCheck,
     returnCheck: returnCheck,
+    storeHoursCheck: storeHoursCheck,
+    storeFromData: storeFromData,
+    storeNow: storeNow,
+    STORE_USUAL: STORE_USUAL,
     EXEC_PERKS: EXEC_PERKS,
     WORKAROUND_FEE: WORKAROUND_FEE,
     FOOD_ITEMS: FOOD_ITEMS,

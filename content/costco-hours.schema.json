@@ -1,0 +1,62 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What time does Costco open today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most warehouses open at 10 AM from Monday to Friday and on Sunday, and at 9:30 AM on Saturday. Executive members can enter from 9 AM. Use the tool on this page to check your warehouse for today."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time does Costco close today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most warehouses close at 8:30 PM from Monday to Friday, 7 PM on Saturday and 6 PM on Sunday. 56 warehouses, mostly in California, stay open until 7 PM on Sunday."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can regular members get into Costco at 9 AM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not as a Gold Star or Business member. The 9 AM entry is for Executive members. Everyone else can enter at 10 AM, or 9:30 AM on Saturday. Salt Lake City is the one exception we found: it opens to every member at 8 AM from Monday to Saturday."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Costco open on Sunday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Most warehouses are open 10 AM to 6 PM on Sunday, and gas stations usually 6 AM to 7:30 PM. Most pharmacies are closed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco have senior hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. None of the warehouse pages we read lists a senior hour. The quietest time without an Executive card is usually 10 AM on a weekday."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time does the Costco food court close?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco does not list separate food court hours. It says a service with only a phone number keeps the same hours as the warehouse, so that is usually 8:30 PM on weekdays, 7 PM on Saturday and 6 PM on Sunday. Call before you go for a late meal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Costco ever open 24 hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. None of the warehouses or gas stations we read is open all night."
+      }
+    }
+  ]
+}

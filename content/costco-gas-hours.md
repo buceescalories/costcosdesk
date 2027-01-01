@@ -41,11 +41,11 @@ What that means in practice:
 
 Yes — a few, mostly in California and Hawaii. Costco's own announcement said hours may vary in those two states. What the warehouse pages show:
 
-- **5:30 a.m. weekdays** at four Southern California stations: Corona, Culver City, Eastvale, and San Marcos.
-- **5:00 a.m. weekdays** at San Jose and Lancaster in California (San Jose opens 5:30 a.m. on Sundays).
-- **8:00 p.m. Sunday closing** at a few stations — Culver City and West Roseville in California, plus Centennial in Las Vegas, Nevada — against the 7:30 p.m. standard.
+- **5:30 a.m. weekdays** at 65 stations in California, Hawaii and Nevada, such as Corona, Culver City, Eastvale and San Marcos.
+- **5:00 a.m. weekdays** at eight stations: two in San Jose, plus Hayward, Lancaster, Santa Clara and Sunnyvale in California, and Kapolei and Waipio in Hawaii (San Jose opens 5:30 a.m. on Sundays).
+- **8:00 p.m. Sunday closing** at 47 stations, such as Culver City and West Roseville in California and Centennial in Las Vegas, Nevada, against the 7:30 p.m. standard.
 
-Honolulu's Iwilei station is the earliest we found anywhere: its own Costco page lists gas at 4:30 a.m. to 10:30 p.m. on weekdays and 4:30 a.m. to 8:30 p.m. on weekends. A single member report claims a 4:30 a.m. weekday opening in Culver City in January 2026 — but Culver City's own page says 5:30 a.m., so treat that report as unverified, not a standard time.
+**Four stations open at 4:30 a.m. on weekdays, the earliest of the 587 we read on January 1, 2027:** Iwilei in Honolulu, Kailua-Kona, La Mesa and San Diego's Mission Valley. Iwilei's own Costco page lists gas at 4:30 a.m. to 10:30 p.m. on weekdays and 4:30 a.m. to 8:30 p.m. on weekends. A single member report claims a 4:30 a.m. weekday opening in Culver City in January 2026 — but Culver City's own page says 5:30 a.m., so treat that report as unverified, not a standard time.
 
 We read the gas hours on ten named California and Hawaii warehouse pages on Costco's own site on 29 December 2026. No competitor page publishes a dated, named-station table like this one:
 
@@ -62,9 +62,9 @@ We read the gas hours on ten named California and Hawaii warehouse pages on Cost
 | W Roseville, CA (#1702) | 6:00 AM | 6:00 AM–8:30 PM | 8:00 PM | 29 Dec 2026 | [costco.com](https://www.costco.com/warehouse-locations/w-roseville-ca-roseville-ca-1702.html) |
 | Roseville, CA (Stanford Ranch Rd, #29) | 6:00 AM | 6:00 AM–8:30 PM | 8:00 PM | 29 Dec 2026 | [costco.com](https://www.costco.com/w/-/ca/roseville/29) |
 
-Two things stand out. First, NE San Jose is the only station we read that stays open until 9 p.m. on weekends — later than the 8:30 p.m. Saturday / 7:30 p.m. Sunday standard. Second, the Sunday 8 p.m. close is not a one-off: both Roseville stations and Culver City close at 8 p.m. on Sundays, against the 7:30 p.m. standard. Hours can change, so treat this table as a snapshot dated 29 December 2026 and check your own warehouse page before you drive.
+Two things stand out. First, NE San Jose stays open until 9 p.m. on weekends, and so do Hayward and Santa Clara — later than the 8:30 p.m. Saturday / 7:30 p.m. Sunday standard. Second, the Sunday 8 p.m. close is not a one-off: both Roseville stations and Culver City close at 8 p.m. on Sundays, against the 7:30 p.m. standard. Hours can change, so treat this table as a snapshot dated 29 December 2026 and check your own warehouse page before you drive.
 
-Not every warehouse sells gas. Some warehouses have no gas station at all — for example East Bayamón in Puerto Rico — and Business Centers do not sell gas. Check the warehouse page for a Gas Station section before you go.
+Not every warehouse sells gas. Some warehouses have no gas station at all — for example East Bayamón in Puerto Rico. Of the 27 U.S. Business Centers, 16 have a gas station. Pick yours in our [store hours tool](/costco-hours/) to see its gas hours.
 
 ## Is Costco Gas Open on Holidays?
 
@@ -137,16 +137,16 @@ One useful rule at closing time: if you are already in line before closing, you 
 ## Frequently Asked Questions
 
 ### What time does Costco gas open?
-6 a.m. at most stations, every day. A few stations in California and Hawaii open earlier — 5:30 a.m. at four Southern California stations, and 5 a.m. at some others, like San Jose and Lancaster in California.
+6 a.m. at most stations, every day. Some stations in California, Hawaii and Nevada open earlier: 65 stations open at 5:30 a.m., eight at 5 a.m. and four at 4:30 a.m. on weekdays.
 
 ### What time does Costco gas close?
-10 p.m. Monday to Friday, 8:30 p.m. on Saturday, and 7:30 p.m. on Sunday at most stations. A few stations close at 8 p.m. on Sundays.
+10 p.m. Monday to Friday, 8:30 p.m. on Saturday, and 7:30 p.m. on Sunday at most stations. 47 stations close at 8 p.m. on Sundays.
 
 ### Is Costco gas open 24 hours?
 No. The latest standard close is 10 p.m. on weekdays. No Costco gas station runs all night.
 
 ### Is Costco gas open on Sundays?
-Yes. Most stations open 6 a.m. to 7:30 p.m. on Sundays. A few close at 8 p.m. instead.
+Yes. Most stations open 6 a.m. to 7:30 p.m. on Sundays. 47 close at 8 p.m. instead.
 
 ### Do you need a Costco membership to buy gas?
 Yes, except for one case: a non-member holding a prepaid, physical Costco Shop Card can fill up. Only members can buy or reload a Shop Card, and a digital Shop Card does not work at the pump.

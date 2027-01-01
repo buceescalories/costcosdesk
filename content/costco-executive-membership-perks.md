@@ -53,6 +53,8 @@ That Saturday half-hour and the Sunday hour are the part most guides get wrong o
 
 **Is the hour enforced?** Guides report that Costco began opening early on June 30, 2025, with strict enforcement from September 1, 2025 — non-Executive members may be turned away until 10 a.m. That enforcement date comes from guides, not from Costco's own pages, so treat it as reported. What is certain is that the hour is Executive-only, and hours can vary by warehouse. Before an early trip, check your warehouse's page on Costco.com for its exact times.
 
+**Your warehouse.** 626 of the 628 warehouse pages we read on January 1, 2027 list the 9 a.m. Executive hour every day. See yours in our [store hours tool](/costco-hours/).
+
 **Who it helps.** Anyone who shops before work, anyone with a tight schedule, and anyone who would rather shop a quiet warehouse than a Saturday-afternoon crowd. It has no cash value. If you only ever shop in the evening or after 10 a.m. at the weekend, this perk is worth nothing to you — say so honestly before you upgrade for it.
 
 ## How Does the $10 Monthly Delivery Credit Work?
