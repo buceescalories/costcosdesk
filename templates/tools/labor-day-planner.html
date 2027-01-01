@@ -1,0 +1,42 @@
+<div class="tool" id="labor-day-planner">
+  <h2>Labor Day Weekend Planner</h2>
+  <p>Pick the day you are free and tick what you need. The planner tells you what you can still get done — and what you have to do before Labor Day, when the warehouse is closed.</p>
+  <div class="tool-fields">
+    <label for="ld-year">Which year?
+      <select id="ld-year">
+        <option value="2026" selected>2026 (Labor Day: Monday, September 7)</option>
+        <option value="2027">2027 (Labor Day: Monday, September 6)</option>
+      </select>
+    </label>
+    <label for="ld-question">What are you asking?
+      <select id="ld-question">
+        <option value="weekend" selected>Is Costco closed all Labor Day weekend?</option>
+        <option value="monday">Is Costco closed on Labor Day (Monday)?</option>
+      </select>
+    </label>
+    <label for="ld-day">Which day will you shop?
+      <select id="ld-day">
+        <option value="saturday">Saturday, September 5</option>
+        <option value="sunday">Sunday, September 6</option>
+        <option value="monday" selected>Monday, September 7 — closed</option>
+        <option value="tuesday">Tuesday, September 8</option>
+      </select>
+    </label>
+  </div>
+  <p>Tick what you need:</p>
+  <p><label><input type="checkbox" name="ld-need" value="bbq"> BBQ supplies</label></p>
+  <p><label><input type="checkbox" name="ld-need" value="gas"> Gas</label></p>
+  <p><label><input type="checkbox" name="ld-need" value="prescription"> Prescription</label></p>
+  <p><label><input type="checkbox" name="ld-need" value="general"> General shopping</label></p>
+  <p><label><input type="checkbox" name="ld-need" value="support" checked> Help with an order / contacting support</label></p>
+  <p><button type="button" id="ld-plan" class="tool-button">Plan my weekend</button></p>
+  <div class="tool-result" id="ld-result" aria-live="polite">
+    <p><strong>Closed — Labor Day. Every U.S. Costco warehouse is closed.</strong></p>
+    <p>No — Costco is not closed all Labor Day weekend. Only Monday (Labor Day) is closed; Saturday and Sunday are open.</p>
+    <p>Warehouses reopen Tuesday, September 8, 2026, at 10 a.m. (Executive from 9 a.m.).</p>
+    <p>Phone and chat support are closed on Labor Day — Tuesday is the day to reach them.</p>
+    <p class="tool-note">Guidance only — company-wide closures are the same at every U.S. warehouse, but Sunday closing times vary by warehouse. Your warehouse's own page is the final word.</p>
+  </div>
+  <p class="tool-example">Example shown: Monday, September 7, 2026 (Labor Day) — help with an order. Support is closed; Tuesday is the day. Try Saturday or Sunday to see the open days, or tick gas or a prescription to plan around the closure.</p>
+</div>
+<script src="/tools.js" defer></script>

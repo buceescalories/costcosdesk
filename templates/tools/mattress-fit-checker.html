@@ -1,0 +1,69 @@
+<div class="tool" id="mattress-fit-checker">
+  <h2>Which Costco Mattress Fits You?</h2>
+  <p>There is no single best Costco mattress — the right one depends on how you sleep, how much you weigh, what you will spend, and whether the old bed needs to leave with the new one. Answer seven questions and the checker reads the verified facts against your situation: the dated queen prices, the lab scores, the delivery type, and the true cost — queen price plus a foundation or an adjustable base, plus your state's recycling fee where one applies.</p>
+  <div class="tool-fields">
+    <label for="mfc-position">How do you sleep?
+      <select id="mfc-position">
+        <option value="side" selected>Side</option>
+        <option value="back">Back</option>
+        <option value="stomach">Stomach</option>
+        <option value="combination">Combination (I move around)</option>
+      </select>
+    </label>
+    <label for="mfc-weight">Your weight band
+      <select id="mfc-weight">
+        <option value="under130">Under 130 lb</option>
+        <option value="130-230" selected>130–230 lb</option>
+        <option value="over230">Over 230 lb</option>
+      </select>
+    </label>
+    <label for="mfc-budget">Your budget (queen price)
+      <select id="mfc-budget">
+        <option value="under500">Under $500</option>
+        <option value="500-1000" selected>$500–$1,000</option>
+        <option value="1000-2000">$1,000–$2,000</option>
+        <option value="over2000">Over $2,000</option>
+      </select>
+    </label>
+    <label for="mfc-haul">Do you need the old mattress taken away?
+      <select id="mfc-haul">
+        <option value="yes" selected>Yes — haul it away</option>
+        <option value="no">No — I will move it myself</option>
+      </select>
+    </label>
+    <label for="mfc-hot">Do you sleep hot?
+      <select id="mfc-hot">
+        <option value="no" selected>No</option>
+        <option value="yes">Yes</option>
+      </select>
+    </label>
+    <label for="mfc-base">Base (a foundation or adjustable base is extra)
+      <select id="mfc-base">
+        <option value="none" selected>No base — I already have one</option>
+        <option value="foundation">Foundation (+$150 queen)</option>
+        <option value="ergo">Adjustable base, Tempur-Pedic Ergo (+$800 queen)</option>
+      </select>
+    </label>
+    <label for="mfc-state">Your state (some states charge a recycling fee per piece)
+      <select id="mfc-state">
+        <option value="other" selected>Other state (no fee listed)</option>
+        <option value="CA">California (+$18)</option>
+        <option value="CT">Connecticut (+$19.50)</option>
+        <option value="OR">Oregon (+$22.50)</option>
+        <option value="RI">Rhode Island (+$20.50)</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="mfc-calc" class="tool-button">Which mattress fits me?</button></p>
+  <div class="tool-result" id="mfc-result" aria-live="polite">
+    <p><strong>Sealy Posturepedic Plus Prosser Hills 12" Firm — $749.99 all-in.</strong></p>
+    <p>Your pick: Sealy Posturepedic Plus Prosser Hills 12" Firm — queen $749.99. The Casper Cooling Select Hybrid is the side-sleeper pick at this budget, but it arrives boxed with no haul-away — with haul-away needed, the pick flips to the Sealy, which ships with to-room setup and haul-away. NapLab scored it 8.71, with the lowest motion transfer of the beds it tested.</p>
+    <p>Delivery: Ships with to-room setup and haul-away of the old mattress and box spring.</p>
+    <p>Price note: queen $749.99 is the regular price — the $599.99 sale ended Dec 12, 2026, so check the live price at Costco before you buy.</p>
+    <p>True cost: queen $749.99 + no base + no recycling fee = $749.99 all-in.</p>
+    <p>In California, the $18 recycling fee would make it $767.99 all-in.</p>
+    <p class="tool-note">A guide based on the answers you enter — it matches a sleeper to a verified pick and adds up the delivered cost. It never promises a result for any individual sleeper, and it is not medical advice. Prices are the Dec 4, 2026 Costco.com check (Casper $849.99 checked Dec 28, 2026; ComfortGrande $499.99 on sale through Jan 18, 2027) — the Sealy queen is $749.99 regular (the $599.99 sale ended Dec 12, 2026). Check the live price at Costco before you buy.</p>
+  </div>
+  <p class="tool-example">Example shown: side sleeper, 180 lb, budget $500–$1,000, haul-away needed, does not sleep hot, already has a base, other state — Sealy Posturepedic Plus Prosser Hills 12" Firm, queen $749.99, $749.99 all-in ($767.99 in California with the $18 recycling fee). That is an example from the page's research, written up Dec 29, 2026 — not a promise about any individual sleeper; enter your own answers.</p>
+</div>
+<script src="/tools.js" defer></script>

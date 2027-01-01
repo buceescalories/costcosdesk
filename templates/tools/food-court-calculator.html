@@ -1,0 +1,73 @@
+<div class="tool" id="food-court-calculator">
+  <h2>Food Court Order Calculator</h2>
+  <p>Pick your items and how many people you are feeding — the calculator adds it up and tells you whether a whole pizza beats slices.</p>
+  <div class="tool-fields">
+    <label for="fc-hot-dog-combo">Hot dog + soda combo — $1.50
+      <input type="number" id="fc-hot-dog-combo" min="0" step="1" value="2" inputmode="numeric">
+    </label>
+    <label for="fc-slice-cheese">Cheese pizza slice — $1.99
+      <input type="number" id="fc-slice-cheese" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-slice-pepperoni">Pepperoni pizza slice — $1.99
+      <input type="number" id="fc-slice-pepperoni" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-whole-pizza">Whole 18-inch pizza — $9.95
+      <input type="number" id="fc-whole-pizza" min="0" step="1" value="1" inputmode="numeric">
+    </label>
+    <label for="fc-chicken-bake">Chicken bake — $3.99
+      <input type="number" id="fc-chicken-bake" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-chicken-strips">Chicken strips, 5 pieces — $6.99
+      <input type="number" id="fc-chicken-strips" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-sandwich">Sandwich — $6.99
+      <input type="number" id="fc-sandwich" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-chef-salad">Rotisserie Chicken Chef Salad — $7.99
+      <input type="number" id="fc-chef-salad" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-churro">Twisted Churro — $1.49
+      <input type="number" id="fc-churro" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-ice-cream-cup">Ice cream cup — $1.99
+      <input type="number" id="fc-ice-cream-cup" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-sundae">Ice cream sundae — $2.49
+      <input type="number" id="fc-sundae" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-seasonal-sundae">Seasonal sundae — $2.99
+      <input type="number" id="fc-seasonal-sundae" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-cookie">Double Chocolate Chunk Cookie — $2.49
+      <input type="number" id="fc-cookie" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-soda">Fountain soda, 20 oz — $0.79
+      <input type="number" id="fc-soda" min="0" step="1" value="2" inputmode="numeric">
+    </label>
+    <label for="fc-water">Bottled water — $0.25
+      <input type="number" id="fc-water" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-mocha-freeze">Cold Brew Mocha Freeze — $2.99
+      <input type="number" id="fc-mocha-freeze" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-smoothie">Strawberry Banana Smoothie — $2.99
+      <input type="number" id="fc-smoothie" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <label for="fc-party">How many people are you feeding?
+      <input type="number" id="fc-party" min="1" step="1" value="2" inputmode="numeric">
+    </label>
+  </div>
+  <p><button type="button" id="fc-check" class="tool-button">Add up my order</button></p>
+  <div class="tool-result" id="fc-result" aria-live="polite">
+    <p><strong>Your order comes to $14.53 before tax.</strong></p>
+    <p>2 × Hot dog + soda combo — $3.00.</p>
+    <p>1 × Whole 18-inch pizza — $9.95.</p>
+    <p>2 × Fountain soda, 20 oz — $1.58.</p>
+    <p>Total before tax: $14.53.</p>
+    <p>Per person (party of 2): $7.27.</p>
+    <p>Cheapest way to feed 2 people: your whole pizza ($9.95) already beats buying 6 slices at $1.99 each ($11.94) — you picked the cheap option.</p>
+    <p class="tool-note">Prices are guide-reported from menu boards checked December 2026 — your warehouse's board is the final word. Prices vary by location, and sales tax is added at the register. This calculator never promises a checkout total.</p>
+  </div>
+  <p class="tool-example">Example shown: 2 hot dog combos, 1 whole pizza and 2 sodas for 2 people. Change the quantities above to add up your own order.</p>
+</div>
+<script src="/tools.js" defer></script>

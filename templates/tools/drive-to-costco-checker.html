@@ -1,0 +1,38 @@
+<div class="tool" id="drive-to-costco-checker">
+  <h2>Should I Drive to Costco for Gas?</h2>
+  <p>Enter the gap you see in the app or on GasBuddy and the tool works out whether the drive is worth it — the pump saving, minus the detour, minus your time in line. The tool never shows a price of its own: prices change daily and vary by warehouse.</p>
+  <div class="tool-fields">
+    <label for="dtc-gap">Price gap at your Costco vs your usual station (¢ per gallon)
+      <input type="number" id="dtc-gap" min="-200" step="1" value="66">
+    </label>
+    <label for="dtc-gallons">Gallons per fill-up
+      <input type="number" id="dtc-gallons" min="1" step="1" value="12">
+    </label>
+    <label for="dtc-detour">Round-trip detour in miles
+      <input type="number" id="dtc-detour" min="0" step="0.5" value="5">
+    </label>
+    <label for="dtc-vehicle">Vehicle
+      <select id="dtc-vehicle">
+        <option value="sedan" selected>Sedan (1¢ a gallon per mile)</option>
+        <option value="suv">SUV (2¢ a gallon per mile)</option>
+      </select>
+    </label>
+    <label for="dtc-wait">Expected wait in line (minutes)
+      <input type="number" id="dtc-wait" min="0" step="1" value="10">
+    </label>
+    <label for="dtc-value">Value of your time per hour ($)
+      <input type="number" id="dtc-value" min="0" step="1" value="20">
+    </label>
+  </div>
+  <p><button type="button" id="dtc-calc" class="tool-button">Should I drive?</button></p>
+  <div class="tool-result" id="dtc-result" aria-live="polite">
+    <p><strong>Drive — you come out $3.99 ahead.</strong></p>
+    <p>Costco is 66¢ a gallon cheaper — 12 gallons × 66¢ = $7.92 at the pump.</p>
+    <p>A 5-mile round-trip detour in a sedan costs $0.60 (5 miles × 1¢ a gallon per mile × 12 gallons).</p>
+    <p>A 10-minute wait at $20.00 an hour costs $3.33 of your time.</p>
+    <p>Net saving: $7.92 − $0.60 − $3.33 = $3.99.</p>
+    <p class="tool-note">Estimates only, from the numbers you enter — prices change daily and vary by warehouse. Check the app or GasBuddy before you drive. This tool never promises a checkout total.</p>
+  </div>
+  <p class="tool-example">Example shown: City of Industry, CA, December 28, 2026 — Costco $4.439 vs nearby $5.099 (66¢ a gallon less), 12 gallons, 5-mile round-trip detour, sedan, 10-minute wait at $20 an hour. That is an example from Dec 28, 2026, not today's price — enter the gap you see in the app or on GasBuddy.</p>
+</div>
+<script src="/tools.js" defer></script>

@@ -1,0 +1,66 @@
+<div class="tool" id="hearing-fit-checker">
+  <h2>Should I Buy My Hearing Aids at Costco?</h2>
+  <p>Answer seven questions about your hearing and this checker tells you where to go next — Costco, an audiologist, or a doctor first. It is a guide based on your answers, not medical advice, and it never diagnoses hearing loss.</p>
+  <div class="tool-fields">
+    <label for="chf-severity">How bad is your hearing loss, as far as you know?
+      <select id="chf-severity">
+        <option value="mild">Mild</option>
+        <option value="moderate" selected>Moderate</option>
+        <option value="severe">Severe</option>
+        <option value="profound">Profound</option>
+        <option value="notsure">Not sure — I need the test first</option>
+      </select>
+    </label>
+    <label for="chf-ears">One ear or both?
+      <select id="chf-ears">
+        <option value="both" selected>Both ears, about the same</option>
+        <option value="one-worse">One ear much worse than the other</option>
+        <option value="single">Single-sided deafness (one ear hears almost nothing)</option>
+      </select>
+    </label>
+    <label for="chf-tinnitus">Do you have tinnitus (ringing) that needs treatment?
+      <select id="chf-tinnitus">
+        <option value="no" selected>No</option>
+        <option value="yes">Yes</option>
+      </select>
+    </label>
+    <label for="chf-age">How old is the person who needs the hearing aids?
+      <select id="chf-age">
+        <option value="adult" selected>Adult, 18 or older</option>
+        <option value="child">Child under 18</option>
+      </select>
+    </label>
+    <label for="chf-flags">Any of these red flags?
+      <select id="chf-flags">
+        <option value="none" selected>None of these</option>
+        <option value="sudden">Sudden hearing loss</option>
+        <option value="pain">Ear pain</option>
+        <option value="drainage">Drainage from the ear</option>
+        <option value="dizziness">Dizziness</option>
+        <option value="one-sided">Hearing loss in only one ear</option>
+      </select>
+    </label>
+    <label for="chf-brand">Is there a specific brand you want?
+      <select id="chf-brand">
+        <option value="none" selected>No preference</option>
+        <option value="widex">Widex</option>
+        <option value="phonak">Newest Phonak</option>
+        <option value="other">Another clinic brand</option>
+      </select>
+    </label>
+    <label for="chf-insurance">Do you need insurance billed in-store?
+      <select id="chf-insurance">
+        <option value="no" selected>No — I can pay up front</option>
+        <option value="yes">Yes — I need the store to bill my plan</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="chf-calc" class="tool-button">Where should I go next?</button></p>
+  <div class="tool-result" id="chf-result" aria-live="polite">
+    <p><strong>Costco is a strong fit — book the free hearing test. Ask whether your center uses real-ear measurement, and expect several visits to get the tuning right.</strong></p>
+    <p>Mild to moderate loss in both ears is the case Costco's centers handle best — premium hardware from the same makers as clinics, at about a third of the clinic price, with a 180-day trial.</p>
+    <p class="tool-note">A guide based on the answers you enter — not medical advice, and not a diagnosis. If anything on the red-flag list applies, see a doctor first.</p>
+  </div>
+  <p class="tool-example">Example shown: moderate hearing loss, both ears, no tinnitus, adult, no red flags, no brand preference. That is an example from December 29, 2026 — a guide based on the answers entered, not medical advice and not a diagnosis.</p>
+</div>
+<script src="/tools.js" defer></script>

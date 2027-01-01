@@ -1,0 +1,32 @@
+<div class="tool" id="gas-open-checker">
+  <h2>Is Costco Gas Open Now?</h2>
+  <p>Pick a day and a time — or a date to check a holiday — and the checker tells you whether the pumps are open, when they close, whether the warehouse is open too, and whether it is a busy or quiet time to go. Gas opens before the warehouse and closes after it, so the two answers are often different.</p>
+  <div class="tool-fields">
+    <label for="gas-day">Day of the week
+      <select id="gas-day">
+        <option value="0">Sunday</option>
+        <option value="1">Monday</option>
+        <option value="2" selected>Tuesday</option>
+        <option value="3">Wednesday</option>
+        <option value="4">Thursday</option>
+        <option value="5">Friday</option>
+        <option value="6">Saturday</option>
+      </select>
+    </label>
+    <label for="gas-time">Time
+      <input type="time" id="gas-time" value="19:00">
+    </label>
+    <label for="gas-date">Date (optional — checks holidays)
+      <input type="date" id="gas-date">
+    </label>
+  </div>
+  <p><button type="button" id="gas-check" class="tool-button">Is the gas station open?</button></p>
+  <div class="tool-result" id="gas-result" aria-live="polite">
+    <p><strong>Open — gas closes at 10:00 PM.</strong></p>
+    <p>The warehouse is open too — it closes at 8:30 PM.</p>
+    <p>Busy right now — guides report the weekday evening rush, 5:00–7:00 PM, so expect a line. The quietest window guides report is tomorrow (Wednesday) morning, 6:30–8:30 AM. Your station may differ.</p>
+    <p class="tool-note">Guidance only — gas hours vary by warehouse. A few stations in California and Hawaii open earlier, and some close at 8:00 PM on Sundays. Your warehouse's page is the final word.</p>
+  </div>
+  <p class="tool-example">Example shown: Tuesday, 7:00 PM — open, gas closes 10:00 PM, and the warehouse is open too until 8:30 PM. It is the evening rush, so expect a line — guides report the quietest window is tomorrow (Wednesday) morning, 6:30–8:30 AM. Try Sunday, 8:00 PM: closed — gas closed at 7:30 PM (some stations close at 8:00 PM — check your warehouse page). When the page loads, the day and time switch to right now — pick a date above to check a holiday.</p>
+</div>
+<script src="/tools.js" defer></script>

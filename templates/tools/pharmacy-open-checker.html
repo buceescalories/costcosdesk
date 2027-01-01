@@ -1,0 +1,44 @@
+<div class="tool" id="pharmacy-open-checker">
+  <h2>Is the Costco Pharmacy Open Now?</h2>
+  <p>Pick a day and a time — and your warehouse's closing schedule, because the answer depends on it — and the checker tells you whether the pharmacy is open, when it closes, and whether the lunch window is in the way. The pharmacy opens at 9:00 AM Monday to Saturday, but 374 pharmacies close at 7:00 PM on weekdays and 247 stay open until 8:30 PM. Sunday is closed at 612 of 621 warehouses, with 9 exceptions named on this page.</p>
+  <div class="tool-fields">
+    <label for="poc-day">Day of the week
+      <select id="poc-day">
+        <option value="0">Sunday</option>
+        <option value="1">Monday</option>
+        <option value="2">Tuesday</option>
+        <option value="3" selected>Wednesday</option>
+        <option value="4">Thursday</option>
+        <option value="5">Friday</option>
+        <option value="6">Saturday</option>
+      </select>
+    </label>
+    <label for="poc-time">Time
+      <input type="time" id="poc-time" value="18:45">
+    </label>
+    <label for="poc-date">Date (optional — checks holidays)
+      <input type="date" id="poc-date">
+    </label>
+    <label for="poc-schedule">Your warehouse's closing schedule
+      <select id="poc-schedule">
+        <option value="7pm" selected>Schedule A — closes 7:00 PM weekdays, 6:00 PM Saturday</option>
+        <option value="830pm">Schedule B — stays open to 8:30 PM weekdays, 7:00 PM Saturday</option>
+      </select>
+    </label>
+    <label for="poc-exception">Sunday exception — is your pharmacy one of the 9?
+      <select id="poc-exception">
+        <option value="none" selected>No — closed on Sunday</option>
+        <option value="co">Yes — Colorado (open 9:00 a.m.–2:30 p.m. Sunday)</option>
+        <option value="va">Yes — northern Virginia (open 9:00 a.m.–4:00 p.m. Sunday)</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="poc-check" class="tool-button">Is the pharmacy open?</button></p>
+  <div class="tool-result" id="poc-result" aria-live="polite">
+    <p><strong>Open — closes at 7:00 PM, 15 minutes left. The lunch window has passed.</strong></p>
+    <p>Schedule A: weekdays 9:00 AM–7:00 PM, Saturday 9:00 AM–6:00 PM.</p>
+    <p class="tool-note">Guidance only — pharmacy hours vary by warehouse. The lunch window is 30 minutes somewhere between 1:30 and 2:30 p.m., only when one pharmacist is on duty. No national Christmas Eve or New Year's Eve pharmacy hours are published — expect an early close and check your warehouse's page. Your warehouse's page is the final word.</p>
+  </div>
+  <p class="tool-example">Example shown: Wednesday, 6:45 PM, Schedule A (closes 7:00 PM) — open, closes at 7:00 PM, 15 minutes left. The lunch window has passed. That is an example from the page's research, written up Dec 29, 2026 — not a promise about any individual pickup; enter your own day and time. When the page loads, the day and time switch to right now — pick a date above to check a holiday.</p>
+</div>
+<script src="/tools.js" defer></script>

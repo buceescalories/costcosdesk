@@ -1,0 +1,62 @@
+<div class="tool" id="club-win-checker">
+  <h2>Which Club Wins for YOU?</h2>
+  <p>There is no single winner — Sam's is cheaper to join and easier to shop, Costco pays more back at high spend and sells the better travel and hearing deals. Answer seven questions about how you actually shop, and the checker reads the verified facts against your situation: the fees, both 2% rewards with their break-evens and caps, the gas tie, travel, hearing aids, checkout, and which club is nearest.</p>
+  <div class="tool-fields">
+    <label for="cwc-household">Household size
+      <select id="cwc-household">
+        <option value="1" selected>1 person</option>
+        <option value="2">2 people</option>
+        <option value="3+">3 or more people</option>
+      </select>
+    </label>
+    <label for="cwc-spend">Monthly warehouse spend ($ — what you actually spend at the club in a typical month)
+      <input type="number" id="cwc-spend" min="0" step="1" value="150">
+    </label>
+    <label for="cwc-gas">Gas gallons per month at the club (0 if you do not fill up there)
+      <input type="number" id="cwc-gas" min="0" step="1" value="20">
+    </label>
+    <label for="cwc-travel">Travel type
+      <select id="cwc-travel">
+        <option value="none" selected>No trips</option>
+        <option value="cruise">Cruises</option>
+        <option value="package">Vacation packages, hotels, or rental cars</option>
+      </select>
+    </label>
+    <label for="cwc-hearing">Buying hearing aids?
+      <select id="cwc-hearing">
+        <option value="no" selected>No</option>
+        <option value="yes">Yes</option>
+      </select>
+    </label>
+    <label for="cwc-scan">Want Scan &amp; Go or curbside pickup?
+      <select id="cwc-scan">
+        <option value="no" selected>No</option>
+        <option value="yes">Yes</option>
+      </select>
+    </label>
+    <label for="cwc-nearest">Which club is nearest to you?
+      <select id="cwc-nearest">
+        <option value="both" selected>Both are near</option>
+        <option value="costco">Costco is closer</option>
+        <option value="sams">Sam's Club is closer</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="cwc-calc" class="tool-button">Which club wins for me?</button></p>
+  <div class="tool-result" id="cwc-result" aria-live="polite">
+    <p><strong>Sam's Club — the $60 fee and the Walmart+ bundle beat Costco's $65, and neither 2% reward pays at your spend.</strong></p>
+    <p>Your annual warehouse spend: $1,800.00 ($150.00 a month).</p>
+    <p>Joining costs: Sam's Club $60.00 a year vs Costco Gold Star $65.00 — Sam's is $5 cheaper to join. Top tiers: Plus $120.00 (since May 1, 2026) vs Executive $130.00.</p>
+    <p>Plus includes the Walmart+ bundle at no extra cost (since Oct 20, 2026) — about $98 a year of value if you use free delivery, streaming, or the fuel discounts at 17,000+ stations.</p>
+    <p>Costco Executive 2% reward on $1,800.00: $36.00 a year — below the $3,250 break-even, so it does not pay for the $65 Executive upgrade.</p>
+    <p>Sam's Plus 2% reward on $1,800.00: $36.00 a year — below the $3,000 break-even, so it does not pay for the $60 Plus upgrade either. At your spend neither 2% reward pays, so the cheaper entry matters more.</p>
+    <p>Gas: a tie on price (OPIS Apr 2026: Costco 34c below the national average, Sam's 26c; ShelfTag Dec 8, 2026: essentially tied) — the tiebreaker is Costco's fuel, TOP TIER certified since March 2014; Sam's is not.</p>
+    <p>Travel: no trips — neither club's travel service decides this.</p>
+    <p>Hearing aids: not buying — no factor.</p>
+    <p>Checkout: you do not need Scan &amp; Go or curbside pickup, so Sam's checkout edge does not count.</p>
+    <p>Nearest club: both are near — distance does not decide this.</p>
+    <p class="tool-note">A guide based on the answers you enter — it reads the verified facts against your situation. It never promises a saving for any individual shopper, and it is not financial advice. Fees and benefits change: the Plus fee is $120 since May 1, 2026, and the Executive cap is $1,250. Check the live price at both clubs before you join.</p>
+  </div>
+  <p class="tool-example">Example shown: single person, $150 a month at the club, 20 gallons of gas a month, no trips, not buying hearing aids, no Scan &amp; Go, both clubs near — Sam's Club wins, because the $60 fee and the Walmart+ bundle beat Costco's $65, and neither 2% reward pays at $1,800 a year. A family of four spending $600 a month with a cruise once a year gets the opposite answer: Costco Executive — $7,200 a year clears the $3,250 break-even with a $144 reward, and the travel stack is worth more than the Walmart+ bundle. That is an example from the page's research, written up Dec 29, 2026 — not a promise about any individual shopper; enter your own numbers.</p>
+</div>
+<script src="/tools.js" defer></script>

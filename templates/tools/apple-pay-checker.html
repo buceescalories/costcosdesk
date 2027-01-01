@@ -1,0 +1,52 @@
+<div class="tool" id="apple-pay-checker">
+  <h2>Why Was Your Apple Pay Declined at Costco?</h2>
+  <p>Answer four quick questions — what happened, which card was on top, how a debit card ran, and where you were — and get the exact cause and the fix.</p>
+
+  <div class="tool-fields">
+    <label for="dd-what">What happened?
+      <select id="dd-what">
+        <option value="phone-approved">My phone said it worked (Done / checkmark) — but the reader said "unauthorized" or declined</option>
+        <option value="reader-declined" selected>The reader declined it straight away</option>
+        <option value="not-offered">Apple Pay wasn't offered at checkout at all</option>
+      </select>
+    </label>
+    <label for="dd-card">Which card was on top in your Wallet?
+      <select id="dd-card">
+        <option value="visa-credit">Visa credit card</option>
+        <option value="visa-debit">Visa debit card</option>
+        <option value="mc-debit" selected>Mastercard debit card</option>
+        <option value="mc-credit">Mastercard credit card</option>
+        <option value="apple-card">Apple Card</option>
+        <option value="amex">American Express</option>
+        <option value="discover">Discover</option>
+        <option value="apple-cash">Apple Cash balance</option>
+        <option value="unknown-card">I'm not sure which card was on top</option>
+      </select>
+    </label>
+    <label for="dd-debit">If it was a debit card, how did it run?
+      <select id="dd-debit">
+        <option value="pin">I entered my PIN</option>
+        <option value="credit" selected>It ran as credit — I skipped / bypassed the PIN</option>
+        <option value="unknown">I don't know — it never asked for a PIN</option>
+        <option value="na">My card is not a debit card</option>
+      </select>
+    </label>
+    <label for="dd-where">Where did it happen?
+      <select id="dd-where">
+        <option value="register" selected>Warehouse register (in-store)</option>
+        <option value="self-checkout">Self-checkout</option>
+        <option value="gas">Gas pump</option>
+        <option value="food-court">Food court kiosk</option>
+        <option value="costco-com">Costco.com</option>
+        <option value="app">Costco app</option>
+        <option value="sameday">Same-Day delivery</option>
+      </select>
+    </label>
+  </div>
+  <div class="tool-result" id="dd-result" aria-live="polite">
+    <p><strong>Cause: your Mastercard debit card ran as credit instead of PIN debit. It routes as a Mastercard credit card, which Costco does not accept in-store. Fix: cancel the tap, try again, and enter your PIN when the terminal asks — do not bypass it. If the terminal never asks for a PIN, pay with the physical card and enter the PIN, or use a Visa credit card instead.</strong></p>
+    <p class="tool-note">Guidance from Costco's published payment lists (read 29 Dec 2026), Apple Support, and guide reports where labelled. The register is the final word — this diagnoser never promises a payment will go through.</p>
+  </div>
+  <p class="tool-example">Example shown: a Mastercard debit card that ran as credit at the warehouse register. Change the answers above to diagnose your own decline.</p>
+</div>
+<script src="/tools.js" defer></script>

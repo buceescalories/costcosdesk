@@ -1,0 +1,30 @@
+<div class="tool" id="executive-calculator">
+  <h2>Is Executive Worth It for You?</h2>
+  <p>Put in your expected monthly spending and how much of it earns no reward — the calculator does the $3,250 test for you. Tick "count my delivery credit too" and it adds the $10 monthly Same-Day credit to the reward.</p>
+  <div class="tool-fields">
+    <label for="exec-total">Your expected monthly Costco spending ($)
+      <input type="number" id="exec-total" min="0" step="1" value="400" inputmode="decimal">
+    </label>
+    <label for="exec-nonqual">Of that, gas, food court and other non-qualifying spending ($)
+      <input type="number" id="exec-nonqual" min="0" step="1" value="80" inputmode="decimal">
+    </label>
+    <label for="exec-months">Months a year you would use the $10 Same-Day delivery credit (0–12)
+      <input type="number" id="exec-months" min="0" max="12" step="1" value="12" inputmode="numeric">
+    </label>
+  </div>
+  <p><label><input type="checkbox" id="exec-delivery" checked> Count my delivery credit too — add the $10 monthly Same-Day credit to the reward</label></p>
+  <p><button type="button" id="exec-check" class="tool-button">Check my membership</button></p>
+  <div class="tool-result" id="exec-result" aria-live="polite">
+    <p><strong>Executive wins by $131.80 a year — your 2% reward and delivery credit together come to $196.80, $66.80 more than the $130 Executive fee, against Gold Star's $65.</strong></p>
+    <p>Qualifying spending: $320.00 a month, $3840.00 a year (after $80.00 a month of gas, food court and other non-qualifying spending).</p>
+    <p>2% annual reward: $76.80.</p>
+    <p>Same-Day delivery credit: $120.00 ($10 × 12 months, counted toward the $65 upgrade).</p>
+    <p>Executive value: $76.80 reward + $120.00 delivery credit = $196.80 a year — $66.80 more than the $130.00 Executive fee. Gold Star: $65.00 a year.</p>
+    <p>With the $120.00 delivery credit counted, the credit alone covers the $65 upgrade — you are past the break-even line before the 2% reward is counted.</p>
+    <p>Your reward and delivery credit together cover the full $130 Executive fee.</p>
+    <p>Gold Star bar: at $400.00 a month, you would need to save about 1.4% on your shopping to cover the $65 fee.</p>
+    <p class="tool-note">Estimate only, based on Costco's Executive Rewards terms (Aug 1, 2025). Gas, food court, tobacco, Shop Cards, postage stamps, alcohol in 24 states, prescriptions in AR/NJ/NY, cellphones/plans, membership fees, tax/shipping and non-household purchases earn no reward. The delivery credit is Costco's $10 monthly Same-Day credit — it counts only in months you actually use it, and it does not roll over. Your annual reward statement is the final word — this calculator never promises a reward amount.</p>
+  </div>
+  <p class="tool-example">Example shown: $400 a month, $80 of it gas and food court, with the delivery credit counted for all 12 months. Change the numbers above — or untick the box — to check your own spending.</p>
+</div>
+<script src="/tools.js" defer></script>

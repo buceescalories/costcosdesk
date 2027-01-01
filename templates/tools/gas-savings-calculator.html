@@ -1,0 +1,37 @@
+<div class="tool" id="gas-savings-calculator">
+  <h2>Gas Savings Calculator</h2>
+  <p>Enter the Costco price you see in the app and the price at your usual station — the calculator works out what you actually save per fill-up, per month, and per year, with the Costco Visa 5% cash back and any detour factored in. The tool never shows a price of its own: prices change daily and vary by warehouse.</p>
+  <div class="tool-fields">
+    <label for="gs-costco">Costco price per gallon ($)
+      <input type="number" id="gs-costco" min="0" step="0.001" value="4.439">
+    </label>
+    <label for="gs-usual">Your usual station's price per gallon ($)
+      <input type="number" id="gs-usual" min="0" step="0.001" value="5.099">
+    </label>
+    <label for="gs-gallons">Gallons per fill-up
+      <input type="number" id="gs-gallons" min="1" step="1" value="12">
+    </label>
+    <label for="gs-fillups">Fill-ups per month
+      <input type="number" id="gs-fillups" min="0" step="1" value="4">
+    </label>
+    <label for="gs-detour">Round detour in miles (optional)
+      <input type="number" id="gs-detour" min="0" step="1" value="10">
+    </label>
+    <label for="gs-mpg">Your MPG
+      <input type="number" id="gs-mpg" min="1" step="1" value="25">
+    </label>
+  </div>
+  <p><label><input type="checkbox" id="gs-visa" checked> I pay with the Costco Anywhere Visa (5% cash back on gas at Costco)</label></p>
+  <p><button type="button" id="gs-calc" class="tool-button">How much do I save?</button></p>
+  <div class="tool-result" id="gs-result" aria-live="polite">
+    <p><strong>You save 66¢ a gallon — $7.92 per fill-up, $31.68 a month, $380.16 a year.</strong></p>
+    <p>Costco $4.439 a gallon vs $5.099 at your usual station — 66¢ a gallon less.</p>
+    <p>$7.92 per fill-up (12 gallons × 66¢), $31.68 a month (4 fill-ups), $380.16 a year.</p>
+    <p>With the Costco Visa 5% back ($0.22 a gallon on $4.439), the effective price is $4.22 a gallon — the saving is 88¢ a gallon, $10.56 per fill-up.</p>
+    <p>The 5% and 4% rates apply to a combined $7,000 of gas spending per year, then drop to 1%.</p>
+    <p>A 10-mile round detour at 25 MPG uses 0.4 gallons ($1.78 at $4.439) and still leaves $6.14 of the $7.92 saving.</p>
+    <p class="tool-note">Estimates only, from the prices you enter — prices change daily and vary by warehouse. Enter the price you see in the app before you drive. This calculator never promises a checkout total.</p>
+  </div>
+  <p class="tool-example">Example shown: City of Industry, CA, December 28, 2026 — Costco regular $4.439, nearby middle price $5.099, 12 gallons per fill-up, 4 fill-ups a month. That is an example from Dec 28, 2026, not today's price — enter the price you see in the app.</p>
+</div>
+<script src="/tools.js" defer></script>

@@ -1,0 +1,35 @@
+<div class="tool" id="pumpkin-pie-calculator">
+  <h2>How Many Pumpkin Pies Do I Need?</h2>
+  <p>One Costco pumpkin pie is 12 inches, 58 oz, and $5.99 in-warehouse — the label says 12 servings. Cut it into 12 regular slices at 50 cents each, or 16 thin slices at 37 cents each. Tell the calculator how many guests you are feeding and how many slices each one gets, and it works out how many pies to buy and what they cost.</p>
+  <div class="tool-fields">
+    <label for="ppc-guests">How many guests?
+      <input type="number" id="ppc-guests" min="1" step="1" value="12">
+    </label>
+    <label for="ppc-slices">Slices per guest
+      <select id="ppc-slices">
+        <option value="1" selected>1 slice each</option>
+        <option value="2">2 slices each</option>
+      </select>
+    </label>
+    <label for="ppc-cut">How are you cutting it?
+      <select id="ppc-cut">
+        <option value="regular" selected>Regular — 12 slices per pie</option>
+        <option value="thin">Thin — 16 slices per pie</option>
+      </select>
+    </label>
+    <label for="ppc-desserts">Are there other desserts on the table? (If yes, the thin cut is the usual pick.)
+      <input type="checkbox" id="ppc-desserts">
+    </label>
+  </div>
+  <p><button type="button" id="ppc-calc" class="tool-button">How many pies do I need?</button></p>
+  <div class="tool-result" id="ppc-result" aria-live="polite">
+    <p><strong>1 pie — $5.99, 50¢ a slice.</strong></p>
+    <p>12 guests × 1 slice each = 12 slices needed.</p>
+    <p>Cut regular — 12 slices per pie — so 12 slices means 1 pie (12 slices, 0 to spare).</p>
+    <p>1 pie × $5.99 = $5.99 — 50¢ a slice.</p>
+    <p>Thanksgiving timing: buy Monday to Wednesday of Thanksgiving week (November 23–25, 2026) — the warehouses are closed Thanksgiving Day (Thursday, November 26, 2026), and a pie keeps 3–4 days in the fridge. A second pie freezes for 1–2 months.</p>
+    <p class="tool-note">A guide based on the answers you enter — it counts slices, not servings for any individual gathering. The pie is $5.99 in-warehouse, 12 inches, 58 oz, and the label says 12 servings. Buy Monday to Wednesday of Thanksgiving week (November 23–25, 2026) — the warehouses are closed Thanksgiving Day (November 26, 2026), and a pie keeps 3–4 days in the fridge. A second pie freezes for 1–2 months. Check the live price at your warehouse before you go — a few California warehouses charged $7.99 in 2023.</p>
+  </div>
+  <p class="tool-example">Example shown: 12 guests, 1 slice each, regular cut — 1 pie, $5.99, 50¢ a slice. Two more examples from the same maths: 20 guests, 1 slice each, thin cut — 2 pies, $11.98 (32 slices); 20 guests, 2 slices each, regular cut — 4 pies, $23.96 (48 slices). That is an example written up Dec 29, 2026 — not a promise about any individual gathering; enter your own numbers. The pie is $5.99 in-warehouse, unchanged since 2021; online it is $6.80 and Same-Day $7.45, which are not the warehouse price.</p>
+</div>
+<script src="/tools.js" defer></script>

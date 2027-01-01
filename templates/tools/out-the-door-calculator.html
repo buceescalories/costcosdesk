@@ -1,0 +1,38 @@
+<div class="tool" id="out-the-door-calculator">
+  <h2>What Will You Actually Pay?</h2>
+  <p>The Costco price covers the vehicle only — destination, tax, title, doc fees, your trade-in, your loan, and every add-on are all separate. Enter the numbers from your Member-Only Price Sheet and the dealer's worksheet, and the calculator works out the out-the-door total, line by line. It prices your deal, not the program's average.</p>
+  <div class="tool-fields">
+    <label for="otd-price">Costco member price, from the Member-Only Price Sheet ($)
+      <input type="number" id="otd-price" min="0" step="1" value="35000">
+    </label>
+    <label for="otd-destination">Destination charge ($)
+      <input type="number" id="otd-destination" min="0" step="1" value="1195">
+    </label>
+    <label for="otd-doc">Dealer doc fee ($)
+      <input type="number" id="otd-doc" min="0" step="1" value="85">
+    </label>
+    <label for="otd-tax">Sales-tax rate (%)
+      <input type="number" id="otd-tax" min="0" step="0.01" value="6">
+    </label>
+    <label for="otd-tradein">Trade-in value ($)
+      <input type="number" id="otd-tradein" min="0" step="1" value="5000">
+    </label>
+    <label for="otd-addons">Add-ons total ($)
+      <input type="number" id="otd-addons" min="0" step="1" value="0">
+    </label>
+  </div>
+  <p><button type="button" id="otd-calc" class="tool-button">What will I actually pay?</button></p>
+  <div class="tool-result" id="otd-result" aria-live="polite">
+    <p><strong>Out the door: $33,156.80 — $36,280.00 subtotal + $1,876.80 tax − $5,000.00 trade-in.</strong></p>
+    <p>Subtotal: $35,000.00 member price + $1,195.00 destination + $85.00 doc fee + $0.00 add-ons = $36,280.00.</p>
+    <p>Taxable base: $36,280.00 − $5,000.00 trade-in = $31,280.00. Tax at 6% = $1,876.80.</p>
+    <p>Out the door: $36,280.00 + $1,876.80 tax − $5,000.00 trade-in = $33,156.80.</p>
+    <p>Most states tax the price after trade-in; some tax the full price — check your state's rule.</p>
+    <p>The $5,000.00 trade-in saves $300.00 in tax at 6% in a state that taxes after trade-in.</p>
+    <p>What the Costco price covered: the vehicle price only ($35,000.00). What it did not cover: destination, tax, title, doc fee, trade-in, financing, and add-ons.</p>
+    <p>No financing math here — a loan's cost depends on APR and term, so compare loan offers separately.</p>
+    <p class="tool-note">Estimates only, from the numbers you enter — the dealer can still add fees, and tax rules vary by state. Get the out-the-door price in writing before you sign. This calculator never promises a checkout total, and it does no financing math — compare loan offers separately.</p>
+  </div>
+  <p class="tool-example">Example shown: $35,000 member price + $1,195 destination + $85 doc fee, 6% sales tax, $5,000 trade-in, no add-ons — out the door $33,156.80. That is an example from Dec 29, 2026, not a promise about any individual deal — enter your own numbers; the same car with no trade-in would be $38,456.80 out the door.</p>
+</div>
+<script src="/tools.js" defer></script>

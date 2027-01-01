@@ -1,0 +1,37 @@
+<div class="tool" id="eye-exam-cost-checker">
+  <h2>What Will My Costco Eye Exam Cost?</h2>
+  <p>Pick your exam type, your insurance, and whether retinal imaging is included, and the tool estimates the bill — from the dated survey ranges on this page, not from a price of its own. Prices are set by the independent doctor at your warehouse, so this is an estimate, never a quote.</p>
+  <div class="tool-fields">
+    <label for="eec-exam">Exam type
+      <select id="eec-exam">
+        <option value="glasses" selected>Routine glasses-only exam ($79–$110, typical $99)</option>
+        <option value="contacts-first">Contact-lens exam, first time ($105–$190, typical $129–$155)</option>
+        <option value="contacts-renewal">Contact-lens exam, renewal ($105–$190, typical $129–$155)</option>
+      </select>
+    </label>
+    <label for="eec-insurance">Insurance
+      <select id="eec-insurance">
+        <option value="none" selected>No insurance — paying cash</option>
+        <option value="vsp">VSP, in-network</option>
+        <option value="other">Another vision plan, in-network</option>
+        <option value="unknown">I don't know</option>
+      </select>
+    </label>
+    <label for="eec-imaging">Retinal imaging
+      <select id="eec-imaging">
+        <option value="included" selected>Included in the exam price</option>
+        <option value="extra">Adds $30–$40</option>
+        <option value="unknown">I don't know</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="eec-calc" class="tool-button">Estimate my exam cost</button></p>
+  <div class="tool-result" id="eec-result" aria-live="polite">
+    <p><strong>Estimated cost: $79–$110 — typical about $99.</strong></p>
+    <p>Retinal imaging is included in the price above — no extra charge.</p>
+    <p>Before you book, ask the doctor's office three things: the exact fee, what is included, and whether your plan is in-network.</p>
+    <p class="tool-note">Estimates only, from the ranges you pick — prices are set by the independent doctor at your warehouse and vary by location. Call the doctor's office for the exact fee. This tool never promises a checkout total.</p>
+  </div>
+  <p class="tool-example">Example shown: routine glasses-only exam, no insurance, retinal imaging included — $79–$110, typical about $99. That is an example from December 2026, not a quote — prices are set by the independent doctor at your warehouse, so call the doctor's office for the exact fee.</p>
+</div>
+<script src="/tools.js" defer></script>

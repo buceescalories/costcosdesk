@@ -1,0 +1,57 @@
+<div class="tool" id="complaint-risk-checker">
+  <h2>Will Reviewers Complain About YOUR Situation?</h2>
+  <p>Reviewers mostly complain about the same three denial patterns — old symptoms read as pre-existing, diagnostic tests classed as wellness, and waiting-period edge cases. Answer six questions and the tool reads those patterns against your pet's situation, with the fix for each one that applies. It never predicts whether any individual claim will be paid.</p>
+  <div class="tool-fields">
+    <label for="crc-age">Your pet's age
+      <select id="crc-age">
+        <option value="under8" selected>Under 8 years</option>
+        <option value="8-9">8 to 9 years</option>
+        <option value="10plus">10 years or older</option>
+      </select>
+    </label>
+    <label for="crc-symptoms">Any symptoms, vet visits, or notes in the last 12 months?
+      <select id="crc-symptoms">
+        <option value="none" selected>None</option>
+        <option value="minor">Minor — ear infection, diarrhea, limp, itching</option>
+        <option value="major">Major — a lump, or a chronic condition</option>
+      </select>
+    </label>
+    <label for="crc-breed">Breed
+      <select id="crc-breed">
+        <option value="border-collie">Border Collie</option>
+        <option value="bulldog">Bulldog</option>
+        <option value="terrier">Terrier</option>
+        <option value="persian">Persian</option>
+        <option value="other" selected>Other breed</option>
+      </select>
+    </label>
+    <label for="crc-ortho">Orthopedic risk (dogs)
+      <select id="crc-ortho">
+        <option value="high">High — large breed, or a previous limp</option>
+        <option value="low" selected>Low</option>
+        <option value="not-dog">Not a dog</option>
+      </select>
+    </label>
+    <label for="crc-direct">Do you need the vet paid directly at checkout?
+      <select id="crc-direct">
+        <option value="yes">Yes</option>
+        <option value="no" selected>No — I can pay first and claim it back</option>
+      </select>
+    </label>
+    <label for="crc-accident">Do you want accident-only cover?
+      <select id="crc-accident">
+        <option value="yes">Yes</option>
+        <option value="no" selected>No</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="crc-calc" class="tool-button">Check my situation</button></p>
+  <div class="tool-result" id="crc-result" aria-live="polite">
+    <p><strong>Low complaint risk — the denial pattern that hits most reviewers, old symptoms read as pre-existing, doesn't apply to you. Still upload your vet records into the Pet Cloud app before your first claim, so the 7–14 day first-claim delay doesn't hit you.</strong></p>
+    <p>No complaint pattern applies to your answers — the denial pattern that hits most reviewers, old symptoms read as pre-existing, doesn't apply to you.</p>
+    <p>Whatever your risk read, upload your vet records into the Pet Cloud app before your first claim — the first claim can take 7 to 14 business days if your records aren't already on file.</p>
+    <p class="tool-note">A guide based on the answers you enter — it reads the review evidence against your situation. It never predicts whether any individual claim will be paid, and it is not medical advice.</p>
+  </div>
+  <p class="tool-example">Example shown: a 3-year-old Labrador, no symptoms in the last 12 months, low orthopedic risk, no direct-pay need — low complaint risk. That is an example from December 2026, not a prediction about any individual claim — enter your own pet's details; risk levels are qualitative labels from the verified complaint patterns, not denial probabilities.</p>
+</div>
+<script src="/tools.js" defer></script>

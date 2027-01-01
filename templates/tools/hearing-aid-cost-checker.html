@@ -1,0 +1,40 @@
+<div class="tool" id="hearing-aid-cost-checker">
+  <h2>What Will My Costco Hearing Aids Cost?</h2>
+  <p>Pick the model, your membership, and whether to count the Executive 2% Reward, and the tool totals the first year and five years — from the pair prices on Costco's own Hearing Aid Center page, not from a price of its own. Prices are "starting at" and vary by state, so this is an estimate, never a quote.</p>
+  <div class="tool-fields">
+    <label for="hac-model">Hearing aid model (per pair)
+      <select id="hac-model">
+        <option value="philips">Philips HearLink 9060 — $1,599.99 per pair</option>
+        <option value="rexton">Rexton Reach R Plus — $1,599.99 per pair</option>
+        <option value="sennheiser">Sennheiser Sonite Rise — $1,599.99 per pair</option>
+        <option value="jabra" selected>Jabra Enhance Pro 30 — $1,699.99 per pair</option>
+        <option value="soundgear">SoundGear AMP 2 (Starkey pilot) — $1,599.99 per pair</option>
+      </select>
+    </label>
+    <label for="hac-membership">Membership
+      <select id="hac-membership">
+        <option value="member">Already a member</option>
+        <option value="gold" selected>Joining with Gold Star (+$65/year)</option>
+        <option value="exec">Joining with Executive (+$130/year)</option>
+      </select>
+    </label>
+    <label for="hac-reward">Executive 2% Reward
+      <select id="hac-reward">
+        <option value="off" selected>Don't count the Reward</option>
+        <option value="on">Count the 2% Reward (Executive only)</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="hac-calc" class="tool-button">Estimate my hearing aid cost</button></p>
+  <div class="tool-result" id="hac-result" aria-live="polite">
+    <p><strong>First-year total: $1,764.99 for the Jabra Enhance Pro 30.</strong></p>
+    <p>Pair price: $1,699.99 (starting at, Dec 2, 2026 check — prices vary by state).</p>
+    <p>Joining with Gold Star adds $65 for the first year.</p>
+    <p>5-year total: $2,024.99 — the pair plus five years of membership, counting one year's Reward only. Rewards beyond year one are not counted.</p>
+    <p>For comparison, prescription pairs average about $3,300 at a clinic (National Council on Aging) and buyers without insurance paid an average of $4,727 a pair (HearingTracker 2025 survey) — averages, not quotes.</p>
+    <p>Costco lists pairs only — ask your center whether it sells a single aid and at what price.</p>
+    <p class="tool-note">Estimates only, from the pair prices you pick — "starting at" prices from Costco's Hearing Aid Center page (Dec 2, 2026 check), and prices vary by state. Custom earmolds are sold separately. This tool never promises a checkout total.</p>
+  </div>
+  <p class="tool-example">Example shown: Jabra Enhance Pro 30, joining with a Gold Star membership — $1,764.99 first year. That is an example from December 2026, not today's price — pair prices are "starting at" prices from Costco's Hearing Aid Center page (Dec 2, 2026 check) and vary by state, and custom earmolds are sold separately.</p>
+</div>
+<script src="/tools.js" defer></script>

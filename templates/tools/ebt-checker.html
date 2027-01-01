@@ -1,0 +1,102 @@
+<div class="tool" id="ebt-checker">
+  <h2>EBT Checker</h2>
+  <p>Two quick checks — what SNAP covers at Costco, and what your state bans.</p>
+
+  <h3>1. Is this item covered by SNAP?</h3>
+  <div class="tool-fields">
+    <label for="ebt-item">Pick a Costco item
+      <select id="ebt-item">
+        <option value="">Choose an item…</option>
+        <option value="hot-rotisserie">Hot rotisserie chicken (from the heated case)</option>
+        <option value="cold-rotisserie">Cold packaged rotisserie chicken (refrigerated deli)</option>
+        <option value="raw-chicken">Raw chicken</option>
+        <option value="frozen-pizza">Frozen pizza</option>
+        <option value="food-court-pizza">Food court pizza slice</option>
+        <option value="hot-dog">Hot dog (food court)</option>
+        <option value="vitamins">Vitamins</option>
+        <option value="dog-food">Dog food</option>
+        <option value="beer">Beer</option>
+        <option value="soda">Soda</option>
+        <option value="paper-towels">Paper towels</option>
+        <option value="milk">Milk</option>
+        <option value="bread">Bread</option>
+        <option value="produce">Fresh produce</option>
+        <option value="kirkland-snacks">Kirkland snacks</option>
+        <option value="bottled-water">Bottled water</option>
+        <option value="energy-drinks">Energy drinks</option>
+        <option value="pet-treats">Pet treats</option>
+        <option value="cleaning-supplies">Cleaning supplies</option>
+        <option value="baby-formula">Baby formula</option>
+      </select>
+    </label>
+  </div>
+  <div class="tool-result" id="ebt-item-result" aria-live="polite">
+    <p>Pick an item from the list to see if SNAP covers it.</p>
+    <p class="tool-note">This list covers common Costco items only — for anything else, check the USDA eligible-items page. Guidance from USDA and Costco published rules. The register enforces your state's list — this checker is a guide, not the final word.</p>
+  </div>
+
+  <h3>2. Does your state restrict soda or candy?</h3>
+  <div class="tool-fields">
+    <label for="ebt-state">Pick your state
+      <select id="ebt-state">
+        <option value="AL">Alabama</option>
+        <option value="AK">Alaska</option>
+        <option value="AZ">Arizona</option>
+        <option value="AR">Arkansas</option>
+        <option value="CA">California</option>
+        <option value="CO">Colorado</option>
+        <option value="CT">Connecticut</option>
+        <option value="DE">Delaware</option>
+        <option value="DC">District of Columbia</option>
+        <option value="FL">Florida</option>
+        <option value="GA">Georgia</option>
+        <option value="HI">Hawaii</option>
+        <option value="ID">Idaho</option>
+        <option value="IL">Illinois</option>
+        <option value="IN">Indiana</option>
+        <option value="IA">Iowa</option>
+        <option value="KS">Kansas</option>
+        <option value="KY">Kentucky</option>
+        <option value="LA">Louisiana</option>
+        <option value="ME">Maine</option>
+        <option value="MD">Maryland</option>
+        <option value="MA">Massachusetts</option>
+        <option value="MI">Michigan</option>
+        <option value="MN">Minnesota</option>
+        <option value="MS">Mississippi</option>
+        <option value="MO">Missouri</option>
+        <option value="MT">Montana</option>
+        <option value="NE">Nebraska</option>
+        <option value="NV">Nevada</option>
+        <option value="NH">New Hampshire</option>
+        <option value="NJ">New Jersey</option>
+        <option value="NM">New Mexico</option>
+        <option value="NY">New York</option>
+        <option value="NC">North Carolina</option>
+        <option value="ND">North Dakota</option>
+        <option value="OH">Ohio</option>
+        <option value="OK">Oklahoma</option>
+        <option value="OR">Oregon</option>
+        <option value="PA">Pennsylvania</option>
+        <option value="RI">Rhode Island</option>
+        <option value="SC">South Carolina</option>
+        <option value="SD">South Dakota</option>
+        <option value="TN">Tennessee</option>
+        <option value="TX" selected>Texas</option>
+        <option value="UT">Utah</option>
+        <option value="VT">Vermont</option>
+        <option value="VA">Virginia</option>
+        <option value="WA">Washington</option>
+        <option value="WV">West Virginia</option>
+        <option value="WI">Wisconsin</option>
+        <option value="WY">Wyoming</option>
+      </select>
+    </label>
+  </div>
+  <div class="tool-result" id="ebt-state-result" aria-live="polite">
+    <p><strong>Yes — this state has a SNAP restriction in effect. Blocked: Sweetened drinks, candy. In effect since Apr 1, 2026.</strong></p>
+    <p class="tool-note">Guidance from the USDA waiver table (updated Nov 30, 2026). The register enforces your state's list — this checker is a guide, not the final word.</p>
+  </div>
+  <p class="tool-example">Example shown: Texas. Change the state above to check your own state.</p>
+</div>
+<script src="/tools.js" defer></script>

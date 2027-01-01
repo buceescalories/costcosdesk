@@ -1,0 +1,22 @@
+<div class="tool" id="price-calculator">
+  <h2>Price Adjustment Calculator</h2>
+  <p>Work out in seconds whether you are still inside the 30 days — and how much money you would get back.</p>
+  <div class="tool-fields">
+    <label for="pa-date">Date you bought it
+      <input type="date" id="pa-date" value="{{pa_example_date_iso}}">
+    </label>
+    <label for="pa-paid">Price you paid ($)
+      <input type="number" id="pa-paid" min="0" step="0.01" value="49.99" inputmode="decimal">
+    </label>
+    <label for="pa-now">Current (lower) price ($)
+      <input type="number" id="pa-now" min="0" step="0.01" value="39.99" inputmode="decimal">
+    </label>
+  </div>
+  <p><button type="button" id="pa-check" class="tool-button">Check my adjustment</button></p>
+  <div class="tool-result" id="pa-result" aria-live="polite">
+    <p><strong>Your refund would be $10.00. You are inside the 30-day window — {{pa_days_left}} day(s) left. Last eligible date: {{pa_last_date}}.</strong></p>
+    <p class="tool-note">Estimate only, based on Costco's official 30-day policy. If the item was on a dated promotion, your request must fall inside BOTH the promotion dates AND the 30 days — a promotion that has already ended can mean a denial. Costco can also deny a request at its sole discretion.</p>
+  </div>
+  <p class="tool-example">Example shown: paid $49.99 on {{pa_example_date}}, now $39.99. Change the numbers above to check your own purchase.</p>
+</div>
+<script src="/tools.js" defer></script>

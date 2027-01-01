@@ -1,0 +1,42 @@
+<div class="tool" id="travel-price-comparator">
+  <h2>Is the Costco Travel Price Actually Cheaper?</h2>
+  <p>Costco Travel is rarely the cheapest sticker price — the value is the stack: the Digital Costco Shop Card, the 2% Executive reward, and the 3% Costco Anywhere Visa cash back. Enter both prices for the identical trip, same dates, same hotel, and the comparator works out the effective price each way, with the full stack counted only where it applies.</p>
+  <div class="tool-fields">
+    <label for="tpc-price">Costco Travel package price ($)
+      <input type="number" id="tpc-price" min="0" step="1" value="4322">
+    </label>
+    <label for="tpc-card">Digital Costco Shop Card amount, as shown at booking ($)
+      <input type="number" id="tpc-card" min="0" step="1" value="201">
+    </label>
+    <label for="tpc-credit">Resort or shipboard credit you will actually use ($0 if you won't use it)
+      <input type="number" id="tpc-credit" min="0" step="1" value="0">
+    </label>
+    <label for="tpc-basefare">Base fare for the 2% reward ($ — leave blank if you don't know it; the tool then uses the full price as the maximum)
+      <input type="number" id="tpc-basefare" min="0" step="1" value="">
+    </label>
+    <label for="tpc-executive">Executive member (2% reward on the base fare only)
+      <input type="checkbox" id="tpc-executive" checked>
+    </label>
+    <label for="tpc-citi">Paying with the Costco Anywhere Visa (3% cash back on Costco Travel)
+      <input type="checkbox" id="tpc-citi" checked>
+    </label>
+    <label for="tpc-rival">Rival price for the same trip, same dates ($)
+      <input type="number" id="tpc-rival" min="0" step="1" value="4194">
+    </label>
+    <label for="tpc-extras">Rival extras value — credits, transfers, breakfast you would otherwise pay for ($)
+      <input type="number" id="tpc-extras" min="0" step="1" value="0">
+    </label>
+  </div>
+  <p><button type="button" id="tpc-calc" class="tool-button">Is Costco actually cheaper?</button></p>
+  <div class="tool-result" id="tpc-result" aria-live="polite">
+    <p><strong>Costco wins by $289.10 — effective $3,904.90 vs the rival's $4,194.00.</strong></p>
+    <p>Costco Travel: $4,322.00 − $201.00 Shop Card − $0.00 credit − $86.44 2% reward − $129.66 3% cash back = $3,904.90 effective.</p>
+    <p>2% reward: 2% of the $4,322.00 package price = $86.44 — at most, because the 2% is on the base fare only. Enter your base fare from your booking summary for the exact figure.</p>
+    <p>3% cash back: 3% of the $4,322.00 price = $129.66 (Costco Anywhere Visa only).</p>
+    <p>Rival: $4,194.00 − $0.00 extras = $4,194.00 effective.</p>
+    <p>The $201.00 Shop Card counts as cash here only if you will spend it at Costco — if you won't use it, set it to $0.</p>
+    <p class="tool-note">Costco is not always cheaper — in the same August 2026 test, Expedia beat Costco decisively on the Paris trip, even after adding comparable airport transportation. The Shop Card counts as cash only if you will spend it at Costco, and the 2% reward is on the base fare only, up to the $1,250 yearly Executive cap. Compare the identical trip, same dates, same hotel — a cheaper sticker price is not the whole story.</p>
+  </div>
+  <p class="tool-example">Example shown: Costco Travel $4,322 with a $201 Shop Card, 2% Executive reward of $86.44 (at most — the 2% is on the base fare only), 3% Citi cash back of $129.66 — effective $3,904.90 vs Expedia $4,194 — Costco wins by $289.10. Without the Citi card the effective price is $4,034.56, still winning by $159.44. That is an example from the Price of Travel test, August 2026, written up Dec 29, 2026 — not a promise about any individual trip; enter your own numbers. In the same test, Expedia beat Costco decisively on Paris.</p>
+</div>
+<script src="/tools.js" defer></script>

@@ -1,0 +1,29 @@
+<div class="tool" id="rotisserie-nutrition-checker">
+  <h2>Rotisserie Chicken Nutrition Checker</h2>
+  <p>Pick the portion you actually ate. The checker gives you calories, protein, fat and sodium — and how much of the day's sodium that is.</p>
+  <div class="tool-fields">
+    <label for="rot-portion">Your portion
+      <select id="rot-portion">
+        <option value="breast-off" selected>3 oz breast, skin off</option>
+        <option value="breast-on">3 oz breast, skin on</option>
+        <option value="thigh-off">3 oz thigh, skin off</option>
+        <option value="thigh-on">3 oz thigh, skin on</option>
+        <option value="mixed-6oz">6 oz mixed, at the label rate</option>
+        <option value="half-bird">Half a bird (about 8 servings)</option>
+        <option value="whole-bird">Whole bird (about 16 servings)</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="rot-check" class="tool-button">Check my portion</button></p>
+  <div class="tool-result" id="rot-result" aria-live="polite">
+    <p><strong>3 oz breast, skin off: 116 calories, 24 g protein, 2.4 g fat, ~279 mg sodium — about 12% of the 2,300 mg daily limit.</strong></p>
+    <p>Calories: 116</p>
+    <p>Protein: 24 g</p>
+    <p>Total fat: 2.4 g</p>
+    <p>Sodium: ~279 mg — about 12% of the 2,300 mg daily limit.</p>
+    <p>USDA generic rotisserie figures for pieces — not Costco's own label.</p>
+    <p class="tool-note">Estimate only. Piece figures are USDA generic rotisserie values, not Costco's own label; mixed portions use the Costco label rate (140 cal, 19 g protein, 7 g fat, 460 mg sodium per 3 oz). The label on the bird you bought is the final word. This is general nutrition information, not medical advice.</p>
+  </div>
+  <p class="tool-example">Example shown: 3 oz breast, skin off. Change the portion above to check your own serving.</p>
+</div>
+<script src="/tools.js" defer></script>

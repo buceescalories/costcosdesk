@@ -1,0 +1,34 @@
+<div class="tool" id="pizza-calculator">
+  <h2>How Many Pizzas Do I Need?</h2>
+  <p>Enter how many people you are feeding and how hungry they are — the calculator works out how many whole pizzas to order, what it costs, and whether slices at the counter would be cheaper.</p>
+  <div class="tool-fields">
+    <label for="pz-people">How many people are you feeding?
+      <input type="number" id="pz-people" min="1" step="1" value="10" inputmode="numeric">
+    </label>
+    <label for="pz-appetite">How many slices does each person eat? (whole-pizza slices — a food court counter slice counts double)
+      <select id="pz-appetite">
+        <option value="1">1 slice each — light eaters</option>
+        <option value="2" selected>2 slices each — a normal meal</option>
+        <option value="3">3 slices each — hungry eaters</option>
+      </select>
+    </label>
+    <label for="pz-leftovers">Do you want leftovers?
+      <select id="pz-leftovers">
+        <option value="no" selected>No — just enough</option>
+        <option value="yes">Yes — one extra pizza's worth</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="pz-check" class="tool-button">How many pizzas do I need?</button></p>
+  <div class="tool-result" id="pz-result" aria-live="polite">
+    <p><strong>You need 2 whole pizzas — $19.90 before tax.</strong></p>
+    <p>20 whole-pizza slices (10 people × 2 slices each).</p>
+    <p>That is 2 whole pizzas (24 slices — 4 spare).</p>
+    <p>Total before tax: $19.90.</p>
+    <p>Per person: $1.99.</p>
+    <p>As counter slices, that would be 10 slices × $1.99 = $19.90 — the same price, because 2 whole-pizza slices equal 1 counter slice. Whole pizzas beat counter slices once you need 6 of them: 6 slices cost $11.94, while 1 whole pizza costs $9.95 — $1.99 saved.</p>
+    <p class="tool-note">Prices are guide-reported from menu boards checked December 2026 — your warehouse's board is the final word. Prices vary by location, and sales tax is added at the register. This calculator never promises a checkout total.</p>
+  </div>
+  <p class="tool-example">Example shown: 10 people, 2 slices each, no leftovers. Change the numbers above to work out your own order.</p>
+</div>
+<script src="/tools.js" defer></script>

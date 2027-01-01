@@ -1,0 +1,24 @@
+<div class="tool" id="membership-checker">
+  <h2>Do the Workarounds Cost More Than the $65 Membership?</h2>
+  <p>Enter what you spend each month on the two routes that charge non-members extra — Costco.com orders and Instacart / Same-Day orders. The calculator adds up a year of surcharges and markups and compares it with the $65 Gold Star fee, and says plainly which is cheaper and by how much.</p>
+  <div class="tool-fields">
+    <label for="wc-costcocom">Costco.com orders per month ($)
+      <input type="number" id="wc-costcocom" min="0" step="1" value="200">
+    </label>
+    <label for="wc-instacart">Instacart / Same-Day orders per month ($)
+      <input type="number" id="wc-instacart" min="0" step="1" value="0">
+    </label>
+  </div>
+  <p><button type="button" id="wc-calc" class="tool-button">Which is cheaper?</button></p>
+  <div class="tool-result" id="wc-result" aria-live="polite">
+    <p><strong>The membership wins by $55.00 a year — your workaround cost would be $120.00 a year, against the $65.00 Gold Star fee.</strong></p>
+    <p>Costco.com surcharge: $200.00 a month × 12 × 5% = $120.00 a year. (Official — Costco's own terms; prescriptions are exempt from the surcharge.)</p>
+    <p>Instacart / Same-Day: $0.00 a month, so $0.00 a year of markup.</p>
+    <p>Workaround total: $120.00 a year. Gold Star membership: $65.00 a year.</p>
+    <p>On Costco.com alone, the 5% surcharge passes the $65 fee at $108.33 a month — $1,300.00 of online spending a year.</p>
+    <p>This counts only the two routes with a price: the 5% Costco.com surcharge and the 13–15% Instacart markup. A Shop Card costs face value and going as a guest costs nothing extra — neither adds a surcharge.</p>
+    <p class="tool-note">Estimate only, based on Costco's own 5% non-member surcharge for Costco.com (prescriptions exempt) and the guide-reported 13–15% Instacart markup. Delivery fees, service fees and a tip are not counted here — the real Instacart cost is higher. This calculator never promises a checkout total.</p>
+  </div>
+  <p class="tool-example">Example shown: $200 a month of Costco.com orders as a non-member — $120.00 a year in surcharges, against the $65.00 Gold Star fee. Change the amounts above to run your own numbers.</p>
+</div>
+<script src="/tools.js" defer></script>
