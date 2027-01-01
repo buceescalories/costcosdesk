@@ -106,8 +106,28 @@ recalls current in the browser. -->
   <div class="wrap">
     <h2 class="section-title">Gold Star or Executive?</h2>
     <div class="tiers-grid">
-      <div class="tier"><h3>Gold Star</h3><p class="tier-price">$65 <small>a year</small></p><ul><li>Every U.S. warehouse and Costco.com</li><li>One free household card</li><li>No 2% reward</li></ul></div>
-      <div class="tier tier-exec"><h3>Executive</h3><p class="tier-price">$130 <small>a year</small></p><ul><li>Everything in Gold Star</li><li>2% reward, up to $1,250 a year</li><li>Shop from 9 AM on regular days</li></ul></div>
+      <div class="tier tier-gold">
+        <div class="tier-head"><h3>Gold Star</h3><span class="tier-badge">Better at <span data-live="spend">$300</span>/mo</span></div>
+        <p class="tier-price">$65 <small>a year</small></p>
+        <dl>
+          <div><dt>2% reward</dt><dd class=no>None</dd></div>
+          <div><dt>Doors open</dt><dd>10 AM, 9:30 on Saturday</dd></div>
+          <div><dt>Delivery credit</dt><dd class=no>Not included</dd></div>
+          <div><dt>Second card at home</dt><dd>Free</dd></div>
+        </dl>
+        <p class="tier-net"><span>Your cost after the reward</span> <b>$65</b></p>
+      </div>
+      <div class="tier tier-exec is-pick">
+        <div class="tier-head"><h3>Executive</h3><span class="tier-badge">Better at <span data-live="spend">$300</span>/mo</span></div>
+        <p class="tier-price">$130 <small>a year</small></p>
+        <dl>
+          <div><dt>2% reward</dt><dd>Up to $1,250 a year</dd></div>
+          <div><dt>Doors open</dt><dd>9 AM every day</dd></div>
+          <div><dt>Delivery credit</dt><dd>$10 a month, on a $150 order</dd></div>
+          <div><dt>Second card at home</dt><dd>Free</dd></div>
+        </dl>
+        <p class="tier-net"><span>Your cost after the reward</span> <b><span data-live="net">$58</span></b></p>
+      </div>
       <div class="tier-calc">
         <label for="spend">You spend <b><span data-live="spend">$300</span> a month</b></label>
         <input id="spend" type="range" min="50" max="1000" step="10" value="300">

@@ -285,6 +285,9 @@ if (typeof document !== "undefined" && document.getElementById("live-state")) (f
     var gain = Math.round(m.gain);
     set("spend", money(+range.value));
     set("reward", money(m.reward));
+    set("net", m.gain > 65 ? money(Math.round(m.gain) - 65) + " ahead" : money(65 - Math.round(m.gain)));
+    document.querySelector(".tier-gold").classList.toggle("is-pick", gain < 0);
+    document.querySelector(".tier-exec").classList.toggle("is-pick", gain > 0);
     set("pick", gain > 0 ? "Executive leaves you " + money(gain) + " a year ahead."
       : gain < 0 ? "Gold Star is " + money(-gain) + " a year cheaper." : "It is even. Either one works.");
   }
