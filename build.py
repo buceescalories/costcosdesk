@@ -807,7 +807,7 @@ def write_llms(pages):
 
 def copy_static():
     """Copy the CSS, the tools JS and the icon into public/."""
-    for name in ("style.css", "tools.js", "live.js", "favicon.svg"):
+    for name in ("style.css", "tools.js", "live.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png"):
         src = os.path.join(TEMPLATE_DIR, name)
         dst = os.path.join(OUT_DIR, name)
         if os.path.exists(src):
