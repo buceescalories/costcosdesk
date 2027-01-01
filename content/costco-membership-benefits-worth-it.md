@@ -228,7 +228,7 @@ Online at Costco's join page, at the membership desk of any warehouse with a pho
 - Costco Customer Service, "What is the difference between each type of membership?": https://customerservice.costco.com/app/answers/detail/a_id/857 (read directly 29 Dec 2026)
 - Costco Customer Service, "How can I cancel my Costco Membership?" (immediate refund at the counter; 1-800-774-2678): https://customerservice.costco.com/app/answers/detail/a_id/1308 (read 29 Dec 2026)
 - Costco Customer Service, "Why am I being charged a non-member surcharge?" (5% surcharge, prescriptions excepted): https://customerservice.costco.com/app/answers/detail/a_id/1155 (read 29 Dec 2026)
-- Costco Customer Service, "Membership Fee Increase" (Sep 1, 2024: $60 → $65, $120 → $130, cap $1,000 → $1,250): https://customerservice.costco.com/app/answers/answer_view/a_id/1013504 (read 29 Dec 2026)
+- Costco Customer Service, "Membership Fee Increase" (Sep 1, 2024: $60 → $65, $120 → $130, cap $1,000 → $1,250) (read 29 Dec 2026; no longer on Costco's site when checked 1 Jan 2027)
 - NerdWallet, "Costco Membership Cost and Benefits: Is It Worth It?" (updated Jul 22, 2026): https://www.nerdwallet.com/finance/learn/how-much-is-a-costco-membership
 - Crediful, "Is a Costco Membership Really Worth It?": https://www.crediful.com/is-costco-membership-worth-it/ (still lists the old $60/$120 prices — stale)
 - worthit.b-cdn.net, "Is A Costco Membership Worth It? A Complete Cost-benefit Guide": http://worthit.b-cdn.net/posts/is-costco-membership-worth-it/ (still lists $60/$120 and a $1,200 cap — stale)

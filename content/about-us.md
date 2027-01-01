@@ -2,8 +2,9 @@
 title: "About Us — Costco's Desk"
 description: "Costco's Desk is a small independent guide that answers the questions Costco shoppers actually ask — prices, hours, policies, and membership — with verified facts and dated sources."
 slug: about-us
-date: 2026-12-30
-last_verified: 2026-12-30
+date: 2027-01-01
+last_verified: 2027-01-01
+schema: about-us.schema.json
 ---
 
 # About Us
@@ -11,6 +12,10 @@ last_verified: 2026-12-30
 Costco's Desk is a small, independent guide to shopping at Costco. We answer the questions Costco shoppers actually ask — what time the gas station opens, whether the pharmacy is open on Sunday, what a membership is really worth, how much the rotisserie chicken costs, and a hundred questions like those.
 
 We are not Costco. We are not affiliated with, endorsed by, or sponsored by Costco Wholesale Corporation. We do not sell anything, we take no payments, and we run no accounts. We are readers of the same questions you are, and we do the checking so you do not have to.
+
+## Who runs Costco's Desk
+
+<!-- tool:founder -->
 
 ## How we work
 

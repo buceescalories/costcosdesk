@@ -195,6 +195,6 @@ No — not as an Executive-only perk. Some guides list the magazine under Execut
 - Bulk Cents, "Costco Executive vs Gold Star Membership: Is $130 Worth It?" (calculator, perks list, business perks): https://bulkcents.com/costco-executive-membership/ (read 29 Dec 2026)
 - Cost Refund, "Costco Executive Membership (2026): Is It Worth It?" (hours, $10 credit, price-adjustment stacking): https://costrefund.com/costco-executive-membership (read 29 Dec 2026; certificate timing of "about two months" is wrong — official terms say about three months)
 - Coin Camps, "Is Costco Executive Membership Worth It in 2027?" (four-household test, Citi stack, 10-K stat; updated Dec 2, 2026): http://coincamps.ai/article/s15570 (read 29 Dec 2026)
-- CostcoDesk, "Costco Executive Membership Benefits 2026" (PODS/FIGO/junk-removal partner terms, prorated upgrade example): https://costcodesk.com/costco-executive-membership-benefits/ (read 29 Dec 2026; partner figures labelled guide-reported in this page)
-- Clark, "Is a Costco Executive Membership Worth It?" (reward table, Citi stacking): https://clark.com/shopping-retail/warehouse-clubs/costco-executive-membership/ (read via search index 29 Dec 2026)
-- Costco, "Is a Costco Membership Worth It?" — our page #5 (break-even test, full 2% exclusions list): /costco-membership-benefits-worth-it/
+- Costco's Desk, "Costco Executive Membership Benefits 2026" (PODS/FIGO/junk-removal partner terms, prorated upgrade example): https://costcodesk.com/costco-executive-membership-benefits/ (read 29 Dec 2026; partner figures labelled guide-reported in this page)
+- Clark, "Is a Costco Executive Membership Worth It?" (reward table, Citi stacking): https://clark.com/shopping-retail/warehouse-clubs/costco-executive-membership/ (read in Google's search results, 29 Dec 2026)
+- Costco, "Is a Costco Membership Worth It?" — our guide (break-even test, full 2% exclusions list): /costco-membership-benefits-worth-it/

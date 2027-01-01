@@ -2,7 +2,7 @@
 title: "Costco Food Court Prices: $1.50 Hot Dog, Full Menu 2026"
 description: "Full Costco food court prices, checked Dec 2026: $1.50 hot dog combo, $1.99 pizza slice, $9.95 whole pizza and $3.99 chicken bake, plus desserts and drinks."
 slug: costco-food-court-prices
-date: 2026-12-29
+date: 2027-01-01
 last_verified: 2026-12-29
 schema: costco-food-court-prices.schema.json
 image: /assets/images/costco-food-court-prices.jpg
@@ -13,33 +13,33 @@ image_alt: "Illustration of Costco food court prices, showing a tray with a hot 
 
 The Costco food court is the cheapest lunch in America: a hot dog and soda for **$1.50**, a giant pizza slice for **$1.99**, a whole 18-inch pizza for **$9.95**, and a chicken bake for **$3.99**. Almost nothing on the board costs more than $7 — the chef salad, at $7.99, is the priciest regular item.
 
-One honest label before the prices: **Costco publishes no official food court menu and no official food court prices online.** The prices below come from menu-board photos and fan trackers, checked in December 2026 — a board photographed in Phoenix on November 23, 2026, another photographed in July 2026, and a Syracuse-area review that priced the same items at the Camillus, New York warehouse in August 2026. Two independent trackers agree on every U.S. price they both list. Prices can differ a little by warehouse, and sales tax is added on top. Your warehouse's menu board is the final word. The only food court price Costco itself has confirmed in public statements is the $1.50 hot dog combo.
+One honest label before the prices: **Costco publishes no official food court prices online.** It does publish [nutrition figures](/costco-food-court-nutrition/), and the calories below come from that sheet. The prices below come from menu-board photos and fan trackers, checked in December 2026 — a board photographed in Phoenix on November 23, 2026, another photographed in July 2026, and a Syracuse-area review that priced the same items at the Camillus, New York warehouse in August 2026. Two independent trackers agree on every U.S. price they both list. Prices can differ a little by warehouse, and sales tax is added on top. Your warehouse's menu board is the final word. The only food court price Costco itself has confirmed in public statements is the $1.50 hot dog combo.
 
 ## The Full Costco Food Court Menu and Prices
 
-Prices are typical U.S. warehouse prices, checked December 2026. Calories are what the menu board posts — where boards disagree, the table says "about".
+Prices are typical U.S. warehouse prices, checked December 2026. Calories are from Costco's food court nutrition sheet, stamped November 23, 2026. Protein, sodium and allergens are on our [food court nutrition page](/costco-food-court-nutrition/).
 
 | Item | Price | Calories |
 |---|---|---|
 | Hot dog + 20 oz soda (or bottled water) | $1.50 | 580–850 |
 | Cheese pizza slice (1/6 of an 18-inch pie) | $1.99 | 710 |
-| Pepperoni pizza slice | $1.99 | About 650 |
-| Whole 18-inch pizza, cheese or pepperoni (12 slices) | $9.95 | About 4,260 cheese / 3,880 pepperoni |
-| Chicken bake | $3.99 | About 840 |
-| Chicken strips, 5 pieces with dipping sauce | $6.99 | 1,130–1,640 |
-| Sandwiches: Hot Turkey & Provolone, Chicken & Bacon, Turkey & Swiss | $6.99 | About 820 (Hot Turkey & Provolone) |
-| Rotisserie Chicken Chef Salad | $7.99 | About 840 |
-| Chicken Caesar Salad | $6.99 where still sold | Not confirmed |
+| Pepperoni pizza slice | $1.99 | 650 |
+| Whole 18-inch pizza, cheese or pepperoni (12 slices) | $9.95 | 4,260 cheese / 3,880 pepperoni |
+| Chicken bake | $3.99 | 790 |
+| Chicken strips, 5 pieces with dipping sauce | $6.99 | 1,120 without sauce, 1,640 with |
+| Sandwiches: Hot Turkey & Provolone, Chicken & Bacon, Turkey & Swiss | $6.99 | 820 (Hot Turkey & Provolone) |
+| Rotisserie Chicken Chef Salad | $7.99 | 840 |
+| Chicken Caesar Salad | $6.99 where still sold | 780 |
 | Twisted Churro (limited time) | $1.49 | 480 |
 | Ice cream cup (10 oz soft serve) | $1.99 | 550 |
-| Ice cream sundae (vanilla, chocolate or strawberry) | $2.49 | 650–690 |
+| Ice cream sundae (vanilla, chocolate or strawberry) | $2.49 | 590–690 |
 | Seasonal sundae (Caramel Brownie, Dec 2026) | $2.99 | Not confirmed |
-| Double Chocolate Chunk Cookie | $2.49 | About 750 |
+| Double Chocolate Chunk Cookie | $2.49 | 750 |
 | Fountain soda, 20 oz, refillable | $0.79 | 0–420 |
 | Bottled water, 16.9 oz Kirkland Signature | $0.25 | 0 |
 | Cold Brew Mocha Freeze | $2.99 | 580 |
 | Strawberry Banana Smoothie | $2.99 | 320 |
-| Mixed Berry Smoothie (some warehouses) | $2.99 | Not confirmed |
+| Mixed Berry Smoothie (some warehouses) | $2.99 | 340 |
 
 Two things about that table. First, the Chicken Caesar Salad is being replaced by the Rotisserie Chicken Chef Salad: it is gone from the Phoenix board photographed November 23, 2026, and from the Camillus, New York warehouse in August 2026, but some trackers still list it at $6.99 at warehouses that have not swapped yet. If your warehouse does not have it, that is why. Second, the soda is 69 cents at some warehouses and 79 cents at others — the board price is the one that counts.
 
@@ -65,11 +65,11 @@ The math favours the whole pie. Six food court slices cost $11.94, so a whole pi
 
 ## Chicken Bake and Chicken Strips
 
-The chicken bake is $3.99 and about 840 calories: chicken, bacon, cheese and Caesar dressing rolled in pizza dough and baked. It is the heaviest of the classic items, and the one with no real equivalent anywhere else — no fast-food chain sells anything quite like it. If you eat them often, the freezer aisle is cheaper: a box of six frozen Kirkland Signature chicken bakes was $14.99 at most warehouses in November 2026, about $2.50 a bake against $3.99 at the counter.
+The chicken bake is $3.99 and 790 calories: chicken, bacon, cheese and Caesar dressing rolled in pizza dough and baked. It is the heaviest of the classic items, and the one with no real equivalent anywhere else — no fast-food chain sells anything quite like it. If you eat them often, the freezer aisle is cheaper: a box of six frozen Kirkland Signature chicken bakes was $14.99 at most warehouses in November 2026, about $2.50 a bake against $3.99 at the counter.
 
 One honest note: longtime fans say today's bakes are smaller and have less filling than a few years ago, and some say they taste like a reheated frozen product. In a Mashed reader survey of more than 600 people, about one in five picked the chicken bake as the worst item on the menu. Others call it the best thing on any fast-food menu. Try one before you decide — at $3.99, the test is cheap.
 
-The chicken strips are the new item: five breaded strips with dipping sauce for $6.99, about 1,130 to 1,640 calories. They were tested from May 2026 and went nationwide in July 2026, taking the place of the combo calzone, which left the menu during 2026.
+The chicken strips are the new item: five breaded strips with dipping sauce for $6.99, 1,120 calories, or 1,640 with the sauce. They were tested from May 2026 and went nationwide in July 2026, taking the place of the combo calzone, which left the menu during 2026.
 
 ## Sandwiches and Salads
 
@@ -169,7 +169,7 @@ $1.50 for a quarter-pound all-beef hot dog with a 20 oz fountain soda and free r
 $1.99 for cheese or pepperoni. A whole 18-inch pizza is $9.95, cut into 12 slices — some warehouses charge $9.99 for the whole pie. A food court slice is one-sixth of a pie, so it is twice the size of a slice from a whole pizza.
 
 ### How much is a Costco chicken bake?
-$3.99, about 840 calories. It is chicken, bacon, cheese and Caesar dressing rolled in pizza dough and baked. A box of six frozen Kirkland Signature chicken bakes in the warehouse was $14.99 in November 2026, about $2.50 a bake.
+$3.99, 790 calories. It is chicken, bacon, cheese and Caesar dressing rolled in pizza dough and baked. A box of six frozen Kirkland Signature chicken bakes in the warehouse was $14.99 in November 2026, about $2.50 a bake.
 
 ### Is the Costco churro back?
 Yes, for now. The Twisted Churro returned in September 2026 for a limited time at $1.49. Costco replaced the churro with a double chocolate chunk cookie in January 2024, and has not said when the Twisted Churro leaves again.
@@ -196,15 +196,16 @@ No. Order at the counter or the touchscreen kiosk. Whole pizzas can be ordered a
 For snacks and dessert, yes — every dessert at Sam's Club is under $2, and a sundae is $1.86 at Sam's against $2.49 at Costco. For a full meal, Costco wins: its whole pizza is $9.95 for 18 inches against $8.98 for Sam's 16-inch pie — about 26.5% more pizza at a lower cost per square inch. The hot dog combo and a pizza slice are $1.50 and $1.99 at both. Sam's Club prices are as reported May to December 2026, not checked against a menu board.
 
 ## Sources
+- Costco, "Food Court Nutritional Facts", stamped Nov 23, 2026 (calories; read Jan 1, 2027): https://www.costco.com/f/-/nutritional-facts/
 - clubfoodcourt.com, "Costco Food Court vs Sam's Club Café: Prices, Calories & Menus Compared (2026)" (last updated Dec 9, 2026 — Sam's Club comparison figures; Sam's prices as reported May–Dec 2026, not board-checked): https://clubfoodcourt.com/costco-food-court-vs-sams-club-cafe/
 - costcodrops.com, "Costco Food Court Menu 2026: Prices & Calories, Every Item" (updated Dec 4, 2026; own menu-board photo July 21, 2026): https://costcodrops.com/blog/costco-food-court-menu-calories-prices
 - costrefund.com, "Costco Food Court Menu (December 2026)" (checked Dec 21, 2026): https://costrefund.com/costco-food-court-menu
 - clubfoodcourt.com, "Costco Food Court: Menu, Prices, Hours, & Nutrition (2026)" (Phoenix board photographed Nov 23, 2026; updated Dec 18, 2026): https://clubfoodcourt.com/costco-food-court-menu/
 - costcoguides.com, "Costco Food Court Menu 2026: Every Item and Price" (checked Dec 2026): https://costcoguides.com/food-court/
-- ABC7, "Costco's $1.50 hot dog price is 'safe,' company's CFO says" (May 31, 2024) — cited by costcodrops.com, read Dec 4, 2026; direct URL not captured in this check.
-- Fortune, "Costco CEO confirms the $1.50 hot dog price" (first published Mar 21, 2026) — cited by costcodrops.com, read Dec 4, 2026; direct URL not captured in this check.
+- ABC7, "Costco's $1.50 hot dog price is 'safe,' company's CFO says" (May 31, 2024) — cited by costcodrops.com, read Dec 4, 2026.
+- Fortune, "Costco CEO confirms the $1.50 hot dog price" (first published Mar 21, 2026) — cited by costcodrops.com, read Dec 4, 2026.
 - Nasdaq, "Costco Hires New CFO, But Don't Expect $1.50 Hot Dog Combo Price To Change" (Sinegal quote via 425 Business, 2018): https://www.nasdaq.com/articles/costco-hires-new-cfo-but-dont-expect-$1.50-hot-dog-combo-price-to-change
-- Costco Customer Service, "Shop Card FAQs" (digital Shop Cards cannot be redeemed at food court kiosks) — read via costcodrops.com Dec 4, 2026; direct URL not captured in this check.
+- Costco Customer Service, "Shop Card FAQs" (digital Shop Cards cannot be redeemed at food court kiosks) — read via costcodrops.com Dec 4, 2026.
 - USA TODAY via costcodesk.com, chicken strips nationwide July 2026: https://costcodesk.com/costco-food-court-menu-prices/
 - costco97.com, "Costco Chicken Strips are Now in Food Courts Nationwide" (published July 16, 2026, updated July 17, 2026): https://costco97.com/costco-chicken-strips-now-in-food-courts-nationwide/
 - thisiscny.com, "The $1.50 hot dog holy land: A critic's review of Syracuse's Costco Food Court" (Aug 6, 2026) — Camillus, NY warehouse, 120 Township Boulevard: https://www.thisiscny.com/living/2026/08/visiting-the-150-hot-dog-holy-land-a-critics-review-of-the-costco-food-court.html

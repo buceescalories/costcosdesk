@@ -201,7 +201,7 @@ Comparison pages repeat each other's claims, and some of those claims are stale.
 
 ## Are They Good?
 
-In one section, because the full answer belongs to our [Are Costco Hearing Aids Good?](/are-costco-hearing-aids-good/) page: Reddit's upvote-weighted scan of hearing aid discussions rates the Costco Hearing Aid Center 57% positive, with "premium aids for less, long trial period, phone streaming built" as the reasons people like it — and "expect several visits to get the tuning right" as the catch. One buyer put it plainly: "My Costco hearing aids are better than the $6,000 hearing aids I had years ago." The longer answer — who Costco is best for, who should go to an audiologist instead, and what the trade-offs are — is on page #20.
+In one section, because the full answer belongs to our [Are Costco Hearing Aids Good?](/are-costco-hearing-aids-good/) page: Reddit's upvote-weighted scan of hearing aid discussions rates the Costco Hearing Aid Center 57% positive, with "premium aids for less, long trial period, phone streaming built" as the reasons people like it — and "expect several visits to get the tuning right" as the catch. One buyer put it plainly: "My Costco hearing aids are better than the $6,000 hearing aids I had years ago." The longer answer — who Costco is best for, who should go to an audiologist instead, and what the trade-offs are — is on that page.
 
 ## Frequently Asked Questions
 

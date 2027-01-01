@@ -2,7 +2,7 @@
 title: "How Much Is a Costco Pizza? $9.95 Whole, $1.99 Slice"
 description: "A whole 18-inch Costco pizza is $9.95, cut into 12 slices; one counter slice is $1.99. See phone ordering, no delivery, and how many pizzas feed a crowd."
 slug: how-much-is-a-costco-pizza
-date: 2026-12-29
+date: 2027-01-01
 last_verified: 2026-12-29
 schema: how-much-is-a-costco-pizza.schema.json
 image: /assets/images/how-much-is-a-costco-pizza.jpg
@@ -13,7 +13,7 @@ image_alt: "Illustration asking how much is a Costco pizza, showing a whole chee
 
 A whole 18-inch Costco pizza costs **$9.95** and a slice costs **$1.99**. A whole pizza is cut into **12 slices**; a slice sold at the counter is one-sixth of the same pie, so it is twice the size of a slice from a whole pizza. Some warehouses charge **$9.99** for the whole pie.
 
-One honest label before the numbers: **Costco publishes no official food court menu and no official food court prices online.** The prices below come from menu-board photos and fan trackers, checked in December 2026 — a board photographed in Phoenix on November 23, 2026, and another photographed in July 2026. Prices can differ a little by warehouse, and sales tax is added on top. Your warehouse's menu board is the final word. The full food court menu — every item, every price — is on our [Costco Food Court Prices](/costco-food-court-prices/) page.
+One honest label before the numbers: **Costco publishes no official food court prices online.** The prices below come from menu-board photos and fan trackers, checked in December 2026 — a board photographed in Phoenix on November 23, 2026, and another photographed in July 2026. Prices can differ a little by warehouse, and sales tax is added on top. Your warehouse's menu board is the final word. The full food court menu — every item, every price — is on our [Costco Food Court Prices](/costco-food-court-prices/) page.
 
 ## The Price, Two Ways to Buy It
 
@@ -51,19 +51,19 @@ You can ask for a different cut when you order. Guides report you can ask for 6 
 
 ## Calories and Nutrition
 
-Menu boards show calories only. The fuller numbers come from the printed nutrition sheet the food court keeps at the counter, as reported by Tasting Table in November 2026. Costco does not publish carbs, sugar, or slice weight — the carb figures below are honest estimates, and the page says so.
+These figures come from Costco's food court nutrition sheet, stamped November 23, 2026 and read on Costco.com on January 1, 2027. The one-twelfth slices are our division of Costco's whole-pizza figures. Every other item is on our [food court nutrition page](/costco-food-court-nutrition/).
 
 | Serving | Calories | Fat | Protein | Carbs | Sodium |
 |---|---|---|---|---|---|
-| Cheese, food court slice (1/6 of a pie) | 710 | 27 g (14 g saturated) | 41 g | About 76 g (estimate) | 1,780 mg |
-| Pepperoni, food court slice (1/6) | About 650 | 24 g | 34 g (reported by other guides) | About 75 g (estimate) | 1,740 mg (reported by other guides) |
-| Cheese, whole-pizza slice (1/12) | About 355 | About 13.5 g | About 20.5 g | About 38 g (estimate) | About 890 mg |
-| Pepperoni, whole-pizza slice (1/12) | About 325 | About 12 g | Not confirmed | Not confirmed | Not confirmed |
-| Whole cheese pizza | About 4,260 | 162 g | 246 g | About 455 g (estimate) | 10,680 mg |
-| Whole pepperoni pizza | About 3,880 | About 144 g | Not confirmed | Not confirmed | Not confirmed |
-| Half cheese, half pepperoni | About 4,080 | Not confirmed | Not confirmed | Not confirmed | Not confirmed |
+| Cheese, food court slice (1/6 of a pie) | 710 | 27 g (14 g saturated) | 41 g | 78 g | 1,780 mg |
+| Pepperoni, food court slice (1/6) | 650 | 24 g (11 g saturated) | 34 g | 75 g | 1,740 mg |
+| Cheese, whole-pizza slice (1/12) | About 355 | About 13 g | About 21 g | About 39 g | About 890 mg |
+| Pepperoni, whole-pizza slice (1/12) | About 323 | About 12 g | About 17 g | About 37 g | About 870 mg |
+| Whole cheese pizza | 4,260 | 161 g | 247 g | 467 g | 10,710 mg |
+| Whole pepperoni pizza | 3,880 | 145 g | 202 g | 449 g | 10,450 mg |
+| Half cheese, half pepperoni | 4,080 | 162 g | 224 g | 453 g | 10,440 mg |
 
-Three things to know about that table. First, **pepperoni has fewer calories than cheese** — 650 against 710 for a counter slice. That surprises people; the reports do not give the reason. Second, the sodium is high: one cheese counter slice has 1,780 mg, about 77% of the 2,300 mg daily limit the American Heart Association uses, and its 14 g of saturated fat is about a full day's worth by the same guidance. Third, it has a lot of protein: 41 g in a cheese counter slice.
+Three things to know about that table. First, **pepperoni has fewer calories than cheese** — 650 against 710 for a counter slice. That surprises people, but the slice is smaller: 8.6 oz against 9.5 oz. Second, the sodium is high: one cheese counter slice has 1,780 mg, about 77% of the 2,300 mg daily limit the American Heart Association uses, and its 14 g of saturated fat is about a full day's worth by the same guidance. Third, it has a lot of protein: 41 g in a cheese counter slice.
 
 One whole cheese pizza split four ways is three whole-pizza slices each, about 1,065 calories per person. Split six ways, each person gets one counter slice's worth: 710 calories.
 
@@ -91,7 +91,7 @@ The gluten-free option is in the warehouse freezer aisle, not at the counter: th
 
 ### What's in a Costco cheese pizza?
 
-Three things: **wheat-flour dough, tomato sauce, and mozzarella cheese**. A pepperoni pizza adds pepperoni. That is as far as the public information goes — Costco publishes no full ingredient list for the food court pizza, so the exact dough recipe is not public. If you have an allergy, ask at the counter for the allergen binder before you order; the food court posts general allergen information at the register, and the printed nutrition sheet at the counter is the source for the calorie and sodium figures on this page.
+Three things: **wheat-flour dough, tomato sauce, and mozzarella cheese**. A pepperoni pizza adds pepperoni. That is as far as the public information goes — Costco publishes no full ingredient list for the food court pizza, so the exact dough recipe is not public. If you have an allergy, ask at the counter for the allergen binder before you order; the food court posts general allergen information at the register, and Costco's nutrition sheet lists wheat and milk for both pizzas.
 
 ## What Other Guides Get Wrong
 
@@ -167,7 +167,7 @@ Yes, for the same amount of pizza. A large pizza from Domino's, Pizza Hut or Pap
 
 Sam's Club is the closer comparison: its whole 16-inch pizza is $8.98 (201 square inches, 4.5¢ per square inch) against Costco's 18-inch $9.95 (254 square inches, 3.9¢ per square inch). The slice is $1.99 at both.
 
-Per calorie, the whole cheese pizza is the cheapest food on the Costco food court menu at 23.4¢ per 100 calories — cheaper per calorie than even the $1.50 hot dog combo at 25.9¢. For protein, pizza wins by a lot: about 4 to 5¢ a gram against about 9¢ for the hot dog. The other famous cheap deal is the [$4.99 rotisserie chicken](/is-costco-rotisserie-chicken-healthy/) — a deli item, not food court food — and whether it is actually healthy is its own question. Cheap calories are not the same as a good lunch, though — one food court slice is already more than a third of a 2,000-calorie day.
+Per calorie, the whole cheese pizza is the cheapest food on the Costco food court menu at 23.4¢ per 100 calories — cheaper per calorie than even the $1.50 hot dog combo at 25.9¢. For protein, pizza wins by a lot: about 4 to 5¢ a gram against about 6.5¢ for the hot dog with its bun. The other famous cheap deal is the [$4.99 rotisserie chicken](/is-costco-rotisserie-chicken-healthy/) — a deli item, not food court food — and whether it is actually healthy is its own question. Cheap calories are not the same as a good lunch, though — one food court slice is already more than a third of a 2,000-calorie day.
 
 ## Freezing and Reheating Leftover Pizza
 
@@ -190,7 +190,7 @@ $9.95 for a whole 18-inch pizza, cheese or pepperoni (or half and half), cut int
 Twelve in a whole pizza. When the food court sells slices at the counter, it cuts the same 18-inch pie into 6 — so a counter slice is twice the size of a slice from a whole pizza. You can ask for 6 larger slices, 18 smaller ones, or a double-cut into 24.
 
 ### How many calories are in a Costco pizza slice?
-A food court slice (one-sixth of a pie) is 710 calories for cheese and about 650 for pepperoni. A slice from a whole pizza (one-twelfth) is about half that: about 355 calories for cheese and about 325 for pepperoni. A whole cheese pizza is about 4,260 calories.
+A food court slice (one-sixth of a pie) is 710 calories for cheese and 650 for pepperoni. A slice from a whole pizza (one-twelfth) is about half that: about 355 calories for cheese and about 323 for pepperoni. A whole cheese pizza is 4,260 calories.
 
 ### Can you order a Costco pizza ahead of time?
 Yes, by phone only. Call your warehouse's food court — each warehouse page on Costco.com lists a separate Food Court phone number — give your name, order and pickup time, then pay when you arrive. Call 30 to 45 minutes ahead for one or two pizzas, and a day ahead for 5 or more. Only whole pizzas can be ordered ahead.
@@ -223,6 +223,7 @@ Not at the food court — the dough is wheat flour and everything is made in one
 Wheat-flour dough, tomato sauce, and mozzarella cheese. A pepperoni pizza adds pepperoni. Costco publishes no full ingredient list for the food court pizza, so the exact dough recipe is not public — ask at the counter for the allergen binder if you have an allergy.
 
 ## Sources
+- Costco, "Food Court Nutritional Facts", stamped Nov 23, 2026 (all calories and nutrients; read Jan 1, 2027): https://www.costco.com/f/-/nutritional-facts/
 - costcodrops.com, "Costco Pizza Calories, Carbs & Price: Slice and Whole Pizza" (updated Dec 10, 2026; own menu-board photo July 21, 2026): https://costcodrops.com/blog/costco-pizza-price-calories-carbs
 - clubfoodcourt.com, "Costco Pizza Price (2026): $9.95 Whole, $1.99 Slice, Size & Calories" (Phoenix board photographed Nov 23, 2026): https://clubfoodcourt.com/costco-pizza/
 - clubfoodcourt.com, "How to Order a Costco Pizza Ahead of Time: Phone, Kiosk & Pickup (2026)" (updated Nov 23, 2026): https://clubfoodcourt.com/how-to-order-costco-pizza/

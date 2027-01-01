@@ -209,7 +209,7 @@ Affinity Auto Programs, Inc., an independent company, not an affiliate of Costco
 ## Sources
 
 - Costco Auto Program, "Costco Auto Program" (costcoauto.com homepage, read directly Dec 29, 2026): 15% off parts, service and accessories up to $500 per visit; RV discounts via Camping World; combine prearranged price with manufacturer incentives; phone 1-800-755-2519; Member Advocacy Center hours 6 a.m.–7 p.m. PST
-- Costco Auto Program, "Volkswagen Special — Atlas Cross Sport" (costcoauto.com save page, Sept 18, 2026 – Jan 4, 2027, read via search index Dec 29, 2026): $1,250 Executive / $1,000 Gold Star and Business, plus all available incentives
+- Costco Auto Program, "Volkswagen Special — Atlas Cross Sport" (costcoauto.com save page, Sept 18, 2026 – Jan 4, 2027, read in Google's search results, Dec 29, 2026): $1,250 Executive / $1,000 Gold Star and Business, plus all available incentives
 - Clayton Volvo, "Exclusive Costco Member Savings" (Nov 3, 2026 – Jan 4, 2027): https://www.claytonvolvo.com/costco-member-program.htm (Volvo Limited-Time Special terms reproduced verbatim: $1,000/$1,500 Gold Star & Business, $1,250/$2,000 Executive; member by Nov 2, 2026; register by Jan 4, 2027; delivery Nov 3, 2026 – Jan 4, 2027; factory orders not eligible; one code per vehicle, two per membership)
 - Volvo Cars West Houston, "Exclusive Costco Member Savings" (Nov 3, 2026 – Jan 4, 2027): https://www.volvocarswesthouston.com/costco-member-program.htm (same Volvo terms)
 - Costco Auto Program, Privacy Policy (costcoauto.com/privacy.aspx, updated Feb 12, 2025): operated by Affinity Auto Programs, Inc., an independent company, not a Costco affiliate
@@ -233,12 +233,12 @@ Affinity Auto Programs, Inc., an independent company, not an affiliate of Costco
 - Electrek, "Costco just launched a stackable discount on Cadillac EV models": https://electrek.co/2026/01/05/costco-just-launched-a-stackable-discount-on-cadillac-ev-models/ (Cadillac EV special through March 2, 2026 — EXPIRED; register on the EV Marketplace for a promotion certificate)
 - InsideEVs, "Costco Just Announced Deals On These 3 EVs": https://insideevs.com/news/789127/costco-deal-silverado-ev-polestar-3-4/ (Mar 7, 2026; Silverado EV / Polestar 3 / Polestar 4 deals until April 30, 2026 — EXPIRED; $1,250 Executive / $1,000 Gold Star)
 - Invoice Pricing, "Costco Auto Program vs Invoice Pricing for 2026": https://www.invoice-pricing.com/blog/costco-auto-program-vs-invoice-pricing.cfm ($1,700 off MSRP on a 2024 Toyota Tacoma reported; another customer paid $1,000 more than the competition; Executive $250 more than Gold Star on Chevy trucks, April 2026)
-- Serene Living Tips, "Costco SUV Deals for Members in 2026" (published Dec 28, 2026, read via search index Dec 29, 2026): ~$1,000 average saving; Volkswagen up to $1,250 on select 2026 SUVs; price is a reliable floor, not a ceiling
+- Serene Living Tips, "Costco SUV Deals for Members in 2026" (published Dec 28, 2026, read in Google's search results, Dec 29, 2026): ~$1,000 average saving; Volkswagen up to $1,250 on select 2026 SUVs; price is a reliable floor, not a ceiling
 - SetCalc, "Costco Auto Insurance Injury Claim Settlement (2026)": https://setcalc.com/guides/costco-auto-insurance-injury-settlement-calculator (car-buying program phone 1-800-755-2519 is not the insurer)
-- CostcoDesk, "Costco Membership Benefits: Is It Worth It?": /costco-membership-benefits-worth-it/ (page #5 — membership costs $65/$130)
-- CostcoDesk, "Costco Executive Membership Perks": /costco-executive-membership-perks/ (page #6 — Executive gets the bigger incentive tier)
-- CostcoDesk, "Do You Need a Membership to Shop at Costco?": /do-you-need-a-membership-to-shop-at-costco/ (page #7 — membership required)
-- CostcoDesk, "Costco Travel Deals": /costco-travel-deals/ (page #24, planned — same Travel & Auto cluster)
-- CostcoDesk, "Sam's Club vs Costco": /sams-club-vs-costco/ (page #25, planned — Sam's Club's auto program runs on TrueCar)
+- Costco's Desk, "Costco Membership Benefits: Is It Worth It?": /costco-membership-benefits-worth-it/ (membership costs $65/$130)
+- Costco's Desk, "Costco Executive Membership Perks": /costco-executive-membership-perks/ (Executive gets the bigger incentive tier)
+- Costco's Desk, "Do You Need a Membership to Shop at Costco?": /do-you-need-a-membership-to-shop-at-costco/ (membership required)
+- Costco's Desk, "Costco Travel Deals": /costco-travel-deals/ (same Travel & Auto cluster)
+- Costco's Desk, "Sam's Club vs Costco": /sams-club-vs-costco/ (Sam's Club's auto program runs on TrueCar)
 
 *Last verified: 29 December 2026. Specials expire January 4, 2027 — check costcoauto.com before you count on them.*

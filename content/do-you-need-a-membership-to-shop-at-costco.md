@@ -192,14 +192,14 @@ No. The cheapest Costco membership is Gold Star at $65 a year (Business is also 
 Yes. A member can bring children and up to two guests per visit. The member scans their card at the door and pays at the register for anything a guest wants — only members can make purchases. Membership cards are not transferable, and a borrowed card gets flagged at the front-door reader.
 
 ## Sources
-- Costco Customer Service, "Does Costco offer free shopping passes?" (published Aug 4, 2026; read via search index 29 Dec 2026): https://customerservice.costco.com/app/answers/list/p/2169/categoryRecordID/RN_PRODUCT_2169
-- Costco, "Member Privileges and Conditions" (updated Mar 30, 2026) — quoted and sourced by costcodrops.com, read Dec 4, 2026; direct URL not captured in this check, see the costcodrops source list below.
-- Costco Customer Service, "Do I need a membership to purchase prescription drugs?" — quoted by costcodrops.com, read Dec 4, 2026; direct URL not captured in this check.
-- Costco Customer Service, "Shop Card FAQs" (published Nov 11, 2026) — quoted by costcodrops.com, read Dec 4, 2026; direct URL not captured in this check.
-- Costco, "Gasoline Question and Answer" — quoted by costcodrops.com, read Dec 4, 2026; direct URL not captured in this check.
-- Costco Customer Service, "Where can I find more information about Costco Optical?" — quoted by costcodrops.com, read Dec 4, 2026; direct URL not captured in this check.
+- Costco Customer Service, "Does Costco offer free shopping passes?" (published Aug 4, 2026; read in Google's search results, 29 Dec 2026): https://customerservice.costco.com/app/answers/list/p/2169/categoryRecordID/RN_PRODUCT_2169
+- Costco, "Member Privileges and Conditions" (updated Mar 30, 2026) — quoted and sourced by costcodrops.com, read Dec 4, 2026.
+- Costco Customer Service, "Do I need a membership to purchase prescription drugs?" — quoted by costcodrops.com, read Dec 4, 2026.
+- Costco Customer Service, "Shop Card FAQs" (published Nov 11, 2026) — quoted by costcodrops.com, read Dec 4, 2026.
+- Costco, "Gasoline Question and Answer" — quoted by costcodrops.com, read Dec 4, 2026.
+- Costco Customer Service, "Where can I find more information about Costco Optical?" — quoted by costcodrops.com, read Dec 4, 2026.
 - Costco Customer Service, "Why am I being charged a non-member surcharge?" (5% surcharge, prescriptions excepted): https://customerservice.costco.com/app/answers/detail/a_id/1155
-- Costco Customer Service, "Same-Day Delivery Powered by Instacart FAQs" (members only; published Apr 8, 2026) — quoted by costcodrops.com, read Dec 4, 2026; direct URL not captured in this check.
+- Costco Customer Service, "Same-Day Delivery Powered by Instacart FAQs" (members only; published Apr 8, 2026) — quoted by costcodrops.com, read Dec 4, 2026.
 - Costco Travel, "Tips and Frequently Asked Questions" (membership number required): https://www.costcotravel.com/info/helpful-tips
 - Costco, Join Costco (Gold Star $65, Executive $130): https://www.costco.com/CategoryDisplay?catalogId=10701&identifier=join-costco&storeId=10301
 - costcodrops.com, "Can You Shop at Costco Without a Membership? 2026 Rules" (updated Dec 6, 2026): https://costcodrops.com/blog/shop-at-costco-without-membership

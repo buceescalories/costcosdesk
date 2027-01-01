@@ -8,6 +8,7 @@ Also generates:
   - public/sitemap.xml  (published pages only, canonical 200 URLs)
   - public/robots.txt   (open to Google and AI bots, lists the sitemap)
   - public/llms.txt     (real pages only, no invented URLs)
+  - public/404.html     (Cloudflare Pages serves it with status 404)
 
 Usage: python3 build.py
 Run from the repo root. No pip installs, no network access needed.
@@ -26,6 +27,73 @@ SITE_NAME = "Costco's Desk"
 CONTENT_DIR = "content"
 TEMPLATE_DIR = "templates"
 OUT_DIR = "public"
+
+# ---------------------------------------------------------------------------
+# Topics: the menu, the homepage shelves and the "More on ..." links
+# ---------------------------------------------------------------------------
+# (id, name, [(slug, short label), ...]). To add a guide, put its slug in a
+# list here, or set "topic: gas" and "label: Short name" in its frontmatter.
+# A guide with neither is listed under "More guides", so none is ever lost.
+TOPICS = [
+    ("membership", "Membership", [
+        ("costco-membership-benefits-worth-it", "Is a membership worth it?"),
+        ("costco-executive-membership-perks", "Executive membership perks"),
+        ("do-you-need-a-membership-to-shop-at-costco", "Shopping without a membership"),
+        ("sams-club-vs-costco", "Sam's Club vs Costco"),
+    ]),
+    ("payment", "Payment", [
+        ("does-costco-take-ebt", "Does Costco take EBT?"),
+        ("does-costco-take-apple-pay", "Does Costco take Apple Pay?"),
+        ("does-costco-take-mastercard", "Does Costco take Mastercard?"),
+    ]),
+    ("hours", "Holiday hours", [
+        ("costco-holiday-hours", "Holiday hours and closed days"),
+        ("is-costco-open-on-memorial-day", "Is Costco open on Memorial Day?"),
+        ("is-costco-open-on-july-4th", "Is Costco open on July 4th?"),
+        ("is-costco-open-on-labor-day", "Is Costco open on Labor Day?"),
+    ]),
+    ("gas", "Gas", [
+        ("costco-gas-hours", "Gas station hours"),
+        ("costco-gas-price-today", "Gas price today"),
+        ("is-costco-gas-cheaper", "Is Costco gas cheaper?"),
+    ]),
+    ("food", "Food", [
+        ("costco-food-court-prices", "Food court prices"),
+        ("costco-food-court-nutrition", "Food court calories and nutrition"),
+        ("how-much-is-a-costco-pizza", "How much is a Costco pizza?"),
+        ("is-costco-rotisserie-chicken-healthy", "Is the rotisserie chicken healthy?"),
+        ("costco-pumpkin-pie", "Pumpkin pie"),
+    ]),
+    ("health", "Health", [
+        ("costco-pharmacy-hours", "Pharmacy hours"),
+        ("costco-eye-exam", "Eye exam cost"),
+        ("costco-hearing-aid-center", "Hearing Aid Center"),
+        ("are-costco-hearing-aids-good", "Are the hearing aids good?"),
+    ]),
+    ("services", "Services", [
+        ("costco-price-adjustment", "Price adjustment"),
+        ("costco-car-buying", "Car buying"),
+        ("costco-travel-deals", "Travel deals"),
+        ("costco-pet-insurance", "Pet insurance"),
+        ("costco-pet-insurance-reviews", "Pet insurance reviews"),
+        ("best-costco-mattress", "Best mattress"),
+    ]),
+]
+# Email updates. The sign-up form stays hidden until "action" is filled in with
+# the form address from the newsletter service, because without one the emails
+# would go nowhere. Filling it in shows the form on every page and updates the
+# privacy policy at the same time.
+#   Buttondown: action "https://buttondown.com/api/emails/embed-subscribe/USERNAME", field "email"
+#   Mailchimp:  action is the long list-manage.com address in its form code, field "EMAIL"
+NEWSLETTER = {
+    "action": "",
+    "field": "email",
+    "service": "",   # its name, shown in the privacy policy, e.g. "Buttondown"
+    "since": "",     # the day it goes live, e.g. "2027-01-15"
+}
+
+# Pages that are not guides and so never appear in a topic.
+SITE_PAGES = ("index", "about-us", "contact-us")
 
 
 # ---------------------------------------------------------------------------
@@ -57,14 +125,76 @@ def inline(text):
     text = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)',
                   r'<img src="\2" alt="\1" loading="lazy">', text)
     # Links: [text](url)
-    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', text)
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
+                  lambda m: link(m.group(2), m.group(1)), text)
     # Bold: **text**
     text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
     # Italic: *text*
     text = re.sub(r'\*([^*]+)\*', r'<em>\1</em>', text)
     # Inline code: `code`
     text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+    # Bare official URLs (URLs already inside a tag are skipped)
+    text = BARE_URL_RE.sub(autolink, text)
     return text
+
+
+# ---------------------------------------------------------------------------
+# Outside links: official sites only, always nofollow
+# ---------------------------------------------------------------------------
+# A source is linked only when the site belongs to Costco, to a government, or
+# to the company that runs the program being described. Guides, blogs, news
+# and forums are named in the text but never linked. Subdomains are included.
+OFFICIAL_DOMAINS = (
+    # Costco
+    "costco.com", "costco.ca", "costcotravel.com", "costcoauto.com",
+    "costcobusinesscentre.ca", "costco-travel-us-mbr.custhelp.com",
+    # Companies that run a program our pages describe
+    "citi.com", "figopetinsurance.com", "samsclub.com", "nationsbenefits.com",
+    "support.apple.com",
+)
+BARE_URL_RE = re.compile(r'(?<!["\'=>])https?://[^\s<>"]+')
+# A line in a page's Sources list: Name, "Title" (note): URL (note)
+# The URL is an outside page or one of our own pages (/slug/).
+SOURCE_RE = re.compile(r'^(.+?):\s+(https?://\S+|/[a-z0-9-]+/)((?:\s.*)?)$')
+
+
+def is_official(url):
+    host = re.sub(r'^https?://([^/?#:]+).*$', r'\1', url).lower()
+    return host.endswith(".gov") or any(
+        host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
+
+
+def link(url, label):
+    """One link. url and label are already HTML-escaped."""
+    if not url.startswith("http"):
+        return f'<a href="{url}">{label}</a>'
+    if not is_official(url):
+        return label
+    return f'<a href="{url}" rel="nofollow noopener">{label}</a>'
+
+
+def autolink(match):
+    """Link a bare URL, leaving sentence punctuation after it outside."""
+    url, tail = match.group(0), ""
+    while url[-1] in ".,;:!?" or (url[-1] == ")" and url.count(")") > url.count("(")):
+        url, tail = url[:-1], url[-1] + tail
+    return link(url, url) + tail
+
+
+def source_item(text):
+    """Render one Sources line: the title is the link, the raw URL is hidden.
+
+    The quoted title becomes the link; a source without a quoted title is
+    linked by its whole name. Any other shape falls back to inline().
+    """
+    m = SOURCE_RE.match(text)
+    if not m or "](" in text or "://" in m.group(1) or "://" in m.group(3):
+        return inline(text)
+    name, url, note = m.groups()
+    q = re.match(r'^(.*?")(.+?)("(?![\w]).*)$', name)
+    before, title, after = q.groups() if q else ("", name, "")
+    return (inline(before) + link(html_lib.escape(url, quote=True), inline(title))
+            + inline(after) + inline(note))
 
 
 def md_to_html(md):
@@ -74,6 +204,7 @@ def md_to_html(md):
     in_code = False
     code_buf = []
     para = []
+    in_sources = False  # inside the page's "## Sources" section
 
     def flush_para():
         if para:
@@ -114,6 +245,8 @@ def md_to_html(md):
         if m:
             flush_para()
             level = len(m.group(1))
+            if level <= 2:
+                in_sources = m.group(2).strip() == "Sources"
             out.append(f"<h{level}>" + inline(m.group(2).strip()) + f"</h{level}>")
             i += 1
             continue
@@ -144,12 +277,12 @@ def md_to_html(md):
             while i < len(lines) and is_table_row(lines[i]):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
-            table = ["<table>", "<thead><tr>" +
+            table = ['<div class="table-wrap"><table>', "<thead><tr>" +
                      "".join("<th>" + inline(c) + "</th>" for c in header) + "</tr></thead>",
                      "<tbody>"]
             for row in rows:
                 table.append("<tr>" + "".join("<td>" + inline(c) + "</td>" for c in row) + "</tr>")
-            table.append("</tbody></table>")
+            table.append("</tbody></table></div>")
             out.append("\n".join(table))
             continue
 
@@ -160,7 +293,8 @@ def md_to_html(md):
             while i < len(lines) and re.match(r'^[-*]\s+', lines[i].strip()):
                 items.append(re.sub(r'^[-*]\s+', '', lines[i].strip()))
                 i += 1
-            out.append("<ul>" + "".join("<li>" + inline(it) + "</li>" for it in items) + "</ul>")
+            render = source_item if in_sources else inline
+            out.append("<ul>" + "".join("<li>" + render(it) + "</li>" for it in items) + "</ul>")
             continue
 
         # Ordered list
@@ -229,6 +363,175 @@ def md_to_html_with_tools(md, tokens):
 
 
 # ---------------------------------------------------------------------------
+# Email updates
+# ---------------------------------------------------------------------------
+def newsletter_html():
+    """The sign-up form shown above the footer, or nothing while it is off."""
+    if not NEWSLETTER["action"]:
+        return ""
+    for key in ("field", "service", "since"):
+        if not NEWSLETTER[key]:
+            sys.exit('NEWSLETTER: fill in "' + key + '" as well')
+    return render_tool("newsletter", {
+        "{{newsletter_action}}": html_lib.escape(NEWSLETTER["action"], quote=True),
+        "{{newsletter_field}}": html_lib.escape(NEWSLETTER["field"], quote=True),
+    })
+
+
+def newsletter_privacy(text):
+    """Make the privacy policy match the form once the form is switched on."""
+    if not NEWSLETTER["action"]:
+        return text
+    since = NEWSLETTER["since"]
+    for old, new in (
+        ("No accounts, no payments, no sign-ups.", "No accounts, no payments."),
+        ("- **No forms.** There is no contact form on this site. The only way to reach us is email.",
+         "- **No contact form.** The only way to reach us is email."),
+        ("Last updated: December 29, 2026.", "Last updated: " + long_date(since) + "."),
+        ("There is nothing to sign up for.", "You never need one to read a page."),
+        ("Two services sit between you and this site:", "These services handle your visit:"),
+        ("We do not share your data with anyone else.",
+         "- **" + NEWSLETTER["service"] + "** stores your email address and sends the updates, only if you sign up.\n\n"
+         "We do not share your data with anyone else."),
+        ("## What we never collect",
+         "- **Email updates, if you sign up.** If you enter your address in the updates form, "
+         + NEWSLETTER["service"] + " stores it for us and we use it only to send you Costco updates. "
+         "Every email has an unsubscribe link.\n\n## What we never collect"),
+        ("or if we ever add a newsletter", "or if we add another form"),
+    ):
+        if text.count(old) != 1:
+            sys.exit("Privacy policy: could not update this line for the newsletter: " + old)
+        text = text.replace(old, new)
+    return re.sub(r"(?m)^(date|last_verified): .*$", r"\g<1>: " + since, text, count=2)
+
+
+# ---------------------------------------------------------------------------
+# Guides, topics and page furniture
+# ---------------------------------------------------------------------------
+def collect_guides():
+    """Sort every guide into its topic. Returns [(id, name, [guide, ...])]."""
+    guides = {}
+    for fname in sorted(os.listdir(CONTENT_DIR)):
+        if not fname.endswith(".md"):
+            continue
+        with open(os.path.join(CONTENT_DIR, fname), encoding="utf-8") as f:
+            meta, _ = parse_frontmatter(f.read())
+        slug = meta.get("slug", fname[:-3])
+        if slug in SITE_PAGES or meta.get("noindex", "").strip().lower() == "true":
+            continue
+        title = meta.get("title", slug)
+        guides[slug] = {
+            "slug": slug, "title": title,
+            "label": meta.get("label") or re.split(r"[:?]", title)[0],
+            "topic": meta.get("topic", ""),
+            "description": meta.get("description", ""),
+        }
+    topics = []
+    for topic_id, name, entries in TOPICS:
+        found = []
+        for slug, label in entries:
+            if slug in guides:
+                guide = guides.pop(slug)
+                guide["label"] = label
+                found.append(guide)
+        for slug in [k for k, g in guides.items() if g["topic"] == topic_id]:
+            found.append(guides.pop(slug))
+        if found:
+            topics.append((topic_id, name, found))
+    if guides:
+        print("note: no topic set, listed under More guides:", ", ".join(guides))
+        topics.append(("more", "More guides", list(guides.values())))
+    return topics
+
+
+def guide_links(guides):
+    return "".join('<li><a href="/' + g["slug"] + '/">'
+                   + html_lib.escape(g["label"], quote=False) + "</a></li>" for g in guides)
+
+
+def nav_html(topics):
+    arrow = ('<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" '
+             'fill="none" stroke="currentColor" stroke-width="2"/></svg>')
+    return "<ul>" + "\n".join(
+        '<li><a class="nav-top" href="/#' + tid + '">' + name + arrow + "</a><ul>"
+        + guide_links(guides) + "</ul></li>" for tid, name, guides in topics) + "</ul>"
+
+
+def site_tokens(topics):
+    """Values shared by every page, filled in from the guides themselves."""
+    guides = [g for _, _, group in topics for g in group]
+    index = [{"l": g["label"], "t": g["title"], "d": g["description"],
+              "u": "/" + g["slug"] + "/"} for g in guides]
+    return {
+        "{{nav}}": nav_html(topics),
+        "{{footer_topics}}": "\n".join(
+            '<li><a href="/#' + tid + '">' + name + "</a></li>" for tid, name, _ in topics),
+        "{{guide_count}}": str(len(guides)),
+        "{{guide_directory}}": "\n".join(
+            '<section class="shelf" id="' + tid + '"><h2>' + name + "</h2><ul>"
+            + guide_links(group) + "</ul></section>" for tid, name, group in topics),
+        "{{search_index}}": json.dumps(index, ensure_ascii=False).replace("</", "<\\/"),
+    }
+
+
+def long_date(iso):
+    try:
+        d = date.fromisoformat(iso)
+    except ValueError:
+        return iso
+    return d.strftime("%B ") + str(d.day) + d.strftime(", %Y")
+
+
+def add_heading_ids(html):
+    """Give every h2 an id. Returns (html, [(id, heading html), ...])."""
+    found = []
+
+    def repl(m):
+        text = html_lib.unescape(re.sub(r"<[^>]+>", "", m.group(1)))
+        base = re.sub(r"[^a-z0-9]+", "-", text.lower().replace("'", "")).strip("-")[:60].strip("-")
+        anchor, n = base or "section", 2
+        while anchor in [f[0] for f in found] or 'id="' + anchor + '"' in html:
+            anchor, n = base + "-" + str(n), n + 1
+        found.append((anchor, re.sub(r"</?a\b[^>]*>", "", m.group(1))))
+        return '<h2 id="' + anchor + '">' + m.group(1) + "</h2>"
+
+    return re.sub(r"<h2>(.*?)</h2>", repl, html, flags=re.S), found
+
+
+def guide_layout(slug, content_html, image_html, last_verified, topics):
+    """Arrange a page: picture, title card, contents list, more guides."""
+    content_html, headings = add_heading_ids(content_html)
+    head, sep, body = content_html.partition("</h1>")
+    if not sep:
+        head, body = "", content_html
+    topic = next((t for t in topics if slug in [g["slug"] for g in t[2]]), None)
+    crumbs = related = jump = ""
+    if topic:
+        tid, name, group = topic
+        crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#'
+                  + tid + '">' + name + "</a></nav>\n")
+        others = [g for g in group if g["slug"] != slug]
+        if others:
+            related = ('\n<aside class="related"><div class="shelf"><h2>More on ' + name.lower()
+                       + "</h2><ul>" + guide_links(others) + "</ul></div></aside>")
+        tool = re.search(r'<div class="tool" id="([^"]+)">\s*<h2[^>]*>(.*?)</h2>', body, re.S)
+        if tool:
+            jump = ('<a class="tool-jump" href="#' + tool.group(1) + '">Try the tool: '
+                    + tool.group(2) + "</a>")
+        if len(headings) > 3:
+            toc = ('<details class="toc"><summary>On this page</summary><ol>' + "".join(
+                '<li><a href="#' + a + '">' + t + "</a></li>" for a, t in headings) + "</ol></details>\n")
+            cut = min(p for p in (body.find("<h2"), body.find('<div class="tool"')) if p != -1)
+            body = body[:cut] + toc + body[cut:]
+    author = '<span>Researched by <a href="/about-us/#founder">Hadeed</a></span>' if topic else ""
+    checked = ("<span>Last checked " + html_lib.escape(long_date(last_verified)) + "</span>"
+               if last_verified else "")
+    byline = '\n<div class="byline">' + author + checked + jump + "</div>" if checked or jump else ""
+    return (image_html + '<article class="guide">\n' + crumbs + head + sep + byline
+            + '\n<div class="guide-body">' + body.strip() + "</div>" + related + "\n</article>")
+
+
+# ---------------------------------------------------------------------------
 # Page rendering
 # ---------------------------------------------------------------------------
 def load_template():
@@ -236,9 +539,11 @@ def load_template():
         return f.read()
 
 
-def build_page(path, template):
+def build_page(path, template, topics, tokens):
     with open(path, encoding="utf-8") as f:
         raw = f.read()
+    if os.path.basename(path) == "privacy-policy.md":
+        raw = newsletter_privacy(raw)
     meta, body = parse_frontmatter(raw)
     slug = meta.get("slug", os.path.splitext(os.path.basename(path))[0])
     title = meta.get("title", slug)
@@ -246,23 +551,20 @@ def build_page(path, template):
     last_verified = meta.get("last_verified", "")
     page_date = meta.get("date", "")
 
-    content_html = md_to_html_with_tools(body, price_example_tokens())
+    content_html = md_to_html_with_tools(
+        body, {**price_example_tokens(), **tokens})
 
-    # Optional hero image from frontmatter (image + image_alt), shown
-    # right after the H1. Pages without the fields build unchanged.
+    # Optional picture from frontmatter (image + image_alt), shown above
+    # the title card. It is the first thing on screen, so it is not lazy.
     image = meta.get("image", "")
     image_alt = meta.get("image_alt", "")
-    og_image_html = ""
+    og_image_html = image_html = ""
     if image:
-        hero_html = (
-            '<figure class="page-hero"><img src="' + html_lib.escape(image, quote=True)
+        image_html = (
+            '<figure class="guide-image"><img src="' + html_lib.escape(image, quote=True)
             + '" alt="' + html_lib.escape(image_alt, quote=True)
-            + '" width="1200" height="675" loading="lazy"></figure>'
+            + '" width="1200" height="675" fetchpriority="high"></figure>\n'
         )
-        if "</h1>" in content_html:
-            content_html = content_html.replace("</h1>", "</h1>\n" + hero_html, 1)
-        else:
-            content_html = hero_html + "\n" + content_html
         og_image_html = (
             '<meta property="og:image" content="' + SITE_URL
             + html_lib.escape(image, quote=True) + '">'
@@ -279,6 +581,9 @@ def build_page(path, template):
             # Validate it parses; keep the exact text otherwise.
             json.loads(schema_json)
             schema_html = '<script type="application/ld+json">\n' + schema_json + "\n</script>"
+
+    if slug != "index":
+        content_html = guide_layout(slug, content_html, image_html, last_verified, topics)
 
     if slug == "index":
         canonical = SITE_URL + "/"
@@ -301,7 +606,8 @@ def build_page(path, template):
     page_html = page_html.replace("{{robots_meta}}", robots_meta)
     page_html = page_html.replace("{{og_image}}", og_image_html)
     page_html = page_html.replace("{{content}}", content_html)
-    page_html = page_html.replace("{{last_verified}}", html_lib.escape(last_verified))
+    for token, value in tokens.items():
+        page_html = page_html.replace(token, value)
     page_html = page_html.replace("{{schema}}", schema_html)
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -317,6 +623,36 @@ def build_page(path, template):
         "canonical": canonical,
         "noindex": noindex,
     }
+
+
+# ---------------------------------------------------------------------------
+# 404 page
+# ---------------------------------------------------------------------------
+def write_404(template, tokens):
+    """Write public/404.html from templates/404.html.
+
+    Without this file Cloudflare Pages answers every unknown URL with the
+    homepage and status 200 (a soft 404). The page has no canonical and no
+    checked date, and it is never added to the sitemap or llms.txt.
+    """
+    with open(os.path.join(TEMPLATE_DIR, "404.html"), encoding="utf-8") as f:
+        content_html = f.read().strip()
+    page_html = template.replace('<link rel="canonical" href="{{canonical}}">\n', "")
+    for token, value in {
+        "{{site_name}}": SITE_NAME,
+        "{{title}}": "Page not found",
+        "{{description}}": "There is no page at this address.",
+        "{{robots_meta}}": '<meta name="robots" content="noindex">',
+        "{{og_image}}": "",
+        "{{schema}}": "",
+        "{{content}}": '<article class="guide">\n' + content_html + "\n</article>",
+        **tokens,
+    }.items():
+        page_html = page_html.replace(token, value)
+    if "{{" in page_html:
+        sys.exit("404 page: a template token was not filled in")
+    with open(os.path.join(OUT_DIR, "404.html"), "w", encoding="utf-8") as f:
+        f.write(page_html)
 
 
 # ---------------------------------------------------------------------------
@@ -368,7 +704,7 @@ def write_llms(pages):
         "# " + SITE_NAME,
         "",
         "> A guide to Costco policies, prices, hours, and services — answers",
-        "> verified against official Costco sources, written in plain words.",
+        "> checked against Costco's own pages where possible, in plain words.",
         "",
         "## Pages",
         "",
@@ -384,8 +720,8 @@ def write_llms(pages):
 
 
 def copy_static():
-    """Copy the CSS and the tools JS into public/ so pages can reference them."""
-    for name in ("style.css", "tools.js"):
+    """Copy the CSS, the tools JS and the icon into public/."""
+    for name in ("style.css", "tools.js", "favicon.svg"):
         src = os.path.join(TEMPLATE_DIR, name)
         dst = os.path.join(OUT_DIR, name)
         if os.path.exists(src):
@@ -407,6 +743,9 @@ def copy_static():
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     template = load_template()
+    topics = collect_guides()
+    tokens = site_tokens(topics)
+    tokens["{{newsletter}}"] = newsletter_html()
     pages = []
     md_files = sorted(
         f for f in os.listdir(CONTENT_DIR)
@@ -416,7 +755,7 @@ def main():
         print("No pages in content/ — nothing to build.", file=sys.stderr)
         sys.exit(1)
     for fname in md_files:
-        page = build_page(os.path.join(CONTENT_DIR, fname), template)
+        page = build_page(os.path.join(CONTENT_DIR, fname), template, topics, tokens)
         pages.append(page)
         print("built:", page["canonical"])
     # Homepage first in sitemap, then the rest by slug.
@@ -426,6 +765,7 @@ def main():
     write_sitemap([p for p in pages if not p.get("noindex")])
     write_robots()
     write_llms(pages)
+    write_404(template, tokens)
     print(f"Done: {len(pages)} page(s) -> {OUT_DIR}/")
 
 

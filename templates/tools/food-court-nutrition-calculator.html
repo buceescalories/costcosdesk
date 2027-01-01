@@ -1,0 +1,81 @@
+<div class="tool" id="food-court-nutrition-calculator">
+  <h2>What's in My Food Court Order?</h2>
+  <p>Build your tray and see the calories, protein, sodium and sugar for the whole order.</p>
+  <div class="tool-fields">
+    <label for="fn-main">Main
+      <select id="fn-main">
+        <option value="none">None</option>
+        <option value="hot-dog" selected>Hot dog with bun (580 cal)</option>
+        <option value="hot-dog-only">Hot dog, no bun (370 cal)</option>
+        <option value="slice-pepperoni">Pepperoni pizza slice (650 cal)</option>
+        <option value="slice-cheese">Cheese pizza slice (710 cal)</option>
+        <option value="caesar">Chicken Caesar salad (780 cal)</option>
+        <option value="bake">Chicken bake (790 cal)</option>
+        <option value="turkey">Turkey and provolone sandwich (820 cal)</option>
+        <option value="chef">Rotisserie chicken chef salad (840 cal)</option>
+        <option value="strips">Chicken strips (5), no sauce (1,120 cal)</option>
+        <option value="strips-sauce">Chicken strips (5) with sauce (1,640 cal)</option>
+      </select>
+    </label>
+    <label for="fn-extra">Second item
+      <select id="fn-extra">
+        <option value="none" selected>None</option>
+        <option value="hot-dog">Hot dog with bun (580 cal)</option>
+        <option value="hot-dog-only">Hot dog, no bun (370 cal)</option>
+        <option value="slice-pepperoni">Pepperoni pizza slice (650 cal)</option>
+        <option value="slice-cheese">Cheese pizza slice (710 cal)</option>
+        <option value="caesar">Chicken Caesar salad (780 cal)</option>
+        <option value="bake">Chicken bake (790 cal)</option>
+        <option value="turkey">Turkey and provolone sandwich (820 cal)</option>
+        <option value="chef">Rotisserie chicken chef salad (840 cal)</option>
+        <option value="strips">Chicken strips (5), no sauce (1,120 cal)</option>
+        <option value="strips-sauce">Chicken strips (5) with sauce (1,640 cal)</option>
+      </select>
+    </label>
+    <label for="fn-dessert">Dessert or snack
+      <select id="fn-dessert">
+        <option value="none" selected>None</option>
+        <option value="churro">Churro (480 cal)</option>
+        <option value="vanilla">Vanilla ice cream (550 cal)</option>
+        <option value="swirl">Chocolate and vanilla swirl (560 cal)</option>
+        <option value="chocolate">Chocolate ice cream (570 cal)</option>
+        <option value="berry-sundae">Berry sundae, vanilla (650 cal)</option>
+        <option value="choc-sundae">Chocolate sundae, vanilla (690 cal)</option>
+        <option value="cookie">Double chocolate chunk cookie (750 cal)</option>
+        <option value="apple-sundae">Apple pie sundae (750 cal)</option>
+      </select>
+    </label>
+    <label for="fn-drink">Drink
+      <select id="fn-drink">
+        <option value="none">Water or no drink</option>
+        <option value="diet">Diet Coke, 20 oz (0 cal)</option>
+        <option value="zero">Coke Zero, 20 oz (0 cal)</option>
+        <option value="tea">Fuze raspberry tea, 20 oz (150 cal)</option>
+        <option value="lemonade">Minute Maid lemonade, 20 oz (240 cal)</option>
+        <option value="sprite">Sprite, 20 oz (250 cal)</option>
+        <option value="coke" selected>Coke, 20 oz (270 cal)</option>
+        <option value="straw-smoothie">Strawberry banana smoothie (320 cal)</option>
+        <option value="berry-smoothie">Mixed berry smoothie (340 cal)</option>
+        <option value="latte">Cold brew latte freeze (470 cal)</option>
+        <option value="caramel">Cold brew caramel latte freeze (520 cal)</option>
+        <option value="mocha">Cold brew mocha freeze (580 cal)</option>
+      </select>
+    </label>
+    <label for="fn-goal">Your calories for the day
+      <input type="number" id="fn-goal" min="1" step="50" value="2000" inputmode="numeric">
+    </label>
+  </div>
+  <p><button type="button" id="fn-calc" class="tool-button">Add up my tray</button></p>
+  <div class="tool-result" id="fn-result" aria-live="polite">
+    <p><strong>850 calories, 23 g protein, 1,695 mg sodium.</strong></p>
+    <p>Your order: Hot dog with bun (580) + Coke, 20 oz (270).</p>
+    <p>Calories: 850, 43% of your 2,000 for the day.</p>
+    <p>Protein: 23 g. Carbs: 115 g. Fat: 34.5 g.</p>
+    <p>Sodium: 1,695 mg, 74% of the 2,300 mg daily limit.</p>
+    <p>Saturated fat: 12.5 g, 63% of the 20 g daily limit. Added sugar: 80 g, 160% of the 50 g daily limit.</p>
+    <p>Easy cut: switch to Coke Zero, Diet Coke or water and save 270 calories.</p>
+    <p class="tool-note">Figures are from Costco's own food court sheet, stamped November 23, 2026. Drinks are a full cup with no ice, and refills count again. If the board at your warehouse shows a different number, go with the board. This is general information, not medical advice.</p>
+  </div>
+  <p class="tool-example">Example shown: the $1.50 combo with a full cup of regular Coke. Change the boxes above to match your tray.</p>
+</div>
+<script src="/tools.js" defer></script>

@@ -158,7 +158,7 @@ Most stations open at 6 a.m. and close at 10 p.m. on weekdays, 8:30 p.m. on Satu
 
 ## Sources
 - Costco, "Find a Warehouse": https://www.costco.com/w/-/locations (official warehouse locator — fuel prices on each warehouse's own page)
-- Costco, "Gasoline Question and Answer": https://www.costco.com/f/-/gasoline-qanda (official — membership rule, payment methods, Top Tier certification, octane; read in full for page #15)
+- Costco, "Gasoline Question and Answer": https://www.costco.com/f/-/gasoline-qanda (official — membership rule, payment methods, Top Tier certification, octane)
 - Citi, "Costco Anywhere Visa® Card by Citi": https://www.citi.com/credit-cards/costco-anywhere-visa-card (official — 5% on gas at Costco, 4% other eligible gas and EV charging, combined $7,000 per year then 1%, annual certificate after February statement)
 - Costco, "Costco Anywhere Visa® Cards By Citi": https://www.costco.com/f/-/credit-card (official — same cashback rates and certificate terms)
 - Warehouse Gas Prices, "How to Check Costco Gas Prices Before You Go (App & Web)": https://warehousegasprices.com/how-to-check-costco-gas-prices/ (Costco app steps, Costco.com steps, GasBuddy lag, why nearby Costcos differ, diesel and premium grades, 1-day vs 8–9-day fuel turnover; published Oct 27, 2026; read in full 29 Dec 2026)

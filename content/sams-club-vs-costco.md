@@ -145,7 +145,7 @@ Five named errors, so you can trust the rest of what you read:
 
 ## The Verdict, by Shopper
 
-**Single person, one household, light shopper:** **Sam's Club.** The $60 fee is $5 cheaper, the Walmart+ bundle can be worth $98 on its own, and Scan & Go plus curbside pickup matter more when you are shopping for one. Neither 2% reward pays at low spend, so the cheaper entry and the bundle win. The one exception: if you want Costco's fresh meat, produce and organic range, or a specific Kirkland product, pay the extra $5.
+**Single person, one household, light shopper:** **Sam's Club.** The $60 fee is $5 cheaper, and Scan & Go plus curbside pickup matter more when you are shopping for one. Neither 2% reward pays at low spend, so the cheaper entry wins. The $60 membership does not include Walmart+ — that comes only with Plus at $120, which makes sense if you would pay the $98 for Walmart+ anyway. The one exception: if you want Costco's fresh meat, produce and organic range, or a specific Kirkland product, pay the extra $5.
 
 **Family, $500+ a month at the club:** **Costco Executive — but only just.** At $6,000 a year of qualifying spend you earn $120, which covers the $65 Executive upgrade with $55 to spare; at $3,250 you break even. Above that, Costco's $1,250 cap beats Sam's $750 cap, and the travel stack and hearing-aid trial add value Sam's cannot match. If your family shops mostly packaged goods and you already use Walmart+, Sam's Plus is the better $120 — the bundle plus the cheaper groceries can outweigh the lower cap.
 
@@ -209,7 +209,7 @@ Yes. Sam's Club is Walmart's warehouse club — the first club opened in Midwest
 
 ### Which club is better for a single person?
 
-Sam's Club, usually. The $60 fee is the cheapest entry, the Walmart+ bundle can be worth $98 on its own, and Scan & Go plus curbside pickup matter more when you are shopping for one. Neither club's 2% reward pays at low spend, so the cheaper entry and the bundle win. The exception is if you want Costco's fresh meat, produce and organic range, or a specific Kirkland product — then pay the extra $5.
+Sam's Club, usually. The $60 fee is the cheapest entry, and Scan & Go plus curbside pickup matter more when you are shopping for one. Neither club's 2% reward pays at low spend, so the cheaper entry wins. Walmart+ is not part of the $60 membership; it comes only with Plus at $120. The exception is if you want Costco's fresh meat, produce and organic range, or a specific Kirkland product — then pay the extra $5.
 
 ### What are the downsides of Costco?
 
@@ -231,16 +231,16 @@ No Scan & Go and no curbside pickup — you wait in a checkout line and carry yo
 - samsclubtips.com, "Sam's Club Cafe Menu: Hot Dog, Pizza and Sundae Prices": https://samsclubtips.com/sams-club-cafe-menu/ (updated Dec 12, 2026; samsclub.com Dallas listing — hot dog combo $1.50, whole 16-inch pizza $8.98, sundaes $1.86)
 - clubfoodcourt.com, "Costco Food Court vs Sam's Club Café: Prices, Calories & Menus Compared (2026)": https://clubfoodcourt.com/costco-food-court-vs-sams-club-cafe/ (updated Dec 9, 2026; hot dog $1.50 both; whole pizza $9.95 vs $8.98; sundae $2.49 vs $1.86; Sam's figures reported May–Dec 2026, not board-checked)
 - trustmebro.reviews, "Sam's Club vs Costco: what Reddit says": https://www.trustmebro.reviews/vs/sam-s-club-c15e4d66-vs-costco-3be2a665 (Reddit aggregate — Sam's 69% positive, 15% mixed, 16% negative; Scan & Go praise; meat/produce quality gap; both-memberships pattern)
-- CostcoDesk, "Is a Costco Membership Worth It?": /costco-membership-benefits-worth-it/ (page #5 — Executive break-even $3,250, cap $1,250, gas earns no 2%)
-- CostcoDesk, "Is Costco Gas Cheaper?": /is-costco-gas-cheaper/ (page #17 — OPIS Apr 2026, ShelfTag Dec 2026, Top Tier, card stacking)
-- CostcoDesk, "Costco Gas Hours": /costco-gas-hours/ (page #15 — gas hours, warehouse hours)
-- CostcoDesk, "Costco Food Court Prices": /costco-food-court-prices/ (page #8 — $1.50 hot dog, $9.95 pizza, $2.49 sundae, membership required since April 2024)
-- CostcoDesk, "Costco Travel Deals": /costco-travel-deals/ (page #24 — the stack, the price-drop trap)
-- CostcoDesk, "Costco Hearing Aid Center": /costco-hearing-aid-center/ (page #19 — $1,599.99–$1,699.99, 180-day trial, Sam's $1,399/$1,699, 60-day trial, unlocked since May 2026)
+- Costco's Desk, "Is a Costco Membership Worth It?": /costco-membership-benefits-worth-it/ (Executive break-even $3,250, cap $1,250, gas earns no 2%)
+- Costco's Desk, "Is Costco Gas Cheaper?": /is-costco-gas-cheaper/ (OPIS Apr 2026, ShelfTag Dec 2026, Top Tier, card stacking)
+- Costco's Desk, "Costco Gas Hours": /costco-gas-hours/ (gas hours, warehouse hours)
+- Costco's Desk, "Costco Food Court Prices": /costco-food-court-prices/ ($1.50 hot dog, $9.95 pizza, $2.49 sundae, membership required since April 2024)
+- Costco's Desk, "Costco Travel Deals": /costco-travel-deals/ (the stack, the price-drop trap)
+- Costco's Desk, "Costco Hearing Aid Center": /costco-hearing-aid-center/ ($1,599.99–$1,699.99, 180-day trial, Sam's $1,399/$1,699, 60-day trial, unlocked since May 2026)
 - NationsBenefits, "NationsBenefits Selected by Sam's Club to Lead National Expansion of Modern Hearing Centers" (press release, 27 May 2026): https://nationsbenefits.com/press-releases/nationsbenefits-selected-by-sams-club-to-lead-national-expansion-of-modern-hearing-centers (official — NationsBenefits runs Sam's Club Hearing Aid Centers since May 2026, replacing Lucid Hearing; read 29 Dec 2026)
 - Sam's Club Hearing (NationsBenefits program site): https://samsclubhearing.nationsbenefits.com (official — 60-day money-back trial, return for a full refund; "powered by NationsBenefits"; read 29 Dec 2026)
 - HearingTracker, "Sam's Club Hearing Aids": https://www.hearingtracker.com/hearing-aids/sams-club-hearing-aids (updated Dec 2026 — five prescription brands, Bernafon, NuEar, Vista, Audio Service, Danavox, 12 models, $1,399 Basic / $1,699 Premium per pair; new prescription aids unlocked; read 29 Dec 2026)
 - Clark.com, "Sam's Club Hearing Aids": https://clark.com/health-health-care/sams-club-hearing-aids/ (updated 28 Dec 2026 — 12 prescription models across five brands; read 29 Dec 2026)
-- CostcoDesk, "Do You Need a Membership to Shop at Costco?": /do-you-need-a-membership-to-shop-at-costco/ (page #7 — non-member rules)
+- Costco's Desk, "Do You Need a Membership to Shop at Costco?": /do-you-need-a-membership-to-shop-at-costco/ (non-member rules)
 
 *Last verified: 29 December 2026. Prices are dated snapshots from the named sources — fees change, so check the club's own page before joining.*

@@ -76,7 +76,7 @@ The Digital Costco Shop Card is the most honest perk in the programme: a stated 
 - **You get it after you travel.** It arrives by email about 10 days after your vacation or cruise starts, and up to 30 days after a rental car.
 - **One card per room, only for completed travel.** Cancel the trip and there is no card.
 - **Where it works:** merchandise at any Costco warehouse in the US and Canada, or online at Costco.com.
-- **Where it can be spent on travel:** it can be applied toward Costco Travel *packages*, but not toward cruises, rental cars, room-only hotel bookings, Disneyland Resort packages, guided vacations or other specialty products. (This last point is a guide's reading of the terms, not a line verified against Costco Travel's own terms text in this pass.)
+- **Where it can be spent on travel:** it can be applied toward Costco Travel *packages*, but not toward cruises, rental cars, room-only hotel bookings, Disneyland Resort packages, guided vacations or other specialty products. (This last point is a guide's reading of the terms. We have not confirmed it in Costco Travel's own terms.)
 - **Lost card:** the only way to replace it is by presenting your original vacation or cruise invoice.
 
 ### How big is the card? Dated amounts by trip type
@@ -244,10 +244,10 @@ Search at costcotravel.com or call 1-866-921-7925 (Monday to Friday 5 a.m. to 7 
 - Serene Living Tips, "Affordable Mexico Vacations with Costco Travel: Packages, Prices, Tips": http://www.serenelivingtips.com/dsr/Discover%20Affordable%20Mexico%20Vacations%20with%20Costco%20Travel%20Deals (Dec 28, 2026 — UpgradedPoints June 2026, Live Aqua Cancun $269 Shop Card)
 - Is It Good Deal, "Is Costco Travel a Good Deal?": https://www.isitgooddeal.com/is-costco-travel-a-good-deal/ (last updated Mar 3, 2026 — Reddit sentiment summary; unsourced "10-30%" savings claim, see "What Other Guides Get Wrong")
 - Travel Stays Guide, "Costco Travel vs. The Rest: Unveiling the True Value in Vacation Deals": https://travelstaysguide.com/costco-travel-vs-otas-value-guide/ (35 days ago — round-number comparison table labelled "approximate", see "What Other Guides Get Wrong")
-- CostcoDesk, "Costco Membership Benefits — Is It Worth It?": /costco-membership-benefits-worth-it/ (page #5 — membership $65/$130, 2% break-even math, gas earns no 2%)
-- CostcoDesk, "Costco Executive Membership Perks": /costco-executive-membership-perks/ (page #6 — Executive travel extras)
-- CostcoDesk, "Do You Need a Membership to Shop at Costco?": /do-you-need-a-membership-to-shop-at-costco/ (page #7 — membership required)
-- CostcoDesk, "Costco Car Buying": /costco-car-buying/ (page #23 — same Travel & Auto cluster)
-- CostcoDesk, "Sam's Club vs Costco": /sams-club-vs-costco/ (page #25 — forward link, comparison page)
+- Costco's Desk, "Costco Membership Benefits — Is It Worth It?": /costco-membership-benefits-worth-it/ (membership $65/$130, 2% break-even math, gas earns no 2%)
+- Costco's Desk, "Costco Executive Membership Perks": /costco-executive-membership-perks/ (Executive travel extras)
+- Costco's Desk, "Do You Need a Membership to Shop at Costco?": /do-you-need-a-membership-to-shop-at-costco/ (membership required)
+- Costco's Desk, "Costco Car Buying": /costco-car-buying/ (same Travel & Auto cluster)
+- Costco's Desk, "Sam's Club vs Costco": /sams-club-vs-costco/ (comparison page)
 
 *Last verified: 29 December 2026. Prices and deals move constantly — the dated figures on this page are snapshots from the named sources, not quotes. Check costcotravel.com before booking.*
