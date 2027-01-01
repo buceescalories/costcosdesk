@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{site_name}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+{{robots_meta}}
+{{og_image}}
+<link rel="stylesheet" href="/style.css">
+{{schema}}
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="/">{{site_name}}</a>
+    <p class="site-tagline">Plain answers about Costco — policies, prices, hours, and services, verified against official sources.</p>
+  </div>
+</header>
+<main class="container">
+  <article>
+{{content}}
+  </article>
+  <p class="last-verified">Last verified: {{last_verified}}</p>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>{{site_name}} is an independent guide. It is not affiliated with, endorsed by, or sponsored by Costco Wholesale Corporation. Costco is a registered trademark of Costco Wholesale Corporation.</p>
+    <p><a href="/">Home</a> &middot; <a href="/about-us/">About Us</a> &middot; <a href="/contact-us/">Contact Us</a> &middot; <a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms-of-service/">Terms of Service</a> &middot; <a href="/disclaimer/">Disclaimer</a> &middot; <a href="/cookie-policy/">Cookie Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>
