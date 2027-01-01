@@ -641,7 +641,7 @@ function executivePerksCalc(perks) {
 }
 
 if (typeof document !== "undefined") {
-  document.addEventListener("DOMContentLoaded", function () {
+  var startTools = function () {
 
     // --- Tool 1: Price Adjustment Calculator ---
     var paDate = document.getElementById("pa-date");
@@ -1709,7 +1709,12 @@ if (typeof document !== "undefined") {
       if (pocDate) pocDate.value = pocNow.getFullYear() + "-" + ("0" + (pocNow.getMonth() + 1)).slice(-2) + "-" + ("0" + pocNow.getDate()).slice(-2);
       renderPoc();
     }
-  });
+  };
+  // The build loads this file after the first paint, when the page is already
+  // parsed, so that event may be over. The wait of 0 lets the rest of this
+  // file, with the tools' data, run first.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startTools);
+  else setTimeout(startTools, 0);
 
   function escapeHtml(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
