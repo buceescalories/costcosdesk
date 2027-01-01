@@ -33,7 +33,7 @@ Most pages carry a small tool built for that exact question — a gas-hours chec
 
 ## About the pictures
 
-Most pictures at the top of our guides are made for this site to show the topic. They are not photos of a real Costco, so do not rely on a price, receipt or sign shown in one. The facts are in the text, with their sources.
+Most pictures at the top of our guides are made for this site to show the topic. They are not photos of a real Costco. A real photo has the photographer's name under it. Either way, do not rely on a price, receipt or sign shown in one. The facts are in the text, with their sources.
 
 ## What we do not do
 

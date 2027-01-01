@@ -112,7 +112,7 @@ def inline(text):
     text = html_lib.escape(text, quote=False)
     # Images: ![alt](src)
     text = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)',
-                  r'<img src="\2" alt="\1" loading="lazy">', text)
+                  r'<img src="\2" alt="\1" width="1600" height="900" loading="lazy">', text)
     # Links: [text](url)
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
                   lambda m: link(m.group(2), m.group(1)), text)
@@ -578,10 +578,17 @@ def build_page(path, template, topics, tokens):
         small = image.replace(".webp", "-800.webp")
         share = SITE_URL + image.replace("/images/", "/images/share/").replace(".webp", ".jpg")
         alt = html_lib.escape(image_alt, quote=True)
+        # Licensed photos carry their photographer: "name|photo page|license|license page"
+        credit = ""
+        if meta.get("image_credit"):
+            who, page_url, lic, lic_url = meta["image_credit"].split("|")
+            credit = ('<figcaption>Photo: <a href="' + page_url + '" rel="nofollow noopener">'
+                      + html_lib.escape(who) + '</a>, <a href="' + lic_url + '" rel="nofollow noopener">'
+                      + lic + "</a>. Cropped, with a title added.</figcaption>")
         image_html = (
             '<figure class="guide-image"><img src="' + image + '" srcset="' + small + " 800w, "
             + image + ' 1600w" sizes="(min-width: 778px) 730px, 100vw" alt="' + alt
-            + '" width="1600" height="900" fetchpriority="high"></figure>\n'
+            + '" width="1600" height="900" fetchpriority="high">' + credit + "</figure>\n"
         )
         # Link previews do not all read WebP, so they get a JPG copy. The page
         # schema names the same picture as the main image for search engines.
@@ -704,8 +711,10 @@ def write_sitemap(pages):
         lines.append("    <loc>" + p["canonical"] + "</loc>")
         lines.append("    <lastmod>" + lastmod + "</lastmod>")
         if p.get("image"):
-            lines.append("    <image:image><image:loc>" + SITE_URL + p["image"]
-                         + "</image:loc></image:image>")
+            chart = p["image"].replace(".webp", "-chart.webp")
+            for src in [p["image"]] + ([chart] if os.path.exists(chart[1:]) else []):
+                lines.append("    <image:image><image:loc>" + SITE_URL + src
+                             + "</image:loc></image:image>")
         lines.append("  </url>")
     lines.append("</urlset>")
     with open(os.path.join(OUT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:

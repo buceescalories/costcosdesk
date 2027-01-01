@@ -6,7 +6,8 @@ date: 2027-01-01
 last_verified: 2027-01-01
 schema: costco-return-policy.schema.json
 image: /assets/images/costco-return-policy.webp
-image_alt: "Chart of Costco return limits: most items have no stated deadline, electronics and major appliances have 90 days from delivery, and gold, gift cards, Shop Cards and tickets cannot be returned"
+image_alt: "Costco return policy: a Costco warehouse entrance in the evening with rows of shopping carts outside"
+image_credit: "Tony Webster, 2017|https://commons.wikimedia.org/wiki/File:Costco_Wholesale_Store_(34635636926).jpg|CC BY-SA 2.0|https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 # Costco Return Policy: What You Can Return, and How Long You Have
@@ -33,6 +34,8 @@ Every rule on this page comes from Costco's own policy and help pages, read on J
 | Hearing aids | Ask the center | The Hearing Aid Center |
 | Tires and batteries | May have their own limited warranty | The Tire Center for tires |
 | Gold, Shop Cards, gift cards, tickets | No returns | Not accepted |
+
+![Chart of Costco return limits: most items have no stated deadline, electronics and major appliances have 90 days from delivery, and gold, gift cards, Shop Cards and tickets cannot be returned](/assets/images/costco-return-policy-chart.webp)
 
 "None stated" means Costco's policy gives no number of days. It is a satisfaction guarantee, not a promise that any item of any age will be taken back. Costco adds that limitations apply, and the returns counter makes the call.
 
