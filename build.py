@@ -19,6 +19,7 @@ import os
 import re
 import shutil
 import sys
+import hashlib
 import html as html_lib
 from datetime import date, timedelta
 
@@ -696,6 +697,10 @@ def speed_up(page_html):
     scripts = list(dict.fromkeys(SCRIPT_RE.findall(page_html)))
     if not scripts:
         return page_html
+    # A version in the address, so a new page never runs with an old cached script.
+    for i, src in enumerate(scripts):
+        with open(os.path.join(TEMPLATE_DIR, src[1:]), "rb") as f:
+            scripts[i] = src + "?v=" + hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()[:8]
     loader = (
         "<script>requestAnimationFrame(function(){setTimeout(function(){"
         + json.dumps(scripts) + ".forEach(function(u){var s=document.createElement(\"script\");"
