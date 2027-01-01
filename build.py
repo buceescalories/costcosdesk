@@ -454,8 +454,8 @@ def homepage_tokens(guides):
     cards = "\n".join(
         '<li class="deal"><p class="deal-type">' + esc(d["type"]) + "</p><p class=\"deal-price\"><strong>"
         + esc(d["big"]) + "</strong>" + (" " + esc(d["small"]) if d["small"] else "") + "</p><h3>"
-        + esc(d["name"]) + "</h3><p>" + esc(d["detail"]) + '</p><p class="deal-where">' + esc(d["where"])
-        + (". Item " + esc(d["item"]) if d["item"] else "") + "</p></li>" for d in deals["items"])
+        + esc(d["name"]) + "</h3><p>" + esc(d["detail"]) + '</p><p class="deal-where"><span>' + esc(d["where"])
+        + "</span>" + (" <span>Item " + esc(d["item"]) + "</span>" if d["item"] else "") + "</p></li>" for d in deals["items"])
     recent = sorted(guides, key=lambda g: g["checked"], reverse=True)[:4]
     return {
         **store_hours_tokens(),
