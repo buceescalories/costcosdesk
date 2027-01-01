@@ -655,7 +655,7 @@ def build_page(path, template, topics, tokens):
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write(page_html)
+        f.write(speed_up(page_html))
 
     return {
         "slug": slug,
@@ -667,6 +667,41 @@ def build_page(path, template, topics, tokens):
         "noindex": noindex,
         "image": image,
     }
+
+
+# ---------------------------------------------------------------------------
+# Speed: nothing on a page waits for a second file before it can be drawn
+# ---------------------------------------------------------------------------
+SCRIPT_RE = re.compile(r'<script src="(/(?:tools|live)\.js)" defer></script>\n?')
+
+
+def page_css():
+    """templates/style.css without comments and spare spaces."""
+    with open(os.path.join(TEMPLATE_DIR, "style.css"), encoding="utf-8") as f:
+        css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    return re.sub(r" ?([{};,]) ?", r"\1", css).strip()
+
+
+def speed_up(page_html):
+    """Put the CSS in the page, and load the tool scripts after the first paint.
+
+    The tools show a worked example in plain HTML, so nothing is missing
+    while their script loads.
+    """
+    sheet = '<link rel="stylesheet" href="/style.css">'
+    if page_html.count(sheet) != 1:
+        sys.exit("speed_up: the stylesheet link was not found once")
+    page_html = page_html.replace(sheet, "<style>" + page_css() + "</style>")
+    scripts = list(dict.fromkeys(SCRIPT_RE.findall(page_html)))
+    if not scripts:
+        return page_html
+    loader = (
+        "<script>requestAnimationFrame(function(){setTimeout(function(){"
+        + json.dumps(scripts) + ".forEach(function(u){var s=document.createElement(\"script\");"
+        "s.src=u;s.async=false;document.body.appendChild(s)})},0)})</script>\n")
+    page_html = SCRIPT_RE.sub("", page_html)
+    return page_html.replace("</body>", loader + "</body>")
 
 
 # ---------------------------------------------------------------------------
@@ -696,7 +731,7 @@ def write_404(template, tokens):
     if "{{" in page_html:
         sys.exit("404 page: a template token was not filled in")
     with open(os.path.join(OUT_DIR, "404.html"), "w", encoding="utf-8") as f:
-        f.write(page_html)
+        f.write(speed_up(page_html))
 
 
 # ---------------------------------------------------------------------------
