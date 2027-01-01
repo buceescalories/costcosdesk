@@ -1,0 +1,13 @@
+<!-- updates-status -->
+<p>We collect sign-ups for Costco updates: price changes, holiday hours and new guides. The list is new, so the first email may take a while.</p>
+<p>To sign up, use the form at the bottom of this page.</p>
+<h2>Take your address off the list</h2>
+<p>Enter the address you signed up with. We delete it right away.</p>
+<form class="updates-remove" action="/api/updates" method="post">
+  <input type="hidden" name="action" value="remove">
+  <label for="remove-email">Your email</label>
+  <div class="updates-row">
+    <input id="remove-email" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+    <button type="submit">Remove me</button>
+  </div>
+</form>
