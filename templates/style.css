@@ -55,8 +55,8 @@ h3 { font-size: 1.1875rem; margin: 1.75rem 0 0.5rem; }
 .site-header { background: var(--brand); position: sticky; top: 0; z-index: 50; }
 .site-header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
 
-.site-name { display: inline-flex; align-items: center; gap: 0.5rem; color: #ffffff; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
-.site-name svg { width: 34px; height: 34px; flex: none; }
+.site-name { display: inline-flex; align-items: center; gap: 0.625rem; color: #ffffff; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.site-name svg { width: 42px; height: 42px; flex: none; }
 
 .nav-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: #ffffff; cursor: pointer; }
 .nav-toggle svg { width: 26px; height: 26px; }
