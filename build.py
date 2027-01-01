@@ -455,6 +455,7 @@ def homepage_tokens(guides):
         + (". Item " + esc(d["item"]) if d["item"] else "") + "</p></li>" for d in deals["items"])
     recent = sorted(guides, key=lambda g: g["checked"], reverse=True)[:4]
     return {
+        **store_hours_tokens(),
         "{{deals_from}}": deals["valid_from"], "{{deals_to}}": deals["valid_to"],
         "{{deals_checked}}": long_date(deals["checked"]), "{{deals_source}}": esc(deals["source"]),
         "{{deals_until}}": "Through " + month_day(deals["valid_to"]),

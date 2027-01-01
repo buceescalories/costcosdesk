@@ -7,10 +7,19 @@ var LIVE_DAY = 86400000;
 
 // Hours for one day in minutes after midnight. null = closed all day,
 // "unpublished" = a short day whose hours Costco has not published.
-function liveHours(kind, ms) {
+// store: one warehouse's own week from warehouse-hours.json, or nothing for
+// the usual U.S. hours. "none" = the warehouse does not have that service.
+function liveHours(kind, ms, store) {
   var c = classifyHolidayDate(ms);
   var dow = holidayDateParts(ms).dow;
+  if (store && !store[kind === "warehouse" ? "gold" : kind]) return "none";
   if (c.kind === "closed") return null;
+  if (store && c.kind !== "short") {
+    var own = store[kind === "warehouse" ? "gold" : kind][dow];
+    if (!own) return null;
+    var early = kind === "warehouse" && store.exec && store.exec[dow];
+    return { open: own[0], close: own[1], executive: early && early[0] < own[0] ? early[0] : undefined };
+  }
   if (kind === "pharmacy") {
     if (dow === 0) return null;
     if (c.kind === "short") return "unpublished";
@@ -33,9 +42,9 @@ function liveWait(min) {
   return (h ? h + " h" + (m ? " " : "") : "") + (m || !h ? m + " min" : "");
 }
 
-function liveNextOpen(kind, ms) {
+function liveNextOpen(kind, ms, store) {
   for (var i = 1; i < 9; i++) {
-    var h = liveHours(kind, ms + i * LIVE_DAY);
+    var h = liveHours(kind, ms + i * LIVE_DAY, store);
     if (!h) continue;
     var day = i === 1 ? "tomorrow" : HOLIDAY_WEEKDAYS[holidayDateParts(ms + i * LIVE_DAY).dow];
     return h === "unpublished" ? "Opens " + day + " on short hours" : "Opens " + day + " at " + liveClock(h.open);
@@ -45,11 +54,12 @@ function liveNextOpen(kind, ms) {
 
 // kind: "warehouse", "gas" or "pharmacy". ms: the local date as UTC midnight.
 // min: minutes after local midnight. state: open, soon, some, closed, check.
-function liveStatus(kind, ms, min) {
+function liveStatus(kind, ms, min, store) {
   var c = classifyHolidayDate(ms);
-  var h = liveHours(kind, ms);
+  var h = liveHours(kind, ms, store);
+  if (h === "none") return { state: "none", label: kind === "gas" ? "No gas station" : "No pharmacy", detail: "" };
   if (h === null) {
-    return { state: "closed", label: "Closed today", detail: (c.kind === "closed" ? c.name + ". " : "") + liveNextOpen(kind, ms) };
+    return { state: "closed", label: "Closed today", detail: (c.kind === "closed" ? c.name + ". " : "") + liveNextOpen(kind, ms, store) };
   }
   if (h === "unpublished") return { state: "check", label: "Short day", detail: c.name + ". Check your warehouse page" };
   if (min < h.open) {
@@ -61,11 +71,25 @@ function liveStatus(kind, ms, min) {
   if (min < h.close) {
     var left = h.close - min;
     return left <= 60
-      ? { state: "soon", label: "Closing soon", detail: "Closes in " + liveWait(left) }
-      : { state: "open", label: "Open now", detail: "Closes at " + liveClock(h.close) + ", in " + liveWait(left) };
+      ? { state: "soon", label: "Closing soon", detail: (h.late ? "Most close in " : "Closes in ") + liveWait(left) + (h.late ? ", some at " + liveClock(h.late) : "") }
+      : { state: "open", label: "Open now", detail: h.late ? "Most close at " + liveClock(h.close) + ", some at " + liveClock(h.late) : "Closes at " + liveClock(h.close) + ", in " + liveWait(left) };
   }
   if (h.late && min < h.late) return { state: "some", label: "Some open", detail: "Many closed at " + liveClock(h.close) + ". Others stay open to " + liveClock(h.late) };
-  return { state: "closed", label: "Closed now", detail: liveNextOpen(kind, ms) };
+  return { state: "closed", label: "Closed now", detail: liveNextOpen(kind, ms, store) };
+}
+
+// Parts of the 4 AM to 11 PM day bar, as [left, width] in percent.
+function liveBar(kind, ms, min, store) {
+  var h = liveHours(kind, ms, store);
+  var at = function (m) { return Math.max(0, Math.min(100, (m - 240) / 11.4)); };
+  var part = function (from, to) { return [at(from), at(to) - at(from)]; };
+  var known = h && typeof h === "object";
+  return {
+    exec: known && h.executive ? part(h.executive, h.open) : null,
+    open: known ? part(h.open, h.close) : null,
+    late: known && h.late ? part(h.close, h.late) : null,
+    now: min >= 240 && min <= 1380 ? [at(min), null] : null
+  };
 }
 
 // The next day every warehouse is closed, today not counted.
@@ -110,10 +134,10 @@ function liveZone(own, zones, now) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { liveStatus: liveStatus, liveNextClosure: liveNextClosure, liveDeals: liveDeals, liveMembership: liveMembership, liveNow: liveNow, liveZone: liveZone };
+  module.exports = { liveStatus: liveStatus, liveHours: liveHours, liveBar: liveBar, liveNextClosure: liveNextClosure, liveDeals: liveDeals, liveMembership: liveMembership, liveNow: liveNow, liveZone: liveZone };
 }
 
-if (typeof document !== "undefined" && document.getElementById("live-zone")) (function () {
+if (typeof document !== "undefined" && document.getElementById("live-state")) (function () {
   var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
   var set = function (name, text) {
     all('[data-live="' + name + '"]').forEach(function (el) { if (el.textContent !== text) el.textContent = text; });
@@ -141,19 +165,38 @@ if (typeof document !== "undefined" && document.getElementById("live-zone")) (fu
   });
 
   // Open or closed now.
-  var select = document.getElementById("live-zone");
-  var zones = Array.prototype.map.call(select.options, function (o) { return o.value; });
-  select.value = liveZone(Intl.DateTimeFormat().resolvedOptions().timeZone, zones, new Date());
+  var ZONES = ["America/New_York", "America/Chicago", "America/Denver", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu"];
+  var usualZone = liveZone(Intl.DateTimeFormat().resolvedOptions().timeZone, ZONES, new Date());
+  var stateSelect = document.getElementById("live-state");
+  var storeSelect = document.getElementById("live-store");
+  var link = document.getElementById("live-link");
+  var data = null, store = null;
+  function remember(value) { try { value ? localStorage.setItem("warehouse", value) : localStorage.removeItem("warehouse"); } catch (e) {} }
+  function recall() { try { return localStorage.getItem("warehouse") || ""; } catch (e) { return ""; } }
   var deals = document.getElementById("deals");
   function draw() {
-    var now = liveNow(select.value, new Date());
+    var clock = new Date();
+    var zone = store ? store.zone : usualZone;
+    var now = liveNow(zone, clock);
     ["warehouse", "gas", "pharmacy"].forEach(function (kind) {
-      var s = liveStatus(kind, now.ms, now.min);
+      var s = liveStatus(kind, now.ms, now.min, store);
       set(kind + "-label", s.label);
       set(kind + "-detail", s.detail);
       all('[data-state="' + kind + '"]').forEach(function (el) { el.setAttribute("data-is", s.state); });
+      var bar = liveBar(kind, now.ms, now.min, store);
+      all('[data-day="' + kind + '"]').forEach(function (day) {
+        day.classList.toggle("day-none", !bar.open);
+        Object.keys(bar).forEach(function (name) {
+          var el = day.querySelector(".day-" + name);
+          if (!el) return;
+          el.style.display = bar[name] ? "block" : "none";
+          if (bar[name]) { el.style.left = bar[name][0] + "%"; if (bar[name][1] !== null) el.style.width = bar[name][1] + "%"; }
+        });
+      });
     });
-    set("time", HOLIDAY_WEEKDAYS[holidayDateParts(now.ms).dow] + ", " + shortDate(now.ms) + ", " + formatMinutes(now.min));
+    set("time", HOLIDAY_WEEKDAYS[holidayDateParts(now.ms).dow] + ", " + shortDate(now.ms) + ", " + formatMinutes(now.min) + " "
+      + clock.toLocaleTimeString("en-US", { timeZone: zone, timeZoneName: "short" }).split(" ").pop());
+    set("store", store ? store.name : "Warehouses");
     var next = liveNextClosure(now.ms);
     set("closure", next.name + ", " + shortDate(next.ms) + " (in " + days(next.days) + ")");
     var d = liveDeals(deals.dataset.from, deals.dataset.to, now.ms);
@@ -165,32 +208,75 @@ if (typeof document !== "undefined" && document.getElementById("live-zone")) (fu
       : d.state === "upcoming" ? "Starts " + shortDate(parseHolidayDate(deals.dataset.from))
       : d.left === 0 ? "Last day today" : days(d.left) + " left, ends " + end);
   }
-  select.addEventListener("change", draw);
+  // Pick a warehouse: its own hours, and its own clock.
+  function choose(page) {
+    var rows = data && data.states[stateSelect.value] || [];
+    var row = rows.filter(function (r) { return r[1] === page; })[0];
+    store = row ? storeFromData(data, row) : null;
+    storeSelect.value = row ? page : "";
+    remember(row ? stateSelect.value + "|" + page : "");
+    set("note", store ? "This warehouse\u2019s own hours, read from Costco.com on " + holidayLongDate(parseHolidayDate(data.checked)).replace(/^\w+, /, "") + ". Costco can change them." : "Usual U.S. hours, in your time zone. Pick your warehouse for its own.");
+    link.href = store ? "https://www.costco.com/w/-/" + store.page : "/costco-hours/";
+    link.textContent = store ? "Its page on Costco.com" : "All store hours and exceptions";
+    if (store) link.rel = "nofollow noopener"; else link.removeAttribute("rel");
+    draw();
+  }
+  function fillStores(page) {
+    var state = stateSelect.value;
+    storeSelect.disabled = true;
+    storeSelect.textContent = "";
+    storeSelect.add(new Option(state ? "Loading\u2026" : "Pick a state first", ""));
+    if (!state) { choose(""); return; }
+    (data ? Promise.resolve(data) : fetch("/warehouse-hours.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })).then(function (d) {
+      data = d;
+      if (stateSelect.value !== state) return;
+      storeSelect.textContent = "";
+      storeSelect.add(new Option("Choose a warehouse", ""));
+      (d.states[state] || []).forEach(function (r) { storeSelect.add(new Option(r[0], r[1])); });
+      storeSelect.disabled = false;
+      choose(page || "");
+    }).catch(function () {
+      choose("");
+      storeSelect.options[0].textContent = "Did not load";
+      set("note", "The warehouse list did not load. Pick the state again. These are the usual U.S. hours.");
+    });
+  }
+  stateSelect.addEventListener("change", function () { fillStores(""); });
+  storeSelect.addEventListener("change", function () { choose(storeSelect.value); });
   draw();
+  var saved = recall().split("|");
+  stateSelect.value = saved[0];
+  if (stateSelect.value) fillStores(saved[1]); else stateSelect.value = "";
   copyList();
   ticker.classList.add("ready");
   setInterval(draw, 15000);
+  // Phones pause timers in the background, so refresh when the page is back.
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) draw(); });
 
   // Recalls: replace the built-in list with the latest one.
-  fetch("/api/recalls").then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
-    if (!data || !data.recalls.length) return;
-    var ul = document.getElementById("recall-list");
-    ul.textContent = "";
-    data.recalls.slice(0, 3).forEach(function (r) {
-      var li = document.createElement("li"), time = document.createElement("time"), a = document.createElement("a");
-      time.dateTime = r.date;
-      time.textContent = shortDate(parseHolidayDate(r.date));
-      a.href = r.url;
-      a.rel = "nofollow noopener";
-      a.textContent = r.title;
-      li.appendChild(time);
-      li.appendChild(a);
-      ul.appendChild(li);
-    });
-    set("recall", data.recalls[0].title);
-    set("recall-checked", "Updated " + shortDate(Date.parse(data.checked)));
-    copyList();
-  }).catch(function () {});
+  function loadRecalls() {
+    fetch("/api/recalls").then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (!data || !data.recalls.length) return;
+      var ul = document.getElementById("recall-list");
+      ul.textContent = "";
+      data.recalls.slice(0, 3).forEach(function (r) {
+        var li = document.createElement("li"), time = document.createElement("time"), a = document.createElement("a");
+        time.dateTime = r.date;
+        time.textContent = shortDate(parseHolidayDate(r.date));
+        a.href = r.url;
+        a.rel = "nofollow noopener";
+        a.textContent = r.title;
+        li.appendChild(time);
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      set("recall", data.recalls[0].title);
+      set("recall-checked", "Updated " + shortDate(Date.parse(data.checked)));
+      copyList();
+    }).catch(function () {});
+  }
+  loadRecalls();
+  setInterval(loadRecalls, 3600000);
 
   // Gold Star or Executive.
   var range = document.getElementById("spend");

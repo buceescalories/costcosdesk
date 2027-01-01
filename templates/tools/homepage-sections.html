@@ -6,7 +6,7 @@ recalls current in the browser. -->
   <strong class="ticker-tag">Live</strong>
   <div class="ticker-window"><div class="ticker-track">
     <ul>
-      <li data-state="warehouse"><a href="/costco-hours/"><b>Warehouses: <span data-live="warehouse-label">hours today</span></b> <span data-live="warehouse-detail">10 AM to 8:30 PM on weekdays</span></a></li>
+      <li data-state="warehouse"><a href="/costco-hours/"><b><span data-live="store">Warehouses</span>: <span data-live="warehouse-label">hours today</span></b> <span data-live="warehouse-detail">10 AM to 8:30 PM on weekdays</span></a></li>
       <li data-state="gas"><a href="/costco-gas-hours/"><b>Gas: <span data-live="gas-label">hours today</span></b> <span data-live="gas-detail">6 AM to 10 PM on weekdays</span></a></li>
       <li class="ticker-deals"><a href="#deals"><b>New savings:</b> <span data-live="deals">{{deals_until}}</span></a></li>
       <li data-state="pharmacy"><a href="/costco-pharmacy-hours/"><b>Pharmacy: <span data-live="pharmacy-label">hours today</span></b> <span data-live="pharmacy-detail">from 9 AM, closed Sunday</span></a></li>
@@ -36,25 +36,32 @@ recalls current in the browser. -->
       </div>
     </div>
     <div class="now">
-      <h2>Is Costco open right now?</h2>
-      <p class="now-time" data-live="time">Usual U.S. hours</p>
+      <div class="now-main" data-state="warehouse">
+        <div class="now-top"><h2>Is Costco open right now?</h2><p data-live="time">Usual U.S. hours</p></div>
+        <p class="now-answer" data-live="warehouse-label">Mon to Fri</p>
+        <p class="now-detail" data-live="warehouse-detail">10 AM to 8:30 PM</p>
+        <div class="day" data-day="warehouse" aria-hidden="true"><i class="day-exec"></i><i class="day-open"></i><i class="day-now"></i></div>
+        <div class="day-scale" aria-hidden="true"><span>6 AM</span><span>Noon</span><span>6 PM</span></div>
+      </div>
       <ul>
-        <li data-state="warehouse"><span>Warehouse</span><b data-live="warehouse-label">Mon to Fri</b><small data-live="warehouse-detail">10 AM to 8:30 PM</small></li>
-        <li data-state="gas"><span>Gas</span><b data-live="gas-label">Mon to Fri</b><small data-live="gas-detail">6 AM to 10 PM</small></li>
-        <li data-state="pharmacy"><span>Pharmacy</span><b data-live="pharmacy-label">Mon to Fri</b><small data-live="pharmacy-detail">9 AM to 7 PM, some to 8:30 PM</small></li>
+        <li data-state="gas"><a href="/costco-gas-hours/">Gas station</a><b data-live="gas-label">Mon to Fri</b>
+          <div class="day" data-day="gas" aria-hidden="true"><i class="day-open"></i><i class="day-now"></i></div>
+          <small data-live="gas-detail">6 AM to 10 PM</small></li>
+        <li data-state="pharmacy"><a href="/costco-pharmacy-hours/">Pharmacy</a><b data-live="pharmacy-label">Mon to Fri</b>
+          <div class="day" data-day="pharmacy" aria-hidden="true"><i class="day-open"></i><i class="day-late"></i><i class="day-now"></i></div>
+          <small data-live="pharmacy-detail">9 AM to 7 PM, some to 8:30 PM</small></li>
       </ul>
-      <label for="live-zone">Time zone
-        <select id="live-zone">
-          <option value="America/New_York">Eastern</option>
-          <option value="America/Chicago">Central</option>
-          <option value="America/Denver">Mountain</option>
-          <option value="America/Phoenix">Arizona</option>
-          <option value="America/Los_Angeles">Pacific</option>
-          <option value="America/Anchorage">Alaska</option>
-          <option value="Pacific/Honolulu">Hawaii</option>
-        </select>
-      </label>
-      <p class="now-note">Usual U.S. hours. Yours can differ, so check your warehouse page before a special trip.</p>
+      <div class="now-foot">
+        <div class="now-pick">
+          <label for="live-state">Your state
+            <select id="live-state"><option value="">Usual U.S. hours</option>
+        {{sh_states}}</select></label>
+          <label for="live-store">Your warehouse
+            <select id="live-store" disabled><option value="">Pick a state first</option></select></label>
+        </div>
+        <p class="now-note" data-live="note">Usual U.S. hours, in your time zone. Pick your warehouse for its own.</p>
+        <a class="go" id="live-link" href="/costco-hours/">All store hours and exceptions</a>
+      </div>
     </div>
   </div>
 </section>
@@ -147,25 +154,42 @@ recalls current in the browser. -->
   </div>
 </section>
 
-<section class="watch">
-  <div class="wrap watch-grid">
-    <div id="recalls">
-      <h2 class="kicker">Recalls at Costco</h2>
-      <ul id="recall-list">
+<section class="price-tags" id="price-tags">
+  <div class="wrap">
+    <h2 class="section-title">Read the price tag</h2>
+    <p class="section-sub">The last two digits can tell you if a price is a markdown.</p>
+    <ul class="tag-list">
+      <li>
+        <div class="tag" aria-hidden="true"><span class="tag-name">Example item</span><span class="tag-price"><sup>$</sup>18<mark>.99</mark></span></div>
+        <h3>Ends in .99</h3><p><strong>Regular price.</strong> No markdown yet.</p>
+      </li>
+      <li>
+        <div class="tag" aria-hidden="true"><span class="tag-name">Example item</span><span class="tag-price"><sup>$</sup>12<mark>.97</mark></span></div>
+        <h3>Ends in .97</h3><p><strong>Marked down to clear.</strong> It may not come back once it sells out.</p>
+      </li>
+      <li>
+        <div class="tag" aria-hidden="true"><span class="tag-name">Example item</span><span class="tag-price"><sup>$</sup>9<mark>.88</mark></span></div>
+        <h3>Ends in .00 or .88</h3><p><strong>Manager&rsquo;s special.</strong> Often the last few in that warehouse.</p>
+      </li>
+      <li>
+        <div class="tag" aria-hidden="true"><span class="tag-star">*</span><span class="tag-name">Example item</span><span class="tag-price"><sup>$</sup>18<mark>.99</mark></span></div>
+        <h3>A star in the corner</h3><p><strong>May not be restocked.</strong> If it is a favorite, buy it now.</p>
+      </li>
+    </ul>
+    <div class="tags-foot">
+      <p>Shoppers report this code. Costco does not publish it, so treat it as a hint.</p>
+      <p>Price dropped after you bought it? <a href="/costco-price-adjustment/">Ask for the difference within 30 days</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="watch" id="recalls">
+  <div class="wrap">
+    <h2 class="section-title">Recalls at Costco</h2>
+    <p class="section-sub">Household products only, from the U.S. Consumer Product Safety Commission. <span data-live="recall-checked">{{recalls_checked}}</span>.</p>
+    <ul id="recall-list">
 {{recall_list}}
-      </ul>
-      <p class="watch-note">Household products only, from the U.S. Consumer Product Safety Commission. <span data-live="recall-checked">{{recalls_checked}}</span>.</p>
-    </div>
-    <div>
-      <h2 class="kicker">Read the price tag</h2>
-      <dl class="tags">
-        <div><dt>.99</dt><dd>Regular price.</dd></div>
-        <div><dt>.97</dt><dd>Marked down to clear.</dd></div>
-        <div><dt>.00 or .88</dt><dd>Manager&rsquo;s special, often the last few.</dd></div>
-        <div><dt>*</dt><dd>A star on the tag: it may not be restocked.</dd></div>
-      </dl>
-      <p class="watch-note">Shoppers report this code. Costco does not publish it, so treat it as a hint.</p>
-    </div>
+    </ul>
   </div>
 </section>
 
