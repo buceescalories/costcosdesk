@@ -1,0 +1,57 @@
+name: Daily publish
+
+# Publishes exactly ONE page per day from drafts/ to content/,
+# rebuilds the site, and pushes. Stops quietly when drafts/ is empty.
+
+on:
+  schedule:
+    # Daily at ~05:00 UTC (midnight US Eastern / 10:00 PKT)
+    - cron: "0 5 * * *"
+  workflow_dispatch:  # manual run from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish next draft (one page)
+        id: publish
+        run: |
+          set -e
+          # Oldest draft first (alphabetical = queue order; name files 01-, 02-, ... or by slug).
+          # Skip drafts/README.md (it is not a page) and move the page's
+          # .schema.json with it, so the published page keeps its FAQ schema.
+          NEXT=$(ls drafts/*.md 2>/dev/null | grep -v 'drafts/README.md' | sort | head -n 1 || true)
+          if [ -z "$NEXT" ]; then
+            echo "No drafts left — nothing to publish today."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Publishing: $NEXT"
+          mv "$NEXT" content/
+          SCHEMA="${NEXT%.md}.schema.json"
+          if [ -f "$SCHEMA" ]; then
+            mv "$SCHEMA" content/
+          fi
+          python3 build.py
+          echo "published=true" >> "$GITHUB_OUTPUT"
+          echo "file=$(basename "$NEXT")" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.publish.outputs.published == 'true'
+        run: |
+          git config user.name "costcosdesk-bot"
+          git config user.email "bot@costcosdesk.com"
+          git add -A
+          git commit -m "Publish: ${{ steps.publish.outputs.file }}"
+          git push
