@@ -1,89 +1,196 @@
-<!-- Homepage sections. The guide lists, the guide count and the search index
-are filled in by build.py on every build, so nothing here is edited when a
-guide is added. -->
+<!-- Homepage sections. build.py fills in the marked parts on every build:
+guides and search from content/, savings from data/deals.json, the built-in
+recall list from data/recalls.json. live.js keeps the hours, days left and
+recalls current in the browser. -->
+<section class="ticker" aria-label="Live updates">
+  <strong class="ticker-tag">Live</strong>
+  <div class="ticker-window"><div class="ticker-track">
+    <ul>
+      <li data-state="warehouse"><a href="/costco-holiday-hours/"><b>Warehouses: <span data-live="warehouse-label">hours today</span></b> <span data-live="warehouse-detail">10 AM to 8:30 PM on weekdays</span></a></li>
+      <li data-state="gas"><a href="/costco-gas-hours/"><b>Gas: <span data-live="gas-label">hours today</span></b> <span data-live="gas-detail">6 AM to 10 PM on weekdays</span></a></li>
+      <li class="ticker-deals"><a href="#deals"><b>New savings:</b> <span data-live="deals">{{deals_until}}</span></a></li>
+      <li data-state="pharmacy"><a href="/costco-pharmacy-hours/"><b>Pharmacy: <span data-live="pharmacy-label">hours today</span></b> <span data-live="pharmacy-detail">from 9 AM, closed Sunday</span></a></li>
+      <li><a href="#recalls"><b>Recall:</b> <span data-live="recall">{{latest_recall}}</span></a></li>
+      <li><a href="/costco-holiday-hours/"><b>Next closed day:</b> <span data-live="closure">see the calendar</span></a></li>
+    </ul>
+  </div></div>
+  <button type="button">Pause</button>
+</section>
+
 <section class="masthead">
-  <div class="wrap">
-    <p class="eyebrow">Independent guide &middot; Not affiliated with Costco</p>
-    <h1>Plain answers about Costco.</h1>
-    <p class="masthead-sub">Prices, hours, policies and membership. Checked against Costco&rsquo;s own pages first, and dated so you know how fresh each answer is.</p>
-    <div class="site-search" id="search">
-      <input id="site-search" type="search" placeholder="Search {{guide_count}} guides" autocomplete="off" aria-label="Search guides" aria-controls="search-results">
-      <div id="search-results" class="search-results" aria-live="polite"></div>
+  <div class="wrap masthead-grid">
+    <div>
+      <p class="eyebrow">Independent guide &middot; Not affiliated with Costco</p>
+      <h1>Plain answers about Costco.</h1>
+      <p class="masthead-sub">Prices, hours, policies and membership. Checked against Costco&rsquo;s own pages first, and dated so you know how fresh each answer is.</p>
+      <div class="site-search" id="search">
+        <input id="site-search" type="search" placeholder="Search {{guide_count}} guides" autocomplete="off" aria-label="Search guides" aria-controls="search-results">
+        <div id="search-results" class="search-results" aria-live="polite"></div>
+      </div>
+      <div class="chips">
+        <a href="/costco-gas-hours/">Gas hours</a>
+        <a href="/costco-price-adjustment/">Price adjustment</a>
+        <a href="/costco-holiday-hours/">Holiday hours</a>
+        <a href="/does-costco-take-ebt/">EBT</a>
+        <a href="/costco-membership-benefits-worth-it/">Membership</a>
+      </div>
     </div>
-    <div class="chips">
-      <a href="/costco-gas-hours/">Gas hours</a>
-      <a href="/costco-price-adjustment/">Price adjustment</a>
-      <a href="/costco-holiday-hours/">Holiday hours</a>
-      <a href="/does-costco-take-ebt/">EBT</a>
-      <a href="/costco-food-court-prices/">Food court</a>
-      <a href="/costco-membership-benefits-worth-it/">Membership</a>
+    <div class="now">
+      <h2>Is Costco open right now?</h2>
+      <p class="now-time" data-live="time">Usual U.S. hours</p>
+      <ul>
+        <li data-state="warehouse"><span>Warehouse</span><b data-live="warehouse-label">Mon to Fri</b><small data-live="warehouse-detail">10 AM to 8:30 PM</small></li>
+        <li data-state="gas"><span>Gas</span><b data-live="gas-label">Mon to Fri</b><small data-live="gas-detail">6 AM to 10 PM</small></li>
+        <li data-state="pharmacy"><span>Pharmacy</span><b data-live="pharmacy-label">Mon to Fri</b><small data-live="pharmacy-detail">9 AM to 7 PM, some to 8:30 PM</small></li>
+      </ul>
+      <label for="live-zone">Time zone
+        <select id="live-zone">
+          <option value="America/New_York">Eastern</option>
+          <option value="America/Chicago">Central</option>
+          <option value="America/Denver">Mountain</option>
+          <option value="America/Phoenix">Arizona</option>
+          <option value="America/Los_Angeles">Pacific</option>
+          <option value="America/Anchorage">Alaska</option>
+          <option value="Pacific/Honolulu">Hawaii</option>
+        </select>
+      </label>
+      <p class="now-note">Usual U.S. hours. Yours can differ, so check your warehouse page before a special trip.</p>
     </div>
   </div>
 </section>
 
-<section class="board" aria-label="Topics">
-  <div class="tile tile-start"><h2>Start here</h2><p>Pick the aisle your question sits in. Every guide answers one question and shows the date it was checked.</p><a class="go" href="#site-search">Search instead</a></div>
-  <a class="tile tile-membership" href="#membership"><strong>Membership</strong><span>What it costs, what Executive adds, and when it pays for itself.</span><em>Browse membership</em></a>
-  <a class="tile tile-hours" href="#hours"><strong>Holiday hours</strong><span>The seven closed days, and the weekends around them.</span><em>Browse holiday hours</em></a>
-  <a class="tile tile-payment" href="#payment"><strong>Payment</strong><span>EBT, Apple Pay and Mastercard: what works at the register.</span><em>Browse payment</em></a>
-  <a class="tile tile-food" href="#food"><strong>Food</strong><span>Food court prices, pizza, rotisserie chicken and pumpkin pie.</span><em>Browse food</em></a>
-  <a class="tile tile-gas" href="#gas"><strong>Gas</strong><span>Station hours, today&rsquo;s price, and the real saving.</span><em>Browse gas</em></a>
-  <a class="tile tile-health" href="#health"><strong>Health</strong><span>Pharmacy hours, eye exams and hearing aids.</span><em>Browse health</em></a>
-  <a class="tile tile-services" href="#services"><strong>Services and shopping</strong><span>Price adjustments, cars, travel, pet insurance and mattresses.</span><em>Browse services</em></a>
+<section class="deals" id="deals" data-from="{{deals_from}}" data-to="{{deals_to}}">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 class="section-title" data-live="deals-title">On sale at Costco now</h2>
+      <p class="section-sub">From Costco&rsquo;s own Warehouse Savings page, checked {{deals_checked}}.</p></div>
+      <p class="deals-left" data-live="deals">{{deals_until}}</p>
+    </div>
+    <ul class="deal-list row">
+{{deal_cards}}
+    </ul>
+    <p class="deals-more"><a class="go" href="{{deals_source}}" rel="nofollow noopener">See every offer on Costco.com</a> <span>Prices can differ in Alaska, Hawaii, Puerto Rico, Business Centers and online.</span></p>
+  </div>
 </section>
 
-<section class="glance">
+{{newsletter}}
+<section class="quick">
   <div class="wrap">
-    <h2>Four Costco numbers worth knowing before you drive over.</h2>
-    <dl>
-      <div><dt>Gold Star membership, per year</dt><dd>$65</dd></div>
-      <div><dt>Executive membership, per year</dt><dd>$130</dd></div>
-      <div><dt>to ask for a price adjustment</dt><dd>30 days</dd></div>
-      <div><dt>a year when every U.S. warehouse is closed</dt><dd>7 days</dd></div>
-    </dl>
-    <a class="go" href="/costco-membership-benefits-worth-it/">See if a membership pays for itself</a>
+    <h2 class="section-title">Answered in one line</h2>
+    <div class="quick-list swipe">
+      <div><h3>Does Costco take EBT?</h3><p>Yes. Every U.S. warehouse takes it for SNAP-eligible food.</p><a class="go" href="/does-costco-take-ebt/">What you can buy</a></div>
+      <div><h3>Does Costco take Mastercard?</h3><p>Not in the warehouse or at the pump. Yes on Costco.com.</p><a class="go" href="/does-costco-take-mastercard/">Where it works</a></div>
+      <div><h3>Does Costco take Apple Pay?</h3><p>Yes at registers and gas stations. Not on Costco.com.</p><a class="go" href="/does-costco-take-apple-pay/">The one card rule</a></div>
+      <div><h3>What if the price drops after I buy?</h3><p>Ask within 30 days and you can get the difference back.</p><a class="go" href="/costco-price-adjustment/">How to ask</a></div>
+      <div><h3>Do I need a membership for an eye exam?</h3><p>No. You need one to buy the glasses or contacts.</p><a class="go" href="/costco-eye-exam/">What the exam costs</a></div>
+      <div><h3>Is the pharmacy open on Sunday?</h3><p>Almost never. Only a handful of locations open.</p><a class="go" href="/costco-pharmacy-hours/">The ones that do</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-band">
+  <div class="wrap">
+    <h2 class="section-title">Work it out before you go</h2>
+    <p class="section-sub">Free calculators. No sign-up, and nothing you type leaves your phone or computer.</p>
+    <ul class="tool-list row">
+      <li><a href="/costco-food-court-nutrition/"><strong>Food court calories</strong><span>Add up calories, sodium and allergens for your order.</span></a></li>
+      <li><a href="/costco-price-adjustment/"><strong>Price adjustment</strong><span>See what you get back and the last day to ask.</span></a></li>
+      <li><a href="/costco-gas-price-today/"><strong>Gas savings</strong><span>Is the drive to the Costco pump worth it?</span></a></li>
+      <li><a href="/how-much-is-a-costco-pizza/"><strong>Pizza for a party</strong><span>How many pizzas to order, and the total.</span></a></li>
+      <li><a href="/costco-car-buying/"><strong>Out-the-door car price</strong><span>What you will actually pay after tax and fees.</span></a></li>
+      <li><a href="/does-costco-take-ebt/"><strong>EBT checker</strong><span>Look up an item before it reaches the register.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="tiers">
+  <div class="wrap">
+    <h2 class="section-title">Gold Star or Executive?</h2>
+    <div class="tiers-grid">
+      <div class="tier"><h3>Gold Star</h3><p class="tier-price">$65 <small>a year</small></p><ul><li>Every U.S. warehouse and Costco.com</li><li>One free household card</li><li>No 2% reward</li></ul></div>
+      <div class="tier tier-exec"><h3>Executive</h3><p class="tier-price">$130 <small>a year</small></p><ul><li>Everything in Gold Star</li><li>2% reward, up to $1,250 a year</li><li>Shop from 9 AM on regular days</li></ul></div>
+      <div class="tier-calc">
+        <label for="spend">You spend <b><span data-live="spend">$300</span> a month</b></label>
+        <input id="spend" type="range" min="50" max="1000" step="10" value="300">
+        <p class="tier-pick" aria-live="polite"><strong data-live="pick">Executive leaves you $7 a year ahead.</strong></p>
+        <p>The 2% reward would be <span data-live="reward">$72</span>, against $65 more in fees. Count only purchases that earn it. Gas and food court do not.</p>
+        <a class="go" href="/costco-membership-benefits-worth-it/">Full membership comparison</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="directory" aria-label="All guides">
   <div class="wrap">
+    <h2 class="section-title">Every guide, by topic</h2>
+    <div class="topic-grid swipe">
 {{guide_directory}}
-  </div>
-</section>
-
-<section class="quick">
-  <div class="wrap">
-    <h2 class="section-title">Answered in one line</h2>
-    <p class="section-sub">The questions people ask most, short version first. Each one opens the full guide.</p>
-    <div class="quick-list">
-      <div><h3>Does Costco take EBT?</h3><p>Yes. Every U.S. warehouse takes it for SNAP-eligible food.</p><a class="go" href="/does-costco-take-ebt/">What you can buy</a></div>
-      <div><h3>Does Costco take Mastercard?</h3><p>Not in the warehouse or at the pump. Yes on Costco.com.</p><a class="go" href="/does-costco-take-mastercard/">Where it works</a></div>
-      <div><h3>Does Costco take Apple Pay?</h3><p>Yes at registers and gas stations. Not on Costco.com.</p><a class="go" href="/does-costco-take-apple-pay/">The one card rule</a></div>
-      <div><h3>What time does Costco gas open?</h3><p>6 a.m. at most stations. Weekday closing is 10 p.m.</p><a class="go" href="/costco-gas-hours/">Weekend hours</a></div>
-      <div><h3>Is the pharmacy open on Sunday?</h3><p>Almost never. Only a handful of locations open.</p><a class="go" href="/costco-pharmacy-hours/">The ones that do</a></div>
-      <div><h3>What if the price drops after I buy?</h3><p>Ask within 30 days and you can get the difference back.</p><a class="go" href="/costco-price-adjustment/">How to ask</a></div>
-      <div><h3>How much is a Costco pizza?</h3><p>Usually $9.95 whole and $1.99 a slice.</p><a class="go" href="/how-much-is-a-costco-pizza/">How many you need</a></div>
-      <div><h3>Do I need a membership for an eye exam?</h3><p>No. You need one to buy the glasses or contacts.</p><a class="go" href="/costco-eye-exam/">What the exam costs</a></div>
-      <div><h3>Is Costco open on Easter?</h3><p>No. Easter Sunday is one of its seven closed days.</p><a class="go" href="/costco-holiday-hours/">All seven days</a></div>
     </div>
   </div>
 </section>
 
-<section class="method">
-  <div class="wrap">
-    <h2 class="kicker">How every guide is checked</h2>
-    <ol>
-      <li><h3>We start at the source</h3><p>Costco&rsquo;s own policy pages and help center come first. We link them so you can check for yourself.</p></li>
-      <li><h3>We say when it isn&rsquo;t official</h3><p>Some prices come from shoppers and other guides. Those are labeled on the page.</p></li>
-      <li><h3>We date every page</h3><p>Prices and hours move. Each guide shows when its facts were last checked.</p></li>
-      <li><h3>We fix mistakes</h3><p>Spot an error? <a href="/contact-us/">Tell us</a> and we will correct the page.</p></li>
-    </ol>
+<section class="menu-band">
+  <div class="wrap menu-grid">
+    <div>
+      <h2 class="section-title">What&rsquo;s on the food court menu?</h2>
+      <p class="section-sub">Usual U.S. prices. A few warehouses differ.</p>
+      <a class="go" href="/costco-food-court-prices/">Full menu and prices</a>
+    </div>
+    <dl>
+      <div><dt>Hot dog and soda</dt><dd>$1.50</dd></div>
+      <div><dt>Pizza slice</dt><dd>$1.99</dd></div>
+      <div><dt>Whole pizza, 18 inch</dt><dd>$9.95</dd></div>
+      <div><dt>Chicken bake</dt><dd>$3.99</dd></div>
+      <div><dt>Chicken strips, 5 pieces</dt><dd>$6.99</dd></div>
+      <div><dt>Ice cream cup</dt><dd>$1.99</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="who">
+<section class="watch">
+  <div class="wrap watch-grid">
+    <div id="recalls">
+      <h2 class="kicker">Recalls at Costco</h2>
+      <ul id="recall-list">
+{{recall_list}}
+      </ul>
+      <p class="watch-note">Household products only, from the U.S. Consumer Product Safety Commission. <span data-live="recall-checked">{{recalls_checked}}</span>.</p>
+    </div>
+    <div>
+      <h2 class="kicker">Read the price tag</h2>
+      <dl class="tags">
+        <div><dt>.99</dt><dd>Regular price.</dd></div>
+        <div><dt>.97</dt><dd>Marked down to clear.</dd></div>
+        <div><dt>.00 or .88</dt><dd>Manager&rsquo;s special, often the last few.</dd></div>
+        <div><dt>*</dt><dd>A star on the tag: it may not be restocked.</dd></div>
+      </dl>
+      <p class="watch-note">Shoppers report this code. Costco does not publish it, so treat it as a hint.</p>
+    </div>
+  </div>
+</section>
+
+<section class="recent">
   <div class="wrap">
-    <h2 class="kicker">Who is behind this site</h2>
+    <h2 class="section-title">Recently checked</h2>
+    <ul class="recent-list row">
+{{recent_guides}}
+    </ul>
+  </div>
+</section>
+
+<section class="method">
+  <div class="wrap method-grid">
+    <div>
+      <h2 class="kicker">How every guide is checked</h2>
+      <ol>
+        <li><h3>We start at the source</h3><p>Costco&rsquo;s own pages come first, and we link them.</p></li>
+        <li><h3>We say when it isn&rsquo;t official</h3><p>Prices from shoppers are labeled.</p></li>
+        <li><h3>We date every page</h3><p>You can see when its facts were last checked.</p></li>
+        <li><h3>We fix mistakes</h3><p>Spot an error? <a href="/contact-us/">Tell us</a>.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h2 class="kicker">Who is behind this site</h2>
 <div class="founder" id="founder">
   <img src="/assets/images/hadeed.jpg" alt="Hadeed, founder and researcher of Costco's Desk" width="120" height="120" loading="lazy">
   <div>
@@ -93,9 +200,12 @@ guide is added. -->
     <a class="go" href="https://www.linkedin.com/in/rana-hadi-19b945370">Follow Hadeed on LinkedIn</a>
   </div>
 </div>
+    </div>
   </div>
 </section>
 
+<script src="/tools.js" defer></script>
+<script src="/live.js" defer></script>
 <script>
 (function () {
   var INDEX = {{search_index}};
