@@ -5,8 +5,8 @@ slug: sams-club-vs-costco
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: sams-club-vs-costco.schema.json
-image: /assets/images/sams-club-vs-costco.jpg
-image_alt: "Illustration of Sam's Club vs Costco, showing two warehouse buildings weighed on a balance scale between them"
+image: /assets/images/sams-club-vs-costco.webp
+image_alt: "Sam's Club vs Costco: two full shopping carts side by side in a warehouse aisle"
 ---
 
 # Sam's Club vs Costco: Which One Is Worth Your $60–$130?

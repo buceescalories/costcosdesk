@@ -5,8 +5,8 @@ slug: costco-food-court-prices
 date: 2027-01-01
 last_verified: 2026-12-29
 schema: costco-food-court-prices.schema.json
-image: /assets/images/costco-food-court-prices.jpg
-image_alt: "Illustration of Costco food court prices, showing a tray with a hot dog, pizza slice, and a soda cup"
+image: /assets/images/costco-food-court-prices.webp
+image_alt: "Costco food court prices: a hot dog, a pepperoni pizza slice and a soda on a tray"
 ---
 
 # Costco Food Court Prices: The Full Menu, Every Price

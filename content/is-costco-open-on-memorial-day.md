@@ -5,8 +5,8 @@ slug: is-costco-open-on-memorial-day
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: is-costco-open-on-memorial-day.schema.json
-image: /assets/images/is-costco-open-on-memorial-day.jpg
-image_alt: "Illustration asking is Costco open on Memorial Day, showing a closed shutter, bunting, and a barbecue grill"
+image: /assets/images/is-costco-open-on-memorial-day.webp
+image_alt: "Is Costco open on Memorial Day? A warehouse with patriotic bunting, a U.S. flag and an empty parking lot"
 ---
 
 # Is Costco Open on Memorial Day?

@@ -5,8 +5,8 @@ slug: how-much-is-a-costco-pizza
 date: 2027-01-01
 last_verified: 2026-12-29
 schema: how-much-is-a-costco-pizza.schema.json
-image: /assets/images/how-much-is-a-costco-pizza.jpg
-image_alt: "Illustration asking how much is a Costco pizza, showing a whole cheese pizza with one slice being lifted"
+image: /assets/images/how-much-is-a-costco-pizza.webp
+image_alt: "How much is a Costco pizza? A whole pepperoni pizza in an open box on a food court table with a drink"
 ---
 
 # How Much Is a Costco Pizza? Whole Pizza $9.95, Slice $1.99

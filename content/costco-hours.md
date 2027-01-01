@@ -5,8 +5,9 @@ slug: costco-hours
 date: 2027-01-01
 last_verified: 2027-01-01
 schema: costco-hours.schema.json
-image: /assets/images/costco-hours.jpg
-image_alt: "Chart of usual Costco hours: weekdays 10 AM to 8:30 PM, Saturday 9:30 AM to 7 PM, Sunday 10 AM to 6 PM, with Executive members from 9 AM every day"
+image: /assets/images/costco-hours.webp
+image_alt: "Costco hours: the front entrance of a Costco warehouse at dusk"
+image_credit: "Aaron F. Stone, 2025|https://commons.wikimedia.org/wiki/File:Costco_Wholesale_-_Fredericksburg,_Virginia.jpg|CC BY-SA 2.0|https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 # Costco Hours: What Time Does Costco Open and Close?
@@ -24,6 +25,8 @@ That is the usual pattern, but not every warehouse follows it. So we read the ho
 | Monday to Friday | 10 AM | 9 AM |
 | Saturday | 9:30 AM | 9 AM |
 | Sunday | 10 AM | 9 AM |
+
+![Chart of usual Costco hours: weekdays 10 AM to 8:30 PM, Saturday 9:30 AM to 7 PM, Sunday 10 AM to 6 PM, with Executive members from 9 AM every day](/assets/images/costco-hours-chart.webp)
 
 **627 of the 628 regular warehouses we read list 10 AM to 8:30 PM on weekdays.** Costco does not promise an early door, so plan on the posted time.
 

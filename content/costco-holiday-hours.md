@@ -5,8 +5,8 @@ slug: costco-holiday-hours
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-holiday-hours.schema.json
-image: /assets/images/costco-holiday-hours.jpg
-image_alt: "Illustration of Costco holiday hours, with blank calendar pages, seasonal icons, a clock, and a shutter"
+image: /assets/images/costco-holiday-hours.webp
+image_alt: "Costco holiday hours: a warehouse entrance at dusk with wreaths and holiday lights"
 ---
 
 # Costco Holiday Hours 2026–2027: The 7 Days Costco Is Closed

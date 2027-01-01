@@ -5,8 +5,8 @@ slug: is-costco-open-on-july-4th
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: is-costco-open-on-july-4th.schema.json
-image: /assets/images/is-costco-open-on-july-4th.jpg
-image_alt: "Illustration asking is Costco open on July 4th, with fireworks over a closed warehouse shutter and bunting"
+image: /assets/images/is-costco-open-on-july-4th.webp
+image_alt: "Is Costco open on July 4th? Fireworks above a warehouse and its parking lot at night"
 ---
 
 # Is Costco Open on July 4th?

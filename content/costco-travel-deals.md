@@ -5,8 +5,8 @@ slug: costco-travel-deals
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-travel-deals.schema.json
-image: /assets/images/costco-travel-deals.jpg
-image_alt: "Illustration of Costco travel deals, showing a suitcase, a cruise ship, a blank gift card and gold coins"
+image: /assets/images/costco-travel-deals.webp
+image_alt: "Costco travel deals: a packed suitcase with a passport and camera beside a plane window"
 ---
 
 # Costco Travel Deals: What's Actually Cheaper, the Shop Card, and the Price-Drop Trap

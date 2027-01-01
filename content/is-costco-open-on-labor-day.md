@@ -5,8 +5,8 @@ slug: is-costco-open-on-labor-day
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: is-costco-open-on-labor-day.schema.json
-image: /assets/images/is-costco-open-on-labor-day.jpg
-image_alt: "Illustration asking is Costco open on Labor Day, showing a picnic and grill before a closed warehouse shutter"
+image: /assets/images/is-costco-open-on-labor-day.webp
+image_alt: "Is Costco open on Labor Day? A warehouse with an almost empty parking lot at sunset"
 ---
 
 # Is Costco Open on Labor Day?

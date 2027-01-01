@@ -5,8 +5,8 @@ slug: does-costco-take-apple-pay
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: does-costco-take-apple-pay.schema.json
-image: /assets/images/does-costco-take-apple-pay.jpg
-image_alt: "Illustration answering does Costco take Apple Pay, showing a phone tapping a contactless payment terminal"
+image: /assets/images/does-costco-take-apple-pay.webp
+image_alt: "Does Costco take Apple Pay? A phone held over a contactless card reader at a warehouse checkout"
 ---
 
 # Does Costco Take Apple Pay? Yes — With One Card Rule

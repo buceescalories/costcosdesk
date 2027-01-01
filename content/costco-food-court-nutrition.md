@@ -5,8 +5,9 @@ slug: costco-food-court-nutrition
 date: 2027-01-01
 last_verified: 2027-01-01
 schema: costco-food-court-nutrition.schema.json
-image: /assets/images/costco-food-court-nutrition.jpg
-image_alt: "Bar chart of Costco food court calories and sodium, from Costco's November 23, 2026 nutrition sheet: hot dog with bun 580 calories, pepperoni slice 650, cheese slice 710, chicken Caesar salad 780, chicken bake 790, turkey sandwich 820, chef salad 840, chicken strips with sauce 1,640"
+image: /assets/images/costco-food-court-nutrition.webp
+image_alt: "Costco food court nutrition: a pepperoni pizza slice and a hot dog with mustard and relish on a plate"
+image_credit: "Matt Johnson, 2022|https://commons.wikimedia.org/wiki/File:Costco_Pizza_and_Hot_Dog_(52504855383).jpg|CC BY 2.0|https://creativecommons.org/licenses/by/2.0/"
 ---
 
 # Costco Food Court Nutrition: Calories, Protein and Sodium for Every Item
@@ -33,6 +34,8 @@ Each row is one item as it is served. Sodium is the number to watch, so the last
 | Rotisserie chicken chef salad | 840 | 59 g | 52 g | 31 g | 2,600 | 113% |
 | Chicken strips, 5 pieces, no sauce | 1,120 | 87 g | 46 g | 97 g | 4,590 | 200% |
 | Chicken strips, 5 pieces, with sauce | 1,640 | 87 g | 94 g | 123 g | 5,730 | 249% |
+
+![Bar chart of Costco food court calories and sodium, from Costco's November 23, 2026 nutrition sheet: hot dog with bun 580 calories, pepperoni slice 650, cheese slice 710, chicken Caesar salad 780, chicken bake 790, turkey sandwich 820, chef salad 840, chicken strips with sauce 1,640](/assets/images/costco-food-court-nutrition-chart.webp)
 
 The hot dog with bun row is our sum of two lines on the sheet, the hot dog (370) and the bun (210). Everything else is printed as shown.
 

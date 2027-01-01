@@ -5,8 +5,8 @@ slug: costco-executive-membership-perks
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-executive-membership-perks.schema.json
-image: /assets/images/costco-executive-membership-perks.jpg
-image_alt: "Illustration of Costco Executive membership perks, with a premium card, sunrise entry, and a delivery bag"
+image: /assets/images/costco-executive-membership-perks.webp
+image_alt: "Costco Executive membership perks: a dark Executive card on a table next to a cart full of groceries"
 ---
 
 # Costco Executive Membership Perks

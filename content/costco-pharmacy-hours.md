@@ -5,8 +5,8 @@ slug: costco-pharmacy-hours
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-pharmacy-hours.schema.json
-image: /assets/images/costco-pharmacy-hours.jpg
-image_alt: "Illustration of Costco pharmacy hours, showing a 9 AM opening, a mostly closed Sunday calendar, and a shopper at the door"
+image: /assets/images/costco-pharmacy-hours.webp
+image_alt: "Costco pharmacy hours: a pharmacy counter with a wall clock and a pharmacist at work"
 ---
 
 # Costco Pharmacy Hours: The Two Schedules, the Sunday Rule, and the 9 AM Door Question

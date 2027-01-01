@@ -5,8 +5,8 @@ slug: costco-hearing-aid-center
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-hearing-aid-center.schema.json
-image: /assets/images/costco-hearing-aid-center.jpg
-image_alt: "Illustration of the Costco Hearing Aid Center, showing hearing aids in an open case with soft sound waves"
+image: /assets/images/costco-hearing-aid-center.webp
+image_alt: "Costco Hearing Aid Center: a pair of hearing aids beside a model of the ear on a desk"
 ---
 
 # Costco Hearing Aid Center: Free Test, $1,599.99 a Pair, and the Membership Rule You Can't Skip

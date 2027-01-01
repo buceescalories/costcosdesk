@@ -5,8 +5,8 @@ slug: costco-eye-exam
 date: 2026-12-29
 last_verified: 2026-12-29
 schema: costco-eye-exam.schema.json
-image: /assets/images/costco-eye-exam.jpg
-image_alt: "Illustration of a Costco eye exam, showing a phoropter, eyeglasses, and an abstract shape eye chart nearby"
+image: /assets/images/costco-eye-exam.webp
+image_alt: "Costco eye exam: an exam room with a phoropter, an eye chart and a wall of glasses frames"
 ---
 
 # Costco Eye Exam: What It Costs, How to Book, and the Insurance Trap Most Guides Miss
