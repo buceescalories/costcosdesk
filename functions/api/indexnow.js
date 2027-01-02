@@ -5,7 +5,9 @@
 // Only the live domain sends. Google does not use IndexNow.
 
 const HOST = "costcosdesk.com";
-const ENDPOINT = "https://api.indexnow.org/indexnow";
+// Every engine passes the list on to the others, so one yes is enough. Cloudflare's
+// shared addresses are sometimes refused as too busy (429), so the next is tried.
+const ENDPOINTS = ["https://www.bing.com/indexnow", "https://api.indexnow.org/indexnow", "https://yandex.com/indexnow"];
 const MAX_AGE = 86400;
 
 // The list to send, or null when there is nothing (left) to send.
@@ -26,16 +28,24 @@ export async function notify(request, env) {
   const mark = new Request("https://" + HOST + "/api/indexnow?built=" + list.built);
   const done = await caches.default.match(mark);
   if (done) return done.json();
-  const answer = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(8000)
-  });
-  const result = { status: answer.ok ? "sent" : "refused", code: answer.status, built: list.built, sent: new Date().toISOString(), urls: body.urlList };
+  const tried = {};
+  let sentTo = "";
+  for (const endpoint of ENDPOINTS) {
+    try {
+      const answer = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(6000)
+      });
+      tried[new URL(endpoint).hostname] = answer.status;
+      if (answer.ok) { sentTo = endpoint; break; }
+    } catch (e) { tried[new URL(endpoint).hostname] = String(e); }
+  }
+  const result = { status: sentTo ? "sent" : "refused", tried: tried, built: list.built, sent: new Date().toISOString(), urls: body.urlList };
   // A refused list is tried again after ten minutes, a sent one is not.
   await caches.default.put(mark, new Response(JSON.stringify(result), {
-    headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + (answer.ok ? MAX_AGE : 600) }
+    headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + (sentTo ? MAX_AGE : 600) }
   }));
   return result;
 }
