@@ -1,0 +1,40 @@
+<div class="tool" id="costco-payment-checker">
+  <h2>Will My Card Work at Costco?</h2>
+  <p>Pick how you want to pay and where. Get a yes or no, and what to do next.</p>
+  <div class="tool-fields">
+    <label for="cp-card">I want to pay with
+      <select id="cp-card">
+        <option value="visa">Visa credit card</option>
+        <option value="mc">Mastercard credit card</option>
+        <option value="amex" selected>American Express</option>
+        <option value="disc">Discover credit card</option>
+        <option value="debit">Visa or Mastercard debit card</option>
+        <option value="discdebit">Discover debit card</option>
+        <option value="cash">Cash</option>
+        <option value="check">Personal check</option>
+        <option value="shop">Costco Shop Card</option>
+        <option value="ebt">EBT card</option>
+        <option value="paypal">PayPal account</option>
+        <option value="affirm">Affirm</option>
+      </select>
+    </label>
+    <label for="cp-place">Where
+      <select id="cp-place">
+        <option value="store" selected>Store, with a cashier</option>
+        <option value="self">Self-checkout</option>
+        <option value="gas">Gas pump</option>
+        <option value="food">Food court</option>
+        <option value="online">Costco.com</option>
+        <option value="travel">Costco Travel</option>
+        <option value="renew">Membership auto-renewal</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="cp-check" class="tool-button">Check my card</button></p>
+  <div class="tool-result" id="cp-result" aria-live="polite">
+    <p><strong>No. Costco does not take this here.</strong></p>
+    <p>Bring a Visa credit card, a debit card with your PIN, cash or a Costco Shop Card.</p>
+  </div>
+  <p class="tool-note">Costco's payment lists, read on January 2, 2027. "Maybe" means Costco does not say, or shoppers report mixed results.</p>
+</div>
+<script src="/tools.js" defer></script>

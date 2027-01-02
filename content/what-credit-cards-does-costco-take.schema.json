@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What credit cards does Costco accept in store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only Visa credit cards, from any bank. Costco also takes most debit cards with a PIN."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you use Amex at Costco with Apple Pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Apple Pay only passes your card to the register. An Amex inside it is still an Amex, so it is refused."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco take Chase or Capital One cards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if the card has a Visa logo. The bank does not matter. A Mastercard from the same bank works only online."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco take Visa gift cards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco's list says \"All Visa Cards.\" Know the balance first, and tell the cashier if you need a second way to pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco gas take cash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Cash is not on Costco's list for gas stations. Use a Visa, a debit card with a PIN, Apple Pay or a Shop Card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco take Apple Cash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco does not name it. It works through Apple Pay, so try it on a small purchase and have a backup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco take PayPal Credit or Pay in 4?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco does not take PayPal in the warehouse or on Costco.com. For paying over time, Costco.com lists Affirm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you use someone else's credit card at Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask the cashier first. We found no clear public rule from Costco. You need your own membership card, and the card owner should be with you to pay."
+      }
+    }
+  ]
+}

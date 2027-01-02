@@ -43,6 +43,7 @@ TOPICS = [
         ("sams-club-vs-costco", "Sam's Club vs Costco"),
     ]),
     ("payment", "Payment", [
+        ("what-credit-cards-does-costco-take", "Cards and payments Costco takes"),
         ("does-costco-take-ebt", "Does Costco take EBT?"),
         ("does-costco-take-apple-pay", "Does Costco take Apple Pay?"),
         ("does-costco-take-mastercard", "Does Costco take Mastercard?"),
@@ -146,7 +147,7 @@ OFFICIAL_DOMAINS = (
     "costcobusinesscentre.ca", "costcobusinessdelivery.com", "costco.com.au", "costco-travel-us-mbr.custhelp.com",
     # Companies that run a program our pages describe
     "citi.com", "figopetinsurance.com", "samsclub.com", "walmart.com", "autozone.com", "interstatebatteries.com", "petsmart.com", "lowes.com",
-    "nationsbenefits.com",
+    "nationsbenefits.com", "instacart.com",
     "support.apple.com",
 )
 BARE_URL_RE = re.compile(r'(?<!["\'=>])https?://[^\s<>"]+')
