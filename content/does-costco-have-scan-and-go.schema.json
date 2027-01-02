@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a Costco scan and go app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is one official Costco app, and its feature page does not list scan and go. Be careful with any other app that asks for your Costco login or card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco have self-checkout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some warehouses do. Costco has also added pay stations for carts that a worker has already scanned. It has not published a list of locations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco do grocery pickup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You can shop inside, or order same-day delivery through Instacart with a $35 minimum."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I order online and pick up in store at Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only for some things, such as certain electronics and jewelry, custom cakes, deli platters, prescriptions and tires."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far ahead do I order a Costco cake?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At least three days, and up to two weeks. Use the Costco app, under Warehouse Ordering, or fill in a paper form at the bakery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Costco pre-scan free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A Costco worker does it as part of normal checkout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco check your receipt if your cart is pre-scanned?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Expect it. Keep your receipt ready at the exit, as with any Costco trip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco scan membership cards at the door?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Costco says members must scan a physical or digital card at the entrance. See shopping without a membership."
+      }
+    }
+  ]
+}

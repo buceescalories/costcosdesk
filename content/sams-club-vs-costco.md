@@ -125,7 +125,7 @@ Same guarantee on paper. Costco is easier in practice.
 
 This is Sam's clearest win, and it is not close. **Scan & Go** lets Sam's members scan items in the app as they shop, pay on the phone, and walk out under AI exit arches without ever standing in a checkout line. **Curbside pickup** is available for online orders — Costco does not offer it at all. Plus members get free shipping and free local delivery on orders of $50 or more.
 
-Costco has no mobile scanning app and no curbside pickup. Its same-day delivery runs through Instacart, DoorDash and Uber Eats, with item markups and delivery fees. Costco's checkout lines, especially on weekends, are the thing its own members complain about most. If you hate the line, Sam's is the only club with an answer.
+Costco has [no mobile scanning app and no curbside pickup](/does-costco-have-scan-and-go/). Its same-day delivery runs through Instacart, DoorDash and Uber Eats, with item markups and delivery fees. Costco's checkout lines, especially on weekends, are the thing its own members complain about most. If you hate the line, Sam's is the only club with an answer.
 
 ## Store Brands: Kirkland vs Member's Mark
 
