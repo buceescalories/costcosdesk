@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will Costco install tires bought somewhere else?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco says it will only install tires bought from Costco."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you need a Costco membership to buy tires?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Costco says installation is only for members who bought the tires from its Tire Center."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco do wheel alignments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alignment is not on Costco's list of Tire Center services. The list names rotation, balance, nitrogen inflation, nitrogen conversion and flat repair."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is a flat repair at Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is included when you bought the tire at Costco. Costco follows the tire industry's repair rules, so damage on the side of the tire usually means a new tire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you return tires to Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can turn down tires you ordered online when they arrive, and the Tire Center will refund you. Worn or damaged tires go through the warranty. See the return policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put air in my tires at Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Costco says there is a self-service air station, open during gas station hours. See Costco gas hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco install trailer or ATV tires?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It does not install ATV or golf cart tires. It can fit a loose trailer tire if the new one has the same size and load rating as the old one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Tire Center install car batteries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco sells batteries but does not fit them. See Costco car batteries."
+      }
+    }
+  ]
+}

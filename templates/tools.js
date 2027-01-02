@@ -1606,6 +1606,27 @@ if (typeof document !== "undefined") {
       renderOb();
     }
 
+    // --- Tire cost and warranty calculator ---
+    var ctJob = document.getElementById("ct-job");
+    var ctResult = document.getElementById("ct-result");
+    if (ctJob && ctResult) {
+      var ctEl = function (id) { return document.getElementById("ct-" + id); };
+      var renderCt = function () {
+        document.querySelectorAll("#costco-tire-cost-calculator [data-job]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-job") !== ctJob.value;
+        });
+        var v = function (id) { return ctEl(id).value; };
+        var r = ctJob.value === "buy" ? tireCostCalc(v("count"), v("price"), v("off"), v("sensor"), v("other"), v("fit"))
+          : tireClaimCalc(v("price"), v("new"), v("left"));
+        ctResult.innerHTML = "<p><strong>" + escapeHtml(r.message) + "</strong></p>" +
+          r.details.map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
+      };
+      [ctJob, ctEl("count"), ctEl("sensor")].forEach(function (el) { el.addEventListener("change", renderCt); });
+      ["price", "off", "other", "fit", "new", "left"].forEach(function (id) { ctEl(id).addEventListener("input", renderCt); });
+      ctEl("calc").addEventListener("click", renderCt);
+      renderCt();
+    }
+
     // --- Battery cost calculator ---
     var bcSize = document.getElementById("bc-size");
     var bcResult = document.getElementById("bc-result");
@@ -3996,6 +4017,52 @@ function repairDiscountCalc(quote, other) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Tire cost and road hazard credit (costco-tires)                     */
+/* Costco fees, Jan 2, 2027: fitting $0, disposal $2.25, sensor $2.99. */
+/* Credit = price x usable tread left / usable tread when new; the     */
+/* last 2/32 inch does not count (Costco's warranty terms).            */
+/* ------------------------------------------------------------------ */
+var TIRES = { disposal: 2.25, sensor: 2.99, worn: 2 };
+function tireMoney(x) { return "$" + (Math.round(x * 100 + 1e-6) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function tireCostCalc(count, price, off, sensor, other, fit) {
+  if (!inRange(price, 20, 1500) || !inRange(other, 20, 1500)) {
+    return { status: "error", message: "Enter both tire prices, from $20 to $1,500.", details: ["Use the price for one tire."] };
+  }
+  if (!inRange(off, 0, 500) || !inRange(fit, 0, 100)) {
+    return { status: "error", message: "Enter $0 to $500 for the sale and $0 to $100 for fitting.", details: [] };
+  }
+  var n = Number(count), fees = n * TIRES.disposal, pack = sensor === "yes" ? n * TIRES.sensor : 0;
+  var tires = n * Number(price), sale = Math.min(Number(off), tires);
+  var costco = tires - sale + fees + pack, rival = n * (Number(other) + Number(fit));
+  var gap = Math.round((rival - costco) * 100) / 100, set = n + (n === 1 ? " tire" : " tires");
+  return { status: "ok",
+    message: gap > 0 ? "Costco costs " + tireMoney(gap) + " less." : gap < 0 ? "The other shop costs " + tireMoney(-gap) + " less." : "Both cost the same.",
+    details: [
+      "Costco: " + tireMoney(costco) + " for " + set + ", with $0 fitting" + (pack ? ", " + tireMoney(fees) + " for disposal and " + tireMoney(pack) + " for sensor packs"
+        : " and " + tireMoney(fees) + " for disposal") + (sale ? ", after " + tireMoney(sale) + " off." : "."),
+      "Other shop: " + tireMoney(rival) + " with fitting. Ask it about disposal, sensor parts and road hazard cover."
+    ] };
+}
+function tireClaimCalc(price, fresh, left) {
+  if (!inRange(price, 20, 1500)) {
+    return { status: "error", message: "Enter the price you paid for one tire, from $20 to $1,500.", details: [] };
+  }
+  if (!inRange(fresh, 3, 20) || !inRange(left, 0, 20) || Number(left) > Number(fresh)) {
+    return { status: "error", message: "Check the tread numbers.", details: ["The tread left cannot be more than the tread when new. Many new car tires start near 10."] };
+  }
+  var p = Number(price), use = Number(left) - TIRES.worn, all = Number(fresh) - TIRES.worn;
+  if (use <= 0) {
+    return { status: "ok", message: "No credit. The tire counts as worn out.", details: ["Costco's warranty ends when the tread reaches 2/32 of an inch. Replace this tire now."] };
+  }
+  var credit = p * use / all;
+  return { status: "ok", message: "Your credit would be about " + tireMoney(credit) + ".",
+    details: [
+      "A new tire at the same price would then cost about " + tireMoney(p - credit) + ", before tax and fees.",
+      "Your tire must be under 60 months old and beyond repair. Bring the tire and your receipt. The Tire Center decides."
+    ] };
+}
+
+/* ------------------------------------------------------------------ */
 /* Battery cost calculator (does-costco-install-car-batteries)         */
 /* Costco finder and Walmart prices, Jan 2, 2027. Refund = price x     */
 /* months left / 36 (Costco's prorated warranty; our estimate).        */
@@ -4779,6 +4846,8 @@ if (typeof module !== "undefined" && module.exports) {
     batteryCostCalc: batteryCostCalc,
     oilChangeCalc: oilChangeCalc,
     repairDiscountCalc: repairDiscountCalc,
+    tireCostCalc: tireCostCalc,
+    tireClaimCalc: tireClaimCalc,
     dogFoodCalc: dogFoodCalc,
     mattressFitCheck: mattressFitCheck,
     pharmacyOpenCheck: pharmacyOpenCheck,

@@ -118,7 +118,7 @@ Third-party guides list Black Friday as an edge case, but the rule is the same 3
 Official, and different: promotions are based on the signed contract date and/or the pre-tax price. Extra Shop Card value is limited to 14 days before and 14 days after the official promotion dates. Shop Card promotions cannot be combined with other manufacturer promotions.
 
 ### Tire and Wheel
-Official: tire and wheel purchases qualify for a price match if all other conditions are met. If the purchase was made online, please submit a request using the button above. If the purchase was made at the warehouse, please visit the warehouse where you purchased it to inquire about a possible price match.
+Official: [tire](/costco-tires/) and wheel purchases qualify for a price match if all other conditions are met. If the purchase was made online, please submit a request using the button above. If the purchase was made at the warehouse, please visit the warehouse where you purchased it to inquire about a possible price match.
 
 ## Is It Worth It? How Small Is Too Small?
 

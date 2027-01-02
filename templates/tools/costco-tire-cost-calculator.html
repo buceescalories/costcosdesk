@@ -1,0 +1,51 @@
+<div class="tool" id="costco-tire-cost-calculator">
+  <h2>What Will Your Costco Tires Really Cost?</h2>
+  <p>Add the small fees and compare another shop. Or see what the warranty pays for a ruined tire.</p>
+  <div class="tool-fields">
+    <label for="ct-job">I want to
+      <select id="ct-job">
+        <option value="buy" selected>Buy new tires</option>
+        <option value="claim">Claim for a ruined tire</option>
+      </select>
+    </label>
+    <label for="ct-count" data-job="buy">How many tires
+      <select id="ct-count">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="4" selected>4</option>
+      </select>
+    </label>
+    <label for="ct-price">Costco price per tire ($)
+      <input type="number" id="ct-price" min="20" max="1500" step="0.01" value="190.99" inputmode="decimal">
+    </label>
+    <label for="ct-off" data-job="buy">Sale money off the order ($)
+      <input type="number" id="ct-off" min="0" max="500" step="1" value="0" inputmode="decimal">
+    </label>
+    <label for="ct-sensor" data-job="buy">Pressure sensor service pack
+      <select id="ct-sensor">
+        <option value="no" selected>Not needed or not sure</option>
+        <option value="yes">Needed, $2.99 per tire</option>
+      </select>
+    </label>
+    <label for="ct-other" data-job="buy">Other shop's price per tire ($)
+      <input type="number" id="ct-other" min="20" max="1500" step="0.01" value="190.99" inputmode="decimal">
+    </label>
+    <label for="ct-fit" data-job="buy">Other shop's fitting fee per tire ($)
+      <input type="number" id="ct-fit" min="0" max="100" step="1" value="20" inputmode="decimal">
+    </label>
+    <label for="ct-new" data-job="claim" hidden>Tread when new (32nds of an inch)
+      <input type="number" id="ct-new" min="3" max="20" step="0.5" value="10" inputmode="decimal">
+    </label>
+    <label for="ct-left" data-job="claim" hidden>Tread left now (32nds of an inch)
+      <input type="number" id="ct-left" min="0" max="20" step="0.5" value="6" inputmode="decimal">
+    </label>
+  </div>
+  <p><button type="button" id="ct-calc" class="tool-button">See the cost</button></p>
+  <div class="tool-result" id="ct-result" aria-live="polite">
+    <p><strong>Costco costs $71.00 less.</strong></p>
+    <p>Costco: $772.96 for 4 tires, with $0 fitting and $9.00 for disposal.</p>
+    <p>Other shop: $843.96 with fitting. Ask it about disposal, sensor parts and road hazard cover.</p>
+  </div>
+  <p class="tool-note">Costco fees read on January 2, 2027. Before sales tax and state tire fees. The prices shown are examples, so enter your own.</p>
+</div>
+<script src="/tools.js" defer></script>

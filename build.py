@@ -78,6 +78,7 @@ TOPICS = [
         ("costco-car-buying", "Car buying"),
         ("does-costco-install-car-batteries", "Car batteries"),
         ("does-costco-do-oil-changes", "Oil changes and brakes"),
+        ("costco-tires", "Tires and installation"),
         ("costco-travel-deals", "Travel deals"),
         ("does-costco-allow-dogs", "Are dogs allowed?"),
         ("costco-dog-food", "Dog food"),
