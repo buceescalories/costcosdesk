@@ -2,6 +2,8 @@
 // Consumer Product Safety Commission's public recall service and keeps the
 // answer for six hours. The homepage shows its built-in list if this fails.
 
+import { notify } from "./indexnow.js";
+
 const SOURCE = "https://www.saferproducts.gov/RestWebServices/Recall?format=json&Retailer=Costco&RecallDateStart=";
 const KEEP_SECONDS = 6 * 60 * 60;
 
@@ -25,7 +27,9 @@ function json(body, status, seconds) {
   });
 }
 
-export async function onRequestGet({ request, waitUntil }) {
+export async function onRequestGet({ request, env, waitUntil }) {
+  // Every homepage visit calls this, so it also sends any waiting page list to Bing.
+  waitUntil(notify(request, env).catch(() => {}));
   const key = new Request(new URL("/api/recalls", request.url));
   const saved = await caches.default.match(key);
   if (saved) return saved;
