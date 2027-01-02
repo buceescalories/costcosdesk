@@ -212,7 +212,7 @@ Costco's return policy guarantees satisfaction on what it sells and gives no dea
 ### Does Costco have puppy food?
 Yes. There are two puppy recipes in 20 lb bags, and Costco says every Nature's Domain dog food is complete for puppies too. The Adult, Small, Mature and Healthy Weight recipes are for adult dogs only.
 
-Thinking about vet bills too? See [Costco pet insurance](/costco-pet-insurance/) and the full [Costco return policy](/costco-return-policy/).
+Want to bring your dog along? Check whether [Costco allows dogs](/does-costco-allow-dogs/) first. Thinking about vet bills too? See [Costco pet insurance](/costco-pet-insurance/) and the full [Costco return policy](/costco-return-policy/).
 
 ## Sources
 - Costco, "Kirkland Signature Pet Supplies FAQs" (maker, plants, ingredients, switching; read Jan 2, 2027): https://www.costco.com/f/-/kirkland-signature-pet-faqs

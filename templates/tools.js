@@ -1571,6 +1571,21 @@ if (typeof document !== "undefined") {
       renderPpc(); // sync the pre-rendered example with live values
     }
 
+    // --- Dog entry checker ---
+    var deKind = document.getElementById("de-kind");
+    var deResult = document.getElementById("de-result");
+    if (deKind && deResult) {
+      var dePlace = document.getElementById("de-place"), deHow = document.getElementById("de-how");
+      var renderDe = function () {
+        var r = dogEntryCheck(deKind.value, dePlace.value, deHow.value);
+        deResult.innerHTML = "<p><strong>" + escapeHtml(r.message) + "</strong></p>" +
+          r.details.map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
+      };
+      [deKind, dePlace, deHow].forEach(function (el) { el.addEventListener("change", renderDe); });
+      document.getElementById("de-check").addEventListener("click", renderDe);
+      renderDe();
+    }
+
     // --- Dog food cost calculator ---
     var dfFood = document.getElementById("df-food");
     var dfResult = document.getElementById("df-result");
@@ -3854,6 +3869,48 @@ function clubWinCheck(household, monthlySpend, gasGallons, travelType, hearingAi
 }
 
 /* ------------------------------------------------------------------ */
+/* Dog entry checker (does-costco-allow-dogs)                          */
+/* Costco conditions and service animal page, ADA.gov FAQ, Costco      */
+/* Canada accessibility plan: all read Jan 2, 2027.                    */
+/* ------------------------------------------------------------------ */
+function dogEntryCheck(kind, place, how) {
+  var canada = place === "ca", cart = how === "cart", details = [], message;
+  var car = "Leave your dog at home, not in the car. On an 80\u00b0F day a parked car can reach 99\u00b0F inside in 10 minutes.";
+  if (kind === "service") {
+    message = cart ? "Yes, your service dog can come in, but not in the cart." : "Yes. Your service dog can come in.";
+    if (canada) {
+      details.push("Costco Canada permits service animals in the parts of its buildings open to the public, unless a law excludes them.");
+      details.push("Rules can differ by province. Check yours before you go.");
+    } else {
+      details.push("Staff may ask if it is a service animal and what task it is trained to do. They cannot ask for papers or about your disability.");
+    }
+    details.push(cart ? "Plan to keep the dog on the floor or carry it. Stores generally do not have to allow a service dog in a cart."
+      : how === "carry" ? "Carrying it is fine. Keep it under control and out of the cart."
+      : "Keep it leashed and under control. A dog that is out of control or not housebroken can be asked to leave.");
+    return { status: "ok", message: message, details: details };
+  }
+  if (kind === "training") {
+    return { status: "ok", message: canada ? "It depends on your province." : "It depends on your state.", details: [
+      canada ? "Costco Canada's plan covers service animals but does not mention dogs in training."
+        : "The ADA covers a dog only once it is trained. Some state and local laws also cover dogs in training.",
+      "Look up your " + (canada ? "province's" : "state's") + " service animal law, then call the warehouse before you go." ] };
+  }
+  if (kind === "esa") {
+    return { status: "ok", message: canada ? "Probably not. Check your province's rules." : "No, not under the ADA.", details: [
+      canada ? "Costco Canada's plan covers service animals. It does not mention emotional support or therapy dogs."
+        : "Comfort alone is not a trained task, so Costco does not have to let the dog in. An online certificate or a doctor's letter does not change that.",
+      canada ? "Call the warehouse before you go."
+        : "Some state or local laws give these dogs more access. If your dog is trained to act, for example to ease a panic attack, it may be a service dog.",
+      car ] };
+  }
+  details.push(canada ? "Costco Canada's plan makes room for service animals only. It offers nothing for pets."
+    : "Costco does not permit animals in its warehouses unless the law requires it. " +
+      (cart ? "Riding in the cart does not change that." : how === "carry" ? "Carrying it does not change that." : "A leash does not change that."));
+  details.push(car);
+  return { status: "ok", message: "No. Your dog cannot come in.", details: details };
+}
+
+/* ------------------------------------------------------------------ */
 /* Dog food cost calculator (costco-dog-food)                          */
 /* Calories, bag sizes and prices: Costco.com, Jan 2, 2027.            */
 /* Need = 70 x kg^0.75 x factor (Pet Nutrition Alliance table).        */
@@ -4596,6 +4653,7 @@ if (typeof module !== "undefined" && module.exports) {
     travelPriceCompare: travelPriceCompare,
     clubWinCheck: clubWinCheck,
     pumpkinPieCalc: pumpkinPieCalc,
+    dogEntryCheck: dogEntryCheck,
     dogFoodCalc: dogFoodCalc,
     mattressFitCheck: mattressFitCheck,
     pharmacyOpenCheck: pharmacyOpenCheck,

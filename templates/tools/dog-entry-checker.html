@@ -1,0 +1,35 @@
+<div class="tool" id="dog-entry-checker">
+  <h2>Can Your Dog Come Into Costco?</h2>
+  <p>Answer three short questions to see the rule for your dog.</p>
+  <div class="tool-fields">
+    <label for="de-kind">What is your dog?
+      <select id="de-kind">
+        <option value="pet" selected>A pet</option>
+        <option value="esa">An emotional support or therapy dog</option>
+        <option value="service">A service dog, trained to do a task</option>
+        <option value="training">A service dog still in training</option>
+      </select>
+    </label>
+    <label for="de-place">Which Costco?
+      <select id="de-place">
+        <option value="us" selected>United States</option>
+        <option value="ca">Canada</option>
+      </select>
+    </label>
+    <label for="de-how">How will the dog go around?
+      <select id="de-how">
+        <option value="leash" selected>On the floor, on a leash</option>
+        <option value="carry">I will carry it</option>
+        <option value="cart">In the shopping cart</option>
+      </select>
+    </label>
+  </div>
+  <p><button type="button" id="de-check" class="tool-button">Check the rule</button></p>
+  <div class="tool-result" id="de-result" aria-live="polite">
+    <p><strong>No. Your dog cannot come in.</strong></p>
+    <p>Costco does not permit animals in its warehouses unless the law requires it. A leash does not change that.</p>
+    <p>Leave your dog at home, not in the car. On an 80°F day a parked car can reach 99°F inside in 10 minutes.</p>
+  </div>
+  <p class="tool-note">General information, not legal advice. Rules read on January 2, 2027.</p>
+</div>
+<script src="/tools.js" defer></script>

@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are dogs allowed in Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pet dogs are not. Costco's membership conditions say animals are not permitted in its warehouses unless required by law. Trained service dogs are allowed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco allow dogs in strollers or carriers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A pet in a stroller, carrier, bag or cart is still a pet, whatever its size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are emotional support dogs allowed in Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco does not have to admit them. The ADA does not count emotional support, therapy or comfort animals as service animals. Some state or local laws give them more access, so check where you live."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need papers or a vest for my service dog at Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Under the ADA, staff cannot ask for documents, and a service dog does not have to wear a vest, ID tag or special harness."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I train my own service dog?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The ADA does not require a professional program. The dog must already be trained to do a task for a person with a disability before you take it into public places."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a service dog ride in a Costco cart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally no. The Justice Department says the dog must stay on the floor or the person must carry it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I bring my puppy to Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, not as a pet. A puppy being trained as a service dog is not covered by the ADA yet, but some state laws do cover dogs in training."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I take my dog to the Costco gas station?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco's animal rule is about its warehouses. A dog that stays in the car with you while you fill up does not enter one."
+      }
+    }
+  ]
+}
