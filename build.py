@@ -76,6 +76,7 @@ TOPICS = [
         ("costco-return-policy", "Return policy"),
         ("costco-price-adjustment", "Price adjustment"),
         ("costco-car-buying", "Car buying"),
+        ("does-costco-install-car-batteries", "Car batteries"),
         ("costco-travel-deals", "Travel deals"),
         ("does-costco-allow-dogs", "Are dogs allowed?"),
         ("costco-dog-food", "Dog food"),
@@ -141,7 +142,7 @@ OFFICIAL_DOMAINS = (
     "costco.com", "costco.ca", "costcotravel.com", "costcoauto.com",
     "costcobusinesscentre.ca", "costco.com.au", "costco-travel-us-mbr.custhelp.com",
     # Companies that run a program our pages describe
-    "citi.com", "figopetinsurance.com", "samsclub.com", "corporate.walmart.com", "petsmart.com", "lowes.com",
+    "citi.com", "figopetinsurance.com", "samsclub.com", "walmart.com", "autozone.com", "interstatebatteries.com", "petsmart.com", "lowes.com",
     "nationsbenefits.com",
     "support.apple.com",
 )
@@ -749,13 +750,15 @@ def write_sitemap(pages):
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
              ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for p in pages:
-        lastmod = p["date"] or str(date.today())
+        lastmod = max(p["date"] or "", p.get("last_verified") or "") or str(date.today())
         lines.append("  <url>")
         lines.append("    <loc>" + p["canonical"] + "</loc>")
         lines.append("    <lastmod>" + lastmod + "</lastmod>")
         if p.get("image"):
-            chart = p["image"].replace(".webp", "-chart.webp")
-            for src in [p["image"]] + ([chart] if os.path.exists(chart[1:]) else []):
+            # The main picture, then every picture inside the guide.
+            with open(os.path.join(CONTENT_DIR, p["slug"] + ".md"), encoding="utf-8") as f:
+                inside = re.findall(r"!\[[^\]]*\]\((/assets/[^)]+)\)", f.read())
+            for src in dict.fromkeys([p["image"]] + inside):
                 lines.append("    <image:image><image:loc>" + SITE_URL + src
                              + "</image:loc></image:image>")
         lines.append("  </url>")

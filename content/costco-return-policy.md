@@ -32,10 +32,10 @@ Every rule on this page comes from Costco's own policy and help pages, read on J
 | Diamonds of 1 carat or more | None stated | Any warehouse, with the certificates |
 | Glasses and contact lenses | None stated | The Optical Department |
 | Hearing aids | Ask the center | The Hearing Aid Center |
-| Tires and batteries | May have their own limited warranty | The Tire Center for tires |
+| Tires and batteries | May have their own limited warranty | The Tire Center for tires. See [the car battery warranty](/does-costco-install-car-batteries/) |
 | Gold, Shop Cards, gift cards, tickets | No returns | Not accepted |
 
-![Chart of Costco return limits: most items have no stated deadline, electronics and major appliances have 90 days from delivery, and gold, gift cards, Shop Cards and tickets cannot be returned](/assets/images/costco-return-policy-chart.webp)
+![Costco return policy chart of time limits: most items have no stated deadline, electronics and major appliances have 90 days from delivery, and gold, gift cards, Shop Cards and tickets cannot be returned](/assets/images/costco-return-policy-chart.webp)
 
 "None stated" means Costco's policy gives no number of days. It is a satisfaction guarantee, not a promise that any item of any age will be taken back. Costco adds that limitations apply, and the returns counter makes the call.
 

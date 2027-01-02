@@ -3,7 +3,7 @@ title: "Costco Holiday Hours 2026–2027: 7 Closed Days, Eve Hours"
 description: "Costco closes on 7 holidays every year. See 2026–2027 dates, Christmas Eve 2026 to 5 p.m. and New Year's Eve to 6 p.m., plus gas hours and open holidays."
 slug: costco-holiday-hours
 date: 2026-12-29
-last_verified: 2026-12-29
+last_verified: 2027-01-02
 schema: costco-holiday-hours.schema.json
 image: /assets/images/costco-holiday-hours.webp
 image_alt: "Costco holiday hours: a warehouse entrance at dusk with wreaths and holiday lights"
@@ -74,6 +74,19 @@ Christmas Eve is the last in-store day: Thursday, December 24, 2026, 10 a.m. to 
 No. Costco is closed on Thanksgiving Day, Thursday, November 26, 2026 — and Thursday, November 25, 2027. Everything closes with the warehouse, including the gas station and the pharmacy.
 
 Thanksgiving Eve, Wednesday, November 25, 2026, is a normal day: open on regular hours, 10 a.m. to 8:30 p.m. for Gold Star and Business members (9 a.m. for Executive members). If you need a turkey or a pie, that Wednesday is the day to go — Thursday offers no second chance.
+
+## Is Costco Open on MLK Day?
+
+Yes. Costco is open on Martin Luther King Jr. Day, **Monday, January 18, 2027**, on normal Monday hours. It is not one of Costco's seven closed days.
+
+| Who | Opens | Closes |
+|---|---|---|
+| Executive members | 9 a.m. | 8:30 p.m. |
+| Gold Star and Business members | 10 a.m. | 8:30 p.m. |
+
+The pharmacy, food court and gas station are open too. Some warehouses keep different hours, so check your warehouse page before you go.
+
+**Presidents' Day is the same.** Costco is open on normal hours on Monday, February 15, 2027. The next day it closes is Easter Sunday, March 28, 2027.
 
 ## Is Costco Open on Easter?
 
@@ -181,6 +194,9 @@ Most warehouses close at 6 p.m. on New Year's Eve, Thursday, December 31, 2026 (
 
 ### Is Costco open on Thanksgiving?
 No. Costco is closed on Thanksgiving Day, Thursday, November 26, 2026 — and Thursday, November 25, 2027. Thanksgiving Eve, Wednesday, November 25, 2026, is open on normal hours (10 a.m. to 8:30 p.m.).
+
+### Is Costco open on MLK Day?
+Yes. Costco is open on Martin Luther King Jr. Day, Monday, January 18, 2027, on normal hours. Most warehouses open at 9 a.m. for Executive members and 10 a.m. for everyone else, and close at 8:30 p.m.
 
 ### Is Costco open on Easter Sunday?
 No. Costco is closed on Easter Sunday — Sunday, April 5, 2026, and Sunday, March 28, 2027. Good Friday and Easter Monday are open on normal hours.

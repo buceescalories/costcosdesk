@@ -26,7 +26,7 @@ That is the usual pattern, but not every warehouse follows it. So we read the ho
 | Saturday | 9:30 AM | 9 AM |
 | Sunday | 10 AM | 9 AM |
 
-![Chart of usual Costco hours: weekdays 10 AM to 8:30 PM, Saturday 9:30 AM to 7 PM, Sunday 10 AM to 6 PM, with Executive members from 9 AM every day](/assets/images/costco-hours-chart.webp)
+![Costco hours chart: weekdays 10 AM to 8:30 PM, Saturday 9:30 AM to 7 PM, Sunday 10 AM to 6 PM, with Executive members from 9 AM every day](/assets/images/costco-hours-chart.webp)
 
 **627 of the 628 regular warehouses we read list 10 AM to 8:30 PM on weekdays.** Costco does not promise an early door, so plan on the posted time.
 

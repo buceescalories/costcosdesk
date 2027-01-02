@@ -1,0 +1,31 @@
+<div class="tool" id="battery-cost-calculator">
+  <h2>Costco or Walmart: Which Battery Costs You Less?</h2>
+  <p>Pick your battery size. See the price with fitting, and what Costco refunds if the battery fails.</p>
+  <div class="tool-fields">
+    <label for="bc-size">Battery size
+      <select id="bc-size">
+        <option value="h6" selected>H6 (48), standard</option>
+        <option value="h5">H5 (47), standard</option>
+        <option value="s35">35, standard</option>
+        <option value="s51r">51R, standard</option>
+        <option value="s65">65, standard</option>
+        <option value="h6a">H6 (48), AGM</option>
+        <option value="h7a">H7 (94R), AGM</option>
+      </select>
+    </label>
+    <label for="bc-fit">What a shop charges to fit it ($)
+      <input type="number" id="bc-fit" min="0" max="500" step="1" value="0" inputmode="decimal">
+    </label>
+    <label for="bc-months">If it fails after (months)
+      <input type="number" id="bc-months" min="0" max="60" step="1" value="24" inputmode="numeric">
+    </label>
+  </div>
+  <p><button type="button" id="bc-calc" class="tool-button">Compare the cost</button></p>
+  <div class="tool-result" id="bc-result" aria-live="polite">
+    <p><strong>Costco costs you $19.05 less.</strong></p>
+    <p>Costco: $124.99 if you fit it yourself. Walmart: $144.04, with free fitting on many cars.</p>
+    <p>If it fails after 24 months, Costco refunds about $41.66. Walmart replaces it free within 3 years.</p>
+  </div>
+  <p class="tool-note">Enter 0 for fitting if you do it yourself. Prices read on January 2, 2027, before tax and core charge. The refund is our estimate.</p>
+</div>
+<script src="/tools.js" defer></script>
