@@ -77,6 +77,7 @@ TOPICS = [
         ("costco-price-adjustment", "Price adjustment"),
         ("costco-car-buying", "Car buying"),
         ("does-costco-install-car-batteries", "Car batteries"),
+        ("does-costco-do-oil-changes", "Oil changes and brakes"),
         ("costco-travel-deals", "Travel deals"),
         ("does-costco-allow-dogs", "Are dogs allowed?"),
         ("costco-dog-food", "Dog food"),
@@ -554,6 +555,84 @@ def guide_layout(slug, content_html, image_html, last_verified, topics):
 
 
 # ---------------------------------------------------------------------------
+# Link previews and schema, the same on every page
+# ---------------------------------------------------------------------------
+PUBLISHER = {
+    "@type": "Organization", "@id": SITE_URL + "/#organization", "name": SITE_NAME,
+    "url": SITE_URL + "/",
+    "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/images/costcos-desk-logo.png",
+             "width": 512, "height": 512},
+}
+AUTHOR = {
+    "@type": "Person", "@id": SITE_URL + "/about-us/#founder", "name": "Hadeed",
+    "jobTitle": "Founder and researcher", "url": SITE_URL + "/about-us/#founder",
+    "sameAs": ["https://www.linkedin.com/in/rana-hadi-19b945370"],
+}
+
+
+def page_url(slug):
+    return SITE_URL + ("/" if slug == "index" else "/" + slug + "/")
+
+
+def social_tags(slug, title, description, image, image_alt):
+    """Tags for shared links. They do not all read WebP, so they get a JPG.
+
+    A page with no picture of its own shows the site's card.
+    """
+    if image:
+        share, height = image.replace("/images/", "/images/share/").replace(".webp", ".jpg"), "675"
+    else:
+        share, height = "/assets/images/share/costcos-desk.jpg", "630"
+        image_alt = SITE_NAME + ", an independent guide for Costco shoppers"
+    esc = lambda s: html_lib.escape(s, quote=True)
+    tags = [
+        ("og:type", "article" if image else "website"), ("og:site_name", SITE_NAME),
+        ("og:title", title), ("og:description", description), ("og:url", page_url(slug)),
+        ("og:image", SITE_URL + share), ("og:image:width", "1200"), ("og:image:height", height),
+        ("og:image:alt", image_alt),
+    ]
+    return ("\n".join('<meta property="%s" content="%s">' % (k, esc(v)) for k, v in tags)
+            + '\n<meta name="twitter:card" content="summary_large_image">')
+
+
+def page_schema(slug, title, description, image, image_alt, published, checked, topics):
+    """JSON-LD for the page: site details on the homepage; article, breadcrumb
+    and main picture on every guide. FAQs stay in their own file."""
+    url = page_url(slug)
+    if slug == "index":
+        graph = [dict(PUBLISHER, founder=AUTHOR),
+                 {"@type": "WebSite", "@id": url + "#website", "url": url, "name": SITE_NAME,
+                  "description": description, "inLanguage": "en-US",
+                  "publisher": {"@id": PUBLISHER["@id"]}}]
+    else:
+        topic = next((t for t in topics if slug in [g["slug"] for g in t[2]]), None)
+        if not topic:
+            return ""
+        picture = {"@type": "ImageObject", "@id": url + "#picture", "url": SITE_URL + image,
+                   "width": 1600, "height": 900, "caption": image_alt}
+        graph = [
+            {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": description,
+             "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "@id": SITE_URL + "/#website",
+                                                 "url": SITE_URL + "/", "name": SITE_NAME},
+             "breadcrumb": {"@id": url + "#breadcrumb"}},
+            {"@type": "Article", "@id": url + "#article", "headline": title, "description": description,
+             "mainEntityOfPage": {"@id": url}, "author": AUTHOR, "publisher": PUBLISHER,
+             "datePublished": published, "dateModified": max(published, checked),
+             "articleSection": topic[1], "inLanguage": "en-US"},
+            {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": topic[1], "item": SITE_URL + "/#" + topic[0]},
+                {"@type": "ListItem", "position": 3, "name": title}]},
+        ]
+        if image:
+            graph[0]["primaryImageOfPage"] = picture
+            graph[1]["image"] = {"@id": picture["@id"]}
+    return ('<script type="application/ld+json">'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+            + "</script>")
+
+
+# ---------------------------------------------------------------------------
 # Page rendering
 # ---------------------------------------------------------------------------
 def load_template():
@@ -578,7 +657,7 @@ def build_page(path, template, topics, tokens):
     # the title card. It is the first thing on screen, so it is not lazy.
     image = meta.get("image", "")
     image_alt = meta.get("image_alt", "")
-    og_image_html = image_html = ""
+    image_html = ""
     if image:
         small = image.replace(".webp", "-800.webp")
         share = SITE_URL + image.replace("/images/", "/images/share/").replace(".webp", ".jpg")
@@ -595,24 +674,11 @@ def build_page(path, template, topics, tokens):
             + image + ' 1600w" sizes="(min-width: 778px) 730px, 100vw" alt="' + alt
             + '" width="1600" height="900" fetchpriority="high">' + credit + "</figure>\n"
         )
-        # Link previews do not all read WebP, so they get a JPG copy. The page
-        # schema names the same picture as the main image for search engines.
-        og_image_html = (
-            '<meta property="og:type" content="article">\n'
-            '<meta property="og:title" content="' + html_lib.escape(title, quote=True) + '">\n'
-            '<meta property="og:description" content="' + html_lib.escape(description, quote=True) + '">\n'
-            '<meta property="og:url" content="' + SITE_URL + "/" + slug + '/">\n'
-            '<meta property="og:image" content="' + share + '">\n'
-            '<meta property="og:image:width" content="1200">\n'
-            '<meta property="og:image:height" content="675">\n'
-            '<meta property="og:image:alt" content="' + alt + '">\n'
-            '<meta name="twitter:card" content="summary_large_image">\n'
-            '<script type="application/ld+json">' + json.dumps({
-                "@context": "https://schema.org", "@type": "WebPage", "url": SITE_URL + "/" + slug + "/",
-                "name": title, "primaryImageOfPage": {
-                    "@type": "ImageObject", "url": SITE_URL + image, "width": 1600, "height": 900,
-                    "caption": image_alt}}, ensure_ascii=False) + "</script>"
-        )
+    og_image_html = social_tags(slug, title, description, image, image_alt)
+    page_graph = page_schema(slug, title, description, image, image_alt,
+                             page_date, last_verified, topics)
+    if page_graph:
+        og_image_html += "\n" + page_graph
 
     # Optional per-page JSON-LD schema file (e.g. FAQPage), kept verbatim.
     schema_html = ""

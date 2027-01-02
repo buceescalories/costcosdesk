@@ -1586,6 +1586,26 @@ if (typeof document !== "undefined") {
       renderDe();
     }
 
+    // --- Oil change and brake cost calculator ---
+    var obJob = document.getElementById("ob-job");
+    var obResult = document.getElementById("ob-result");
+    if (obJob && obResult) {
+      var obEl = function (id) { return document.getElementById("ob-" + id); };
+      var renderOb = function () {
+        document.querySelectorAll("#oil-brake-cost-calculator [data-job]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-job") !== obJob.value;
+        });
+        var r = obJob.value === "oil" ? oilChangeCalc(obEl("quarts").value, obEl("filter").value)
+          : repairDiscountCalc(obEl("quote").value, obEl("other").value);
+        obResult.innerHTML = "<p><strong>" + escapeHtml(r.message) + "</strong></p>" +
+          r.details.map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
+      };
+      obJob.addEventListener("change", renderOb);
+      ["quarts", "filter", "quote", "other"].forEach(function (id) { obEl(id).addEventListener("input", renderOb); });
+      obEl("calc").addEventListener("click", renderOb);
+      renderOb();
+    }
+
     // --- Battery cost calculator ---
     var bcSize = document.getElementById("bc-size");
     var bcResult = document.getElementById("bc-result");
@@ -3927,6 +3947,55 @@ function dogEntryCheck(kind, place, how) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Oil change and brake cost (does-costco-do-oil-changes)              */
+/* Costco and Walmart prices, Jan 2, 2027. Discount: 15%, max $500.    */
+/* ------------------------------------------------------------------ */
+var OIL = { kirklandPack: 57.99, packQuarts: 10, superTechJug: 24.88, jugQuarts: 5, service: 62.88 };
+function inRange(text, low, high) {
+  var n = Number(text);
+  return String(text).trim() !== "" && n >= low && n <= high;
+}
+function oilChangeCalc(quarts, filter) {
+  if (!inRange(quarts, 1, 10)) {
+    return { status: "error", message: "Enter the quarts as a number from 1 to 10.", details: ["Your owner's manual gives the amount for your engine."] };
+  }
+  if (!inRange(filter, 0, 100)) {
+    return { status: "error", message: "Enter a filter price from $0 to $100.", details: [] };
+  }
+  var q = Number(quarts), f = Number(filter);
+  var cents = function (x) { return "$" + (Math.round(x * 100 + 1e-6) / 100).toFixed(2); };
+  var jugs = Math.ceil(q / OIL.jugQuarts), left = Math.round((OIL.packQuarts - q) * 10) / 10;
+  var costco = OIL.kirklandPack * q / OIL.packQuarts + f, walmart = OIL.superTechJug * q / OIL.jugQuarts + f;
+  var spare = Math.round((jugs * OIL.jugQuarts - q) * 10) / 10;
+  return { status: "ok",
+    message: walmart < OIL.service || q > OIL.jugQuarts ? "Cheapest: do it yourself with Walmart oil, about " + cents(walmart) + "."
+      : "Cheapest: let Walmart do it, from " + cents(OIL.service) + ".",
+    details: [
+      "With Kirkland oil from Costco: about " + cents(costco) + ". You pay " + cents(OIL.kirklandPack) + " for 10 quarts" +
+        (left ? " and keep " + left + "." : " and use them all."),
+      (spare ? "Walmart sells 5-quart jugs, so you pay " + cents(jugs * OIL.superTechJug) + " there and keep " + spare + (spare === 1 ? " quart. " : " quarts. ") : "") +
+        "At Walmart, with the work done for you: from " + cents(OIL.service) + " for synthetic, filter included" +
+        (q > OIL.jugQuarts ? ", plus a charge for oil above 5 quarts." : ".")
+    ] };
+}
+function repairDiscountCalc(quote, other) {
+  if (!inRange(quote, 1, 20000) || !inRange(other, 1, 20000)) {
+    return { status: "error", message: "Enter both prices, from $1 to $20,000.", details: ["Ask each shop for its full price before tax."] };
+  }
+  var cents = function (x) { return "$" + x.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  var p = Number(quote), o = Number(other), off = Math.min(500, Math.round(p * 15) / 100), pay = p - off;
+  var gap = Math.round((o - pay) * 100) / 100;
+  return { status: "ok",
+    message: gap > 0 ? "The Costco partner shop costs " + cents(gap) + " less."
+      : gap < 0 ? "The other shop costs " + cents(-gap) + " less." : "Both shops cost the same.",
+    details: [
+      "Partner shop: " + cents(p) + " minus " + cents(off) + " is " + cents(pay) + " before tax." +
+        (off === 500 ? " $500 is the most you can save per visit." : ""),
+      "Show your authorization number and Costco card when you approve the work. Oil changes and tires do not count."
+    ] };
+}
+
+/* ------------------------------------------------------------------ */
 /* Battery cost calculator (does-costco-install-car-batteries)         */
 /* Costco finder and Walmart prices, Jan 2, 2027. Refund = price x     */
 /* months left / 36 (Costco's prorated warranty; our estimate).        */
@@ -4708,6 +4777,8 @@ if (typeof module !== "undefined" && module.exports) {
     pumpkinPieCalc: pumpkinPieCalc,
     dogEntryCheck: dogEntryCheck,
     batteryCostCalc: batteryCostCalc,
+    oilChangeCalc: oilChangeCalc,
+    repairDiscountCalc: repairDiscountCalc,
     dogFoodCalc: dogFoodCalc,
     mattressFitCheck: mattressFitCheck,
     pharmacyOpenCheck: pharmacyOpenCheck,

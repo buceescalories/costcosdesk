@@ -466,3 +466,6 @@ code { font-size: 0.9em; }
 .tool-result table { width: 100%; margin: 0 0 0.625rem; border-collapse: collapse; }
 .tool-result th, .tool-result td { padding: 0.5rem 0; border-bottom: 1px solid #dfe5ee; text-align: left; vertical-align: top; background: none; color: var(--text); font-size: 0.9375rem; }
 .tool-result th { width: 38%; padding-right: 0.75rem; color: var(--heading); font-weight: 700; }
+
+/* Fields a tool has switched off */
+.tool-fields [hidden] { display: none; }

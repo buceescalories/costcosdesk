@@ -77,7 +77,7 @@ The combo pizza is gone. It had sausage, pepperoni, red onions, green bell peppe
 
 This is the part Reddit asks about most — and the answer is mostly no.
 
-### Is Costco pizza vegan?
+### Is There a Vegan Pizza at the Food Court?
 
 No. There is **no vegan pizza on the food court menu**. The cheese pizza is vegetarian, not vegan: the mozzarella is dairy, and the dough is wheat flour. Guides that track the food court for special diets agree that every food item on the board contains meat, dairy, or egg — the only clearly vegan things at the counter are the fountain drinks.
 

@@ -139,7 +139,7 @@ No. A membership is not food, and SNAP only pays for food. The Gold Star members
 
 There is no free or discounted Costco membership for SNAP recipients. Costco states that it does not offer a standard free or discounted membership.
 
-### Do EBT purchases count toward the Executive 2% reward?
+### Do You Earn the 2% Reward on EBT Purchases?
 
 Members report that they do. On Reddit's r/foodstamps, multiple users say EBT purchases still count toward the Executive membership's 2% annual reward (up to $1,250 a year) — you just cannot pay for the membership itself with SNAP. Google's AI Overview cites those same user reports. Treat this as member-reported, not official: Costco's own pages do not state it. If you hold an Executive membership, the reward shows up on your annual reward certificate either way — check it before you count on it.
 

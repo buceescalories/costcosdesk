@@ -145,7 +145,7 @@ The honest verdict, from the guides that have read the program's own pages: the 
 
 ## The 15% Parts-and-Service Perk
 
-Even if you never buy a car through the program, the membership still buys this: **15% off parts, service, and accessories at participating service centers — up to $500 per visit**. That is on the program's own homepage, and it applies to all members regardless of purchase. Exclusions apply. Three or four service visits a year at $200 a visit is $90 to $120 a year back at the 15% rate — not transformative on its own, but real value stacked on top of the purchase pricing. Costco itself does not fit batteries, so this can help there too: see [Costco car battery prices and who installs them](/does-costco-install-car-batteries/).
+Even if you never buy a car through the program, the membership still buys this: **15% off parts, service, and accessories at participating service centers — up to $500 per visit**. That is on the program's own homepage, and it applies to all members regardless of purchase. Oil changes, tires, air bags and state inspections are excluded: see [how the discount works for brakes, and what oil changes cost](/does-costco-do-oil-changes/). Three or four service visits a year at $200 a visit is $90 to $120 a year back at the 15% rate — not transformative on its own, but real value stacked on top of the purchase pricing. Costco itself does not fit batteries, so this can help there too: see [Costco car battery prices and who installs them](/does-costco-install-car-batteries/).
 
 ## What Other Guides Get Wrong
 
