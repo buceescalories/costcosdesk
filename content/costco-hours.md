@@ -77,7 +77,7 @@ The early hour began on June 30, 2025. It covers the warehouse only. Gas station
 | Gas station | 6 AM to 10 PM weekdays, to 8:30 PM Saturday, to 7:30 PM Sunday |
 | Pharmacy | 9 AM to 7 PM or 8:30 PM weekdays, to 6 PM or 7 PM Saturday, closed Sunday |
 | Food court | Same as the warehouse |
-| Tire center | Same as the warehouse |
+| [Tire center](/costco-tires/) | Same as the warehouse |
 | Optical and hearing aids | Same as the warehouse |
 
 Costco's rule is simple: a department that shows only a phone number keeps the warehouse's hours. Only a few pages list separate optical or hearing aid hours, so call first for an appointment.

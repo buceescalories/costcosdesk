@@ -134,7 +134,7 @@ The refund goes back to the card you used, where that is possible. If you alread
 
 **Hearing aids.** Costco's return policy only says to contact the Hearing Aid Center. Other guides report a 180-day return window. Ask the center to put the date in writing. More is in our [Hearing Aid Center guide](/costco-hearing-aid-center/).
 
-**Tires.** If you ordered tires online and changed your mind, tell the Tire Center when they arrive for an immediate refund. Worn tires are a warranty question, not a return.
+**Tires.** If you ordered tires online and changed your mind, tell the Tire Center when they arrive for an immediate refund. Worn tires are a [warranty question](/costco-tires/), not a return.
 
 ## Can You Return Your Costco Membership?
 

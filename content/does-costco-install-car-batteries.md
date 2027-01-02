@@ -11,7 +11,7 @@ image_alt: "Does Costco install car batteries? A person loosens a car battery te
 
 # Does Costco Install Car Batteries? Prices, Warranty and Your Options
 
-**No. Costco sells car batteries, but it does not install them.** Battery fitting is not on Costco's list of Tire Center services, and its battery page explains how to replace the battery yourself.
+**No. Costco sells car batteries, but it does not install them.** Battery fitting is not on Costco's list of [Tire Center services](/costco-tires/), and its battery page explains how to replace the battery yourself.
 
 **Most car batteries cost $124 to $130 at Costco, or $170 for an AGM battery.** You also pay a $15 core charge, which you get back when you return the old battery.
 

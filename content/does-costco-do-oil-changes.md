@@ -34,7 +34,7 @@ There are two separate things, and many guides mix them up. One is the Tire Cent
 | Tire rotation and balance | Yes | Not needed |
 | Flat repair | Yes | Not needed |
 | Nitrogen for tires | Yes | Not needed |
-| New tires | Yes, if bought at Costco | No, excluded |
+| New tires | [Yes, if bought at Costco](/costco-tires/) | No, excluded |
 | State inspection | Not listed | No, excluded |
 | Car battery | Sold, [not installed](/does-costco-install-car-batteries/) | Ask the shop |
 
