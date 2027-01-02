@@ -205,6 +205,8 @@ Figo itself is licensed in all 50 states and Washington, D.C. The Costco discoun
 ### Is it worth joining Costco just for pet insurance?
 Usually not. The discount alone pays for a $65 Gold Star membership only once your annual premium passes $433.33 ($866.67 for a $130 Executive membership), and a single pet typically saves about $24 to $72 a year — less than the fee. If you already hold a membership for groceries and gas, the 15% is pure saving: about $99 a year on a typical dog policy and about $52 a year on a cat. The full membership math is on our [Is a Costco Membership Worth It?](/costco-membership-benefits-worth-it/) page, and the Executive perks, including the Lost Pet Recovery extra, are on our [Costco Executive Membership Perks](/costco-executive-membership-perks/) page.
 
+Shopping with your dog? Read [does Costco allow dogs](/does-costco-allow-dogs/) before you go.
+
 ## Sources
 
 - Costco, "Pet Insurance": https://www.costco.com/pet-insurance.html (official — Figo policy, underwritten by Independence American Insurance Company, sold through Costco Insurance Agency; 15% discount for Gold Star and Business members; Executive members save even more with Lost Pet Recovery serviced by 24PetWatch; Costco Insurance Agency currently not offering new pet insurance policies in Washington; read via search snippets 29 Dec 2026)

@@ -77,6 +77,7 @@ TOPICS = [
         ("costco-price-adjustment", "Price adjustment"),
         ("costco-car-buying", "Car buying"),
         ("costco-travel-deals", "Travel deals"),
+        ("does-costco-allow-dogs", "Are dogs allowed?"),
         ("costco-dog-food", "Dog food"),
         ("costco-pet-insurance", "Pet insurance"),
         ("costco-pet-insurance-reviews", "Pet insurance reviews"),
@@ -138,9 +139,10 @@ def inline(text):
 OFFICIAL_DOMAINS = (
     # Costco
     "costco.com", "costco.ca", "costcotravel.com", "costcoauto.com",
-    "costcobusinesscentre.ca", "costco-travel-us-mbr.custhelp.com",
+    "costcobusinesscentre.ca", "costco.com.au", "costco-travel-us-mbr.custhelp.com",
     # Companies that run a program our pages describe
-    "citi.com", "figopetinsurance.com", "samsclub.com", "nationsbenefits.com",
+    "citi.com", "figopetinsurance.com", "samsclub.com", "corporate.walmart.com", "petsmart.com", "lowes.com",
+    "nationsbenefits.com",
     "support.apple.com",
 )
 BARE_URL_RE = re.compile(r'(?<!["\'=>])https?://[^\s<>"]+')
