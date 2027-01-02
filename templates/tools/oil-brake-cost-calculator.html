@@ -1,0 +1,32 @@
+<div class="tool" id="oil-brake-cost-calculator">
+  <h2>What Will Your Oil Change or Brake Job Cost?</h2>
+  <p>Pick the job. Compare Costco oil with Walmart, or see what 15% off saves on your repair.</p>
+  <div class="tool-fields">
+    <label for="ob-job">The job
+      <select id="ob-job">
+        <option value="oil" selected>Oil change</option>
+        <option value="brakes">Brakes or other repair</option>
+      </select>
+    </label>
+    <label for="ob-quarts" data-job="oil">Quarts your engine needs
+      <input type="number" id="ob-quarts" min="1" max="10" step="0.1" value="5" inputmode="decimal">
+    </label>
+    <label for="ob-filter" data-job="oil">Price of an oil filter ($)
+      <input type="number" id="ob-filter" min="0" max="100" step="1" value="10" inputmode="decimal">
+    </label>
+    <label for="ob-quote" data-job="brakes" hidden>Partner shop's price ($)
+      <input type="number" id="ob-quote" min="1" max="20000" step="1" value="600" inputmode="decimal">
+    </label>
+    <label for="ob-other" data-job="brakes" hidden>Another shop's price ($)
+      <input type="number" id="ob-other" min="1" max="20000" step="1" value="550" inputmode="decimal">
+    </label>
+  </div>
+  <p><button type="button" id="ob-calc" class="tool-button">See the cost</button></p>
+  <div class="tool-result" id="ob-result" aria-live="polite">
+    <p><strong>Cheapest: do it yourself with Walmart oil, about $34.88.</strong></p>
+    <p>With Kirkland oil from Costco: about $39.00. You pay $57.99 for 10 quarts and keep 5.</p>
+    <p>At Walmart, with the work done for you: from $62.88 for synthetic, filter included.</p>
+  </div>
+  <p class="tool-note">Synthetic oil prices read on January 2, 2027, before tax. The filter price is our example, so enter your own.</p>
+</div>
+<script src="/tools.js" defer></script>

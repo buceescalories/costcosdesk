@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the Costco Tire Center do oil changes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco lists rotation, balance, nitrogen inflation, nitrogen conversion, flat repair and tire installation. It does not list oil changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is an oil change at Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no price, because Costco does not do oil changes in the US. Kirkland full synthetic oil is $57.99 for two 5-quart jugs, or about $29 for a 5-quart change you do yourself. That was the price on January 2, 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco do brakes and rotors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Members can get 15% off brakes, up to $500 per visit, at service centers that take part in the Costco Auto Program."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a Costco oil change coupon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 15% parts and service discount does not apply to oil changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco do wheel alignments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alignment is not on Costco's list of Tire Center services. It is one of the jobs Costco names for the 15% discount at partner shops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you need an Executive membership for the 15% discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Gold Star, Business and Executive members all get it. See what each membership gives you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Sam's Club do oil changes or brakes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sam's Club says its centers work on tires and batteries, and that oil changes and brakes need a full-service shop. See Sam's Club vs Costco."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco do state car inspections?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco does not list them as a Tire Center service, and the 15% discount does not cover them."
+      }
+    }
+  ]
+}

@@ -100,7 +100,7 @@ Walmart works differently. It gives EverStart Maxx a **three-year free replaceme
 
 Free fitting is for a battery from that same store. None of these pages promise to fit a battery you bought at Costco. For that, ask a local mechanic for a price first.
 
-Costco members also get **15% off parts, service and accessories** at service centers in the Costco Auto Program, up to $500 a visit. Ask the service center whether it will fit a battery you bring. Our [Costco car buying guide](/costco-car-buying/) explains the program.
+Costco members also get **15% off parts, service and accessories** at service centers in the Costco Auto Program, up to $500 a visit. Ask the service center whether it will fit a battery you bring. Our guide to [oil changes and brakes at Costco](/does-costco-do-oil-changes/) shows how to get the discount and what it leaves out.
 
 ## Can You Buy a Costco Car Battery Online?
 

@@ -1,6 +1,6 @@
 ---
 title: "About Us — Costco's Desk"
-description: "Costco's Desk is a small independent guide that answers the questions Costco shoppers actually ask — prices, hours, policies, and membership — with verified facts and dated sources."
+description: "Costco's Desk is a small independent guide that answers real Costco questions on prices, hours, policies and membership, with dated official sources."
 slug: about-us
 date: 2027-01-01
 last_verified: 2027-01-01

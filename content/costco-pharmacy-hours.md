@@ -1,6 +1,6 @@
 ---
 title: "Costco Pharmacy Hours: 9 AM Open, Sunday & Lunch Rules"
-description: "Costco pharmacies open at 9 AM Mon–Sat and close at 7 PM or 8:30 PM. Sunday: closed at 616 of 628, with 12 named exceptions. No membership needed at the counter."
+description: "Costco pharmacies open at 9 AM Mon–Sat and close at 7 PM or 8:30 PM. Sunday: closed at 616 of 628, with 12 named exceptions. No membership needed to fill one."
 slug: costco-pharmacy-hours
 date: 2026-12-29
 last_verified: 2026-12-29
