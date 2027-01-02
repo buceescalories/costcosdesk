@@ -1586,6 +1586,22 @@ if (typeof document !== "undefined") {
       renderDe();
     }
 
+    // --- Battery cost calculator ---
+    var bcSize = document.getElementById("bc-size");
+    var bcResult = document.getElementById("bc-result");
+    if (bcSize && bcResult) {
+      var bcFit = document.getElementById("bc-fit"), bcMonths = document.getElementById("bc-months");
+      var renderBc = function () {
+        var r = batteryCostCalc(bcSize.value, bcFit.value, bcMonths.value);
+        bcResult.innerHTML = "<p><strong>" + escapeHtml(r.message) + "</strong></p>" +
+          r.details.map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
+      };
+      bcSize.addEventListener("change", renderBc);
+      [bcFit, bcMonths].forEach(function (el) { el.addEventListener("input", renderBc); });
+      document.getElementById("bc-calc").addEventListener("click", renderBc);
+      renderBc();
+    }
+
     // --- Dog food cost calculator ---
     var dfFood = document.getElementById("df-food");
     var dfResult = document.getElementById("df-result");
@@ -3911,6 +3927,43 @@ function dogEntryCheck(kind, place, how) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Battery cost calculator (does-costco-install-car-batteries)         */
+/* Costco finder and Walmart prices, Jan 2, 2027. Refund = price x     */
+/* months left / 36 (Costco's prorated warranty; our estimate).        */
+/* ------------------------------------------------------------------ */
+var BATTERIES = {
+  h5: { costco: 129.99, walmart: 164.64, years: 3 }, h6: { costco: 124.99, walmart: 144.04, years: 3 },
+  s35: { costco: 123.99, walmart: 144.04, years: 3 }, s51r: { costco: 123.99, walmart: 154.34, years: 3 },
+  s65: { costco: 123.99, walmart: 144.04, years: 3 }, h6a: { costco: 169.99, walmart: 189, years: 0 },
+  h7a: { costco: 169.99, walmart: 189, years: 4 }
+};
+function batteryCostCalc(size, fit, months) {
+  var b = BATTERIES[size], f = Number(fit), m = Number(months);
+  if (!b || String(fit).trim() === "" || !(f >= 0 && f <= 500)) {
+    return { status: "error", message: "Enter a fitting price from $0 to $500.", details: ["Use 0 if you will fit the battery yourself."] };
+  }
+  if (String(months).trim() === "" || !(m >= 0 && m <= 60)) {
+    return { status: "error", message: "Enter the months as a number from 0 to 60.", details: [] };
+  }
+  m = Math.floor(m);
+  var cents = function (x) { return "$" + x.toFixed(2); };
+  var total = b.costco + f, gap = Math.round((b.walmart - total) * 100) / 100;
+  var refund = m >= 36 ? 0 : Math.floor(b.costco * (36 - m) / 36 * 100 + 1e-6) / 100;
+  var after = "If it fails after " + m + (m === 1 ? " month" : " months") + ", ";
+  return { status: "ok",
+    message: gap > 0 ? "Costco costs you " + cents(gap) + " less."
+      : gap < 0 ? "Walmart costs you " + cents(-gap) + " less." : "Both cost you the same.",
+    details: [
+      "Costco: " + (f ? cents(total) + " with fitting at a shop." : cents(b.costco) + " if you fit it yourself.") +
+        " Walmart: " + cents(b.walmart) + ", with free fitting on many cars.",
+      after + (refund ? "Costco refunds about " + cents(refund) + "." : "Costco refunds nothing. Its 36 months are over.") +
+        (!b.years ? " Check the warranty on the Walmart label."
+          : m < b.years * 12 ? " Walmart replaces it free within " + b.years + " years."
+          : " Walmart's " + b.years + "-year free replacement is over too.")
+    ] };
+}
+
+/* ------------------------------------------------------------------ */
 /* Dog food cost calculator (costco-dog-food)                          */
 /* Calories, bag sizes and prices: Costco.com, Jan 2, 2027.            */
 /* Need = 70 x kg^0.75 x factor (Pet Nutrition Alliance table).        */
@@ -4654,6 +4707,7 @@ if (typeof module !== "undefined" && module.exports) {
     clubWinCheck: clubWinCheck,
     pumpkinPieCalc: pumpkinPieCalc,
     dogEntryCheck: dogEntryCheck,
+    batteryCostCalc: batteryCostCalc,
     dogFoodCalc: dogFoodCalc,
     mattressFitCheck: mattressFitCheck,
     pharmacyOpenCheck: pharmacyOpenCheck,

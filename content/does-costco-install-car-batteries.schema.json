@@ -1,0 +1,78 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Costco install car batteries for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Costco does not list battery installation as a service, free or paid. You can fit the battery yourself or pay a local shop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco replace car batteries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costco sells replacement batteries but does not swap them. If a battery fails under warranty, Costco refunds part of the price. It does not fit a new one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Costco sell car batteries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. US warehouses sell Interstate batteries for cars, trucks, boats, RVs, golf carts and lawn mowers. AGM car batteries can also be shipped to your home."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is a car battery at Costco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On January 2, 2027, standard car batteries were $123.99 to $129.99 for the cars we checked, and AGM batteries were $169.99. Add tax and a refundable $15 core charge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who makes Costco car batteries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Interstate Batteries supplies them. Interstate says they have the same reliable power as its other batteries, but a different warranty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is the Costco battery warranty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "36 months on car batteries. It is prorated, so the refund gets smaller each month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a receipt for a Costco battery warranty claim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Costco's warranty says proof of purchase is required for all claims."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Sam's Club install car batteries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Sam's Club says it fits batteries bought at Sam's Club free of charge on most vehicles. See Sam's Club vs Costco for other differences."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will Costco take my old car battery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Return it to your local Costco to recycle it and get your core charge back."
+      }
+    }
+  ]
+}
