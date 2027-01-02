@@ -75,6 +75,7 @@ TOPICS = [
     ("services", "Services", [
         ("costco-return-policy", "Return policy"),
         ("costco-price-adjustment", "Price adjustment"),
+        ("does-costco-have-scan-and-go", "Scan and go and pickup"),
         ("costco-car-buying", "Car buying"),
         ("does-costco-install-car-batteries", "Car batteries"),
         ("does-costco-do-oil-changes", "Oil changes and brakes"),
@@ -142,7 +143,7 @@ def inline(text):
 OFFICIAL_DOMAINS = (
     # Costco
     "costco.com", "costco.ca", "costcotravel.com", "costcoauto.com",
-    "costcobusinesscentre.ca", "costco.com.au", "costco-travel-us-mbr.custhelp.com",
+    "costcobusinesscentre.ca", "costcobusinessdelivery.com", "costco.com.au", "costco-travel-us-mbr.custhelp.com",
     # Companies that run a program our pages describe
     "citi.com", "figopetinsurance.com", "samsclub.com", "walmart.com", "autozone.com", "interstatebatteries.com", "petsmart.com", "lowes.com",
     "nationsbenefits.com",

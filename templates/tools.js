@@ -1606,6 +1606,21 @@ if (typeof document !== "undefined") {
       renderOb();
     }
 
+    // --- Order ahead finder ---
+    var oaWhat = document.getElementById("oa-what");
+    var oaResult = document.getElementById("oa-result");
+    if (oaWhat && oaResult) {
+      var oaWhen = document.getElementById("oa-when");
+      var renderOa = function () {
+        var r = orderAhead(oaWhat.value, oaWhen.value);
+        oaResult.innerHTML = "<p><strong>" + escapeHtml(r.message) + "</strong></p>" +
+          r.details.map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
+      };
+      [oaWhat, oaWhen].forEach(function (el) { el.addEventListener("change", renderOa); });
+      document.getElementById("oa-find").addEventListener("click", renderOa);
+      renderOa();
+    }
+
     // --- Tire cost and warranty calculator ---
     var ctJob = document.getElementById("ct-job");
     var ctResult = document.getElementById("ct-result");
@@ -4017,6 +4032,56 @@ function repairDiscountCalc(quote, other) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Order ahead finder (does-costco-have-scan-and-go)                   */
+/* Costco's own pickup and delivery rules, read Jan 2, 2027.           */
+/* ------------------------------------------------------------------ */
+function orderAhead(what, when) {
+  var today = when === "today", weeks = when === "weeks";
+  var ok = function (message, details) { return { status: "ok", message: message, details: details }; };
+  if (what === "cake" || what === "deli") {
+    var thing = what === "cake" ? "Custom cakes and cookie trays" : "Deli platters";
+    return today ? ok("Too late for a custom order. Look at what is ready in the store.", [
+      thing + " need about 3 days when you order in the Costco app.",
+      "The bakery and deli cases have ready-made food you can buy today."])
+      : ok("Yes. Order in the Costco app and pick it up.", [
+        "Order at least 3 days ahead. Costco emails you the warehouse and pickup details.",
+        weeks ? "The app takes orders up to two weeks ahead, not earlier." : "To change or cancel, contact the warehouse you picked."]);
+  }
+  if (what === "tech") {
+    return today ? ok("Go inside. Warehouse pickup is not same-day.", [
+      "Check the item in the Costco app first. It can show stock and price at your warehouse for some items.",
+      "Orders for pickup take the normal delivery time."])
+      : ok("Yes, for some items. Choose warehouse pickup on Costco.com.", [
+        "Normal delivery time applies, so check the date before you pay." + (weeks ? " Two weeks gives you more room." : ""),
+        "Only the person whose card paid can collect it, with a state or government photo ID."]);
+  }
+  if (what === "rx") {
+    return ok(today ? "Maybe. Use a pharmacy locker if your order is ready." : "Yes. Refill online, then use a pharmacy locker.", [
+      "Lockers are at some warehouses. They open during warehouse hours, even on Sundays.",
+      "Choose the locker in your ready message, pay, and wait for the code. You have 5 days to collect."]);
+  }
+  if (what === "tires") {
+    return today ? ok("Call the Tire Center. It may have your size in stock.", [
+      "Tires ordered online take about 5 to 10 business days to arrive.",
+      "Costco only fits tires bought from Costco."])
+      : ok(weeks ? "Yes. Order online, then book the fitting." : "It may be tight. Call the Tire Center first.", [
+        "Online orders take about 5 to 10 business days, or 10 to 20 in Alaska and Hawaii.",
+        "Installation is free. You have 14 days to get them fitted after they arrive."]);
+  }
+  if (what === "bulk") {
+    return today ? ok("No pickup today. Shop inside the Business Center.", [
+      "Pickup orders must be in by 3 pm for the next day, and only some places offer it."])
+      : ok("Yes, at some places. Order from Costco Business Center.", [
+        "Hackensack, New Jersey: $750 minimum. Anchorage, Alaska: $1,000 minimum. Both are before tax.",
+        "Pickup is Monday to Saturday, 7 am to 12 pm. Anywhere else, call first or ask for delivery."]);
+  }
+  return ok(today ? "No pickup. Shop inside or get same-day delivery." : "No pickup. Shop inside or order delivery.", [
+    "Same-day delivery is run by Instacart. The minimum is $35, and prices are higher than in the warehouse.",
+    today ? "Going inside? Save a Visa card in the Costco app, and ask a worker to pre-scan your cart."
+      : "No rush? Costco also sends many groceries by 2-day delivery, except to Alaska, Hawaii and Puerto Rico."]);
+}
+
+/* ------------------------------------------------------------------ */
 /* Tire cost and road hazard credit (costco-tires)                     */
 /* Costco fees, Jan 2, 2027: fitting $0, disposal $2.25, sensor $2.99. */
 /* Credit = price x usable tread left / usable tread when new; the     */
@@ -4846,6 +4911,7 @@ if (typeof module !== "undefined" && module.exports) {
     batteryCostCalc: batteryCostCalc,
     oilChangeCalc: oilChangeCalc,
     repairDiscountCalc: repairDiscountCalc,
+    orderAhead: orderAhead,
     tireCostCalc: tireCostCalc,
     tireClaimCalc: tireClaimCalc,
     dogFoodCalc: dogFoodCalc,

@@ -160,7 +160,7 @@ Costco.ca takes Visa and Mastercard online, but in the building the rule is one 
 
 ## The Digital Membership Card Is Visa-Only
 
-One more place Mastercard does not work, and it surprises people: the digital membership card in the Costco app. Per guides, the app's digital membership card currently accepts only a Visa with a U.S. billing address. Costco has expanded it — it started with the Costco Anywhere Visa and now accepts any Visa card — but Mastercard is still not on it.
+One more place Mastercard does not work, and it surprises people: the [digital membership card in the Costco app](/does-costco-have-scan-and-go/). Per guides, the app's digital membership card currently accepts only a Visa with a U.S. billing address. Costco has expanded it — it started with the Costco Anywhere Visa and now accepts any Visa card — but Mastercard is still not on it.
 
 That matters because the digital card is how some members pay at the register with one QR code for membership and payment. If your only card is a Mastercard, keep the physical membership card with you and pay separately.
 
