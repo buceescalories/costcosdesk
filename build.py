@@ -11,7 +11,8 @@ Also generates:
   - public/404.html     (Cloudflare Pages serves it with status 404)
 
 Usage: python3 build.py
-Run from the repo root. No pip installs, no network access needed.
+Run from the repo root. No pip installs, no network access needed. (On the live build it also
+asks the live site which pages changed; see IndexNow. It works without that.)
 """
 
 import json
@@ -19,7 +20,9 @@ import os
 import re
 import shutil
 import sys
+import time
 import hashlib
+import urllib.request
 import html as html_lib
 from datetime import date, timedelta
 
@@ -895,6 +898,69 @@ def copy_static():
                     dirs_exist_ok=True)
 
 
+# ---------------------------------------------------------------------------
+# IndexNow: tell Bing (and the other IndexNow engines) what changed
+# ---------------------------------------------------------------------------
+# Each build compares its pages with the live site's page-hashes.json and lists
+# the new, changed and removed ones in indexnow.json. Once that build is live,
+# functions/api/indexnow.js sends the list. Google does not use IndexNow.
+# The key is public by design: the engines read it from /<key>.txt.
+INDEXNOW_KEY = "dcfc1e36592489af719d9f4ead256707"
+
+
+def page_hash(page_html):
+    """Hash of what the page says. The menu, footer, stylesheet and the
+    "More on ..." links are left out: they change without the page changing."""
+    title = re.search(r"<title>.*?</title>", page_html, re.S)
+    desc = re.search(r'<meta name="description"[^>]*>', page_html)
+    body = re.search(r"<main.*?</main>", page_html, re.S)
+    text = " ".join(m.group(0) for m in (title, desc, body) if m)
+    text = re.sub(r'<aside class="related">.*?</aside>', "", text, flags=re.S)
+    text = re.sub(r"\?v=\w+", "", text)
+    return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()[:16]
+
+
+def live_json(name):
+    req = urllib.request.Request(SITE_URL + "/" + name + "?v=" + str(int(time.time())),
+                                 headers={"User-Agent": "Mozilla/5.0 (compatible; site build)"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def changed_urls(new, old):
+    """old and new are {url: hash}. New and edited pages, then removed ones."""
+    return [u for u in new if old.get(u) != new[u]] + [u for u in old if u not in new]
+
+
+def write_indexnow(pages):
+    new = {}
+    for p in pages:
+        path = p["canonical"].replace(SITE_URL, "").strip("/")
+        with open(os.path.join(OUT_DIR, path, "index.html"), encoding="utf-8") as f:
+            new[p["canonical"]] = page_hash(f.read())
+    urls = []
+    # Only the live site's own build needs the list; a preview or a local build
+    # must never make one. A failed lookup must never stop a build.
+    if os.environ.get("CF_PAGES_BRANCH") == "main":
+        try:
+            urls = changed_urls(new, live_json("page-hashes.json"))
+            last = live_json("indexnow.json")
+            if time.time() - last.get("built", 0) < 2 * 3600:
+                urls += [u for u in last.get("urls", []) if u not in urls]
+        except Exception as e:
+            print("IndexNow: no live list to compare with:", e, file=sys.stderr)
+            today = str(date.today())
+            urls = urls or [p["canonical"] for p in pages
+                            if max(p["date"] or "", p.get("last_verified") or "") >= today]
+    for name, data in (("page-hashes.json", new),
+                       ("indexnow.json", {"built": int(time.time()), "key": INDEXNOW_KEY, "urls": urls})):
+        with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1)
+    with open(os.path.join(OUT_DIR, INDEXNOW_KEY + ".txt"), "w", encoding="utf-8") as f:
+        f.write(INDEXNOW_KEY)
+    print("IndexNow: %d page(s) to send" % len(urls))
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     template = load_template()
@@ -921,6 +987,7 @@ def main():
     write_robots()
     write_llms(pages)
     write_404(template, tokens)
+    write_indexnow([p for p in pages if not p.get("noindex")])
     print(f"Done: {len(pages)} page(s) -> {OUT_DIR}/")
 
 
