@@ -49,7 +49,7 @@ So the tap succeeds or fails on what is sitting at the front of your Wallet, not
 | PIN-based debit card (Visa or Mastercard debit) | Yes — routes as debit with a PIN |
 | [Mastercard credit card](/does-costco-take-mastercard/) | No |
 | Apple Card | No — it is a Mastercard |
-| American Express | No |
+| [American Express](/what-credit-cards-does-costco-take/) | No |
 | Discover | No |
 
 Debit cards are the part shoppers get wrong most often. A Mastercard **debit** card works through Apple Pay at Costco, because the transaction routes as PIN-based debit. A Mastercard **credit** card does not, because the warehouse takes Visa credit only. The logo on the card matters less than whether it runs as credit or debit.

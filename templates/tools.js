@@ -1606,6 +1606,20 @@ if (typeof document !== "undefined") {
       renderOb();
     }
 
+    // --- Costco payment checker ---
+    var cpCard = document.getElementById("cp-card");
+    var cpResult = document.getElementById("cp-result");
+    if (cpCard && cpResult) {
+      var cpPlace = document.getElementById("cp-place");
+      var renderCp = function () {
+        var r = costcoPay(cpCard.value, cpPlace.value);
+        cpResult.innerHTML = "<p><strong>" + escapeHtml(r.message) + "</strong></p><p>" + escapeHtml(r.detail) + "</p>";
+      };
+      [cpCard, cpPlace].forEach(function (el) { el.addEventListener("change", renderCp); });
+      document.getElementById("cp-check").addEventListener("click", renderCp);
+      renderCp();
+    }
+
     // --- Order ahead finder ---
     var oaWhat = document.getElementById("oa-what");
     var oaResult = document.getElementById("oa-result");
@@ -4032,6 +4046,41 @@ function repairDiscountCalc(quote, other) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Payment checker (what-credit-cards-does-costco-take)                */
+/* Costco's own payment lists, read Jan 2, 2027. y yes, n no, m maybe. */
+/* ------------------------------------------------------------------ */
+function costcoPay(card, place) {
+  var places = ["store", "self", "gas", "food", "online", "travel", "renew"];
+  var rules = {
+    visa: "yyyyyyy", mc: "nnnnyyn", amex: "nnnnnnn", disc: "nnnnnnn", debit: "yyyyyyy", discdebit: "mmmmmnn",
+    cash: "ynnmnnn", check: "ynnmnnn", shop: "yyyyymn", ebt: "ymnmnnn", paypal: "nnnnnnn", affirm: "mmnnynn"
+  };
+  var code = rules[card].charAt(places.indexOf(place));
+  var instead = {
+    store: "Bring a Visa credit card, a debit card with your PIN, cash or a Costco Shop Card.",
+    self: "Use a Visa credit card or a debit card with your PIN. For cash or a check, go to a cashier.",
+    gas: "Use a Visa credit card, a debit card with your PIN, Apple Pay or a Costco Shop Card.",
+    food: "Use a Visa credit card or a debit card with your PIN.",
+    online: "Use a Visa, a Mastercard, a debit card or a Costco Shop Card.",
+    travel: "Use a Visa or Mastercard, credit or debit.",
+    renew: "Use any Visa, or a Mastercard debit card. You can also pay the fee yourself at the membership counter."
+  }[place];
+  var notes = {
+    visa: "Any bank's Visa works. It does not have to be the Costco card." + (place === "gas" ? " You may see a hold of up to $225 until the sale is processed." : ""),
+    mc: "The same card does not work in the store or at the pump. You can buy a Costco Shop Card with it on Costco.com and use that instead.",
+    debit: place === "online" || place === "travel" || place === "renew" ? "Type in the card details as normal." : "Insert the card and enter your PIN. If it runs as credit, a Mastercard debit card can be refused.",
+    discdebit: "Costco takes most debit cards with a PIN. Shoppers report mixed results with Discover debit. Insert the card, do not tap, and bring a backup.",
+    cash: place === "food" ? "The order screens take cards. Some food courts keep a line for cash, so ask a worker." : "Go to a register with a cashier, not self-checkout.",
+    check: place === "food" ? "Costco does not say. Bring a card for the food court." : "You must be a current member. Business checks are for Business members.",
+    shop: place === "travel" ? "Digital Shop Cards can pay for vacation packages in some cases. Call Costco Travel first." : place === "food" ? "Use a plastic card. Digital Shop Cards do not work at the food court screens." : "Check the balance first. You can pay the rest another way.",
+    ebt: place === "store" ? "It pays for food that your state's SNAP rules allow." : "Costco does not explain this. Ask a worker, or use a register with a cashier for food.",
+    affirm: place === "online" ? "It is a loan, so read the full cost before you agree." : "Costco lists Affirm only for Costco.com. Bring another way to pay."
+  };
+  if (code === "n") return { status: "ok", message: "No. Costco does not take this here.", detail: instead };
+  return { status: "ok", message: code === "y" ? "Yes. This works here." : "Maybe. Bring a backup.", detail: notes[card] };
+}
+
+/* ------------------------------------------------------------------ */
 /* Order ahead finder (does-costco-have-scan-and-go)                   */
 /* Costco's own pickup and delivery rules, read Jan 2, 2027.           */
 /* ------------------------------------------------------------------ */
@@ -4911,6 +4960,7 @@ if (typeof module !== "undefined" && module.exports) {
     batteryCostCalc: batteryCostCalc,
     oilChangeCalc: oilChangeCalc,
     repairDiscountCalc: repairDiscountCalc,
+    costcoPay: costcoPay,
     orderAhead: orderAhead,
     tireCostCalc: tireCostCalc,
     tireClaimCalc: tireClaimCalc,

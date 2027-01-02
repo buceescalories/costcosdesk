@@ -100,7 +100,7 @@ Costco.com is the exception, and it is the most flexible place to shop. The comp
 3. Enter a U.S. or Canadian billing address. Costco says one is required for deliveries within the United States.
 4. Place the order. Your Mastercard is charged like any other card.
 
-Costco.com also takes Visa, most PIN-based debit cards, Costco Shop Cards, Visa Click to Pay, and Affirm. It does not take American Express or Discover, and it does not take cash, checks, or [EBT](/does-costco-take-ebt/).
+Costco.com also takes Visa, most PIN-based debit cards, Costco Shop Cards, Visa Click to Pay, and Affirm. It does not take [American Express or Discover](/what-credit-cards-does-costco-take/), and it does not take cash, checks, or [EBT](/does-costco-take-ebt/).
 
 Here is the reversal that catches people: the Mastercard that gets refused at the warehouse register works perfectly well on Costco.com. So if you find something in the warehouse and your only credit card is a Mastercard, check whether Costco.com sells it — you can often order the same item online and pay with the card the register refused.
 
